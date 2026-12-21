@@ -14,6 +14,8 @@ export const SITE_URL = "https://tiekmoi.com";
 export const hero = {
   eyebrow: "Pour les commerces du Cameroun",
   title: { before: "La page de votre", accent: "entreprise", after: ", dans un QR code." },
+  /** Le mot du titre qui change ; le premier est celui que lisent les moteurs. */
+  words: ["entreprise", "boutique", "maquis", "salon", "pharmacie", "boulangerie", "garage", "auberge"],
   lead: "WhatsApp, appel, itinéraire, horaires et photos : vos clients trouvent tout en un scan. Créez votre page en deux minutes, sans site web et sans payer.",
   primary: "Créer ma page gratuitement",
   secondary: "Voir un exemple",

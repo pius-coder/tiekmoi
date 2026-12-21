@@ -122,6 +122,29 @@ describe("Chrome iPhone", () => {
     );
     expect(screen.getByRole("heading", { name: "Vos pages", level: 1 })).toBeInTheDocument();
   });
+
+  it("cadre iPhone à l'échelle : île remplaçable, barre d'état colorable, boutons latéraux", () => {
+    const { container, rerender } = render(
+      <PhoneFrame statusBarClassName="text-white" time="10:42">
+        <p>Écran</p>
+      </PhoneFrame>,
+    );
+    const frame = container.querySelector("[data-slot='phone-frame']");
+    expect(frame).not.toBeNull();
+    expect(frame?.className).toContain("[container-type:inline-size]");
+    expect(screen.getByText("10:42").parentElement?.className).toContain("text-white");
+    /* Cinq boutons : action, volume +, volume −, latéral, commande d'appareil photo. */
+    expect(frame?.querySelectorAll(":scope > span[aria-hidden='true']")).toHaveLength(5);
+    expect(frame?.querySelector(".bg-black.rounded-full")).not.toBeNull();
+
+    rerender(
+      <PhoneFrame island={<span data-testid="ile">Notification</span>}>
+        <p>Écran</p>
+      </PhoneFrame>,
+    );
+    expect(screen.getByTestId("ile")).toBeInTheDocument();
+    expect(container.querySelector(".bg-black.rounded-full")).toBeNull();
+  });
 });
 
 describe("Touches Ndop", () => {

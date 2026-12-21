@@ -1,4 +1,6 @@
+import { ChatRoundDotsIcon as ChatBoldIcon } from "@solar-icons/react/bold/chat-round-dots";
 import { ChatRoundDotsIcon } from "@solar-icons/react/linear/chat-round-dots";
+import { SimCardIcon } from "@solar-icons/react/bold/sim-card";
 import { Chart2Icon } from "@solar-icons/react/linear/chart-2";
 import { CheckCircleIcon } from "@solar-icons/react/bold/check-circle";
 import { ClockCircleIcon } from "@solar-icons/react/linear/clock-circle";
@@ -7,24 +9,38 @@ import { QrCodeIcon } from "@solar-icons/react/linear/qr-code";
 import { RouteIcon } from "@solar-icons/react/linear/route";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { buttonVariants } from "@/components/ui/button-variants";
-import { PhoneFrame } from "@/components/ui/chrome";
 import {
   NdopArrow,
   NdopEncircle,
-  NdopJunction,
   NdopMotifGlyph,
+  NdopStamp,
   NdopTexture,
   NdopUnderline,
+  type NdopMotif,
 } from "@/components/ui/ndop";
 import { Chip, Shell, ShellCell } from "@/components/ui/shell";
 import { cn } from "@/lib/utils";
+import { CameroonMap } from "./cameroon-map";
 import { faq, features, freePlan, hero, sectors, steps } from "./content";
-import { SamplePage } from "./sample-page";
+import { InView } from "./in-view";
+import { ChatArt, PhotoFan, QrArt, RouteArt, WeekBars } from "./illustrations/feature-art";
+import { QrScan } from "./illustrations/qr";
+import { FormArt, NotifyArt, StorefrontArt } from "./illustrations/step-art";
+import { OpenDial } from "./open-dial";
+import { RotatingWord } from "./rotating-word";
+import { DeviceCarousel } from "./showcase/device-carousel";
+import { LiveIsland } from "./showcase/live-island";
+import { numzer0 } from "./showcase/profiles";
+import { showcaseVariants } from "./showcase/variants";
 
 /*
- * Page d'accueil. Rendue côté serveur ; seuls le cadre iPhone et les questions dépliables
- * sont des îlots client. Touches Ndop discrètes : un coin de page, une jonction, une flèche,
- * un souligné, un cercle (D-022).
+ * Page d'accueil. Rendue côté serveur ; seuls le téléphone, le mot qui change, le cadran,
+ * la carte, les déclencheurs d'animation et la FAQ sont des îlots client.
+ *
+ * Mise en page « plan d'architecte » : deux filets pointillés tiennent la largeur de la
+ * page, chaque section s'ouvre par un bandeau (numéro, motif, intitulé en chasse fixe), et
+ * une croix Ndop marque chaque intersection. Les illustrations sont faites des vrais
+ * composants du kit et ne jouent qu'à l'écran. Touches Ndop discrètes (D-022).
  */
 
 const featureIcons = {
@@ -37,30 +53,41 @@ const featureIcons = {
 } as const;
 
 const tileTone = {
-  whatsapp: "bg-whatsapp-solid",
+  whatsapp: "bg-whatsapp-solid text-white",
   open: "bg-warning-solid text-text-primary",
-  directions: "bg-danger-solid",
-  gallery: "bg-accent-solid",
+  directions: "bg-danger-solid text-white",
+  gallery: "bg-accent-solid text-white",
   qr: "bg-gold-solid text-text-primary",
-  stats: "bg-accent-solid",
+  stats: "bg-accent-solid text-white",
 } as const;
 
+const featureArt = {
+  whatsapp: <ChatArt />,
+  open: <OpenDial />,
+  directions: <RouteArt />,
+  gallery: <PhotoFan />,
+  qr: <QrArt />,
+  stats: <WeekBars />,
+} as const;
+
+const featureSpan: Partial<Record<(typeof features)[number]["key"], string>> = {
+  whatsapp: "lg:col-span-2",
+  stats: "lg:col-span-3",
+};
+
 function SectionHeader({
-  eyebrow,
   title,
   lead,
   id,
   className,
 }: {
-  eyebrow: string;
   title: React.ReactNode;
-  lead?: string;
+  lead?: React.ReactNode;
   id: string;
   className?: string;
 }) {
   return (
-    <div className={cn("flex max-w-2xl flex-col gap-3", className)}>
-      <p className="text-footnote font-semibold tracking-[0.06em] text-accent-text uppercase">{eyebrow}</p>
+    <div className={cn("flex max-w-2xl flex-col gap-4", className)}>
       <h2 id={id} className="text-title-1 text-balance sm:text-large-title">
         {title}
       </h2>
@@ -69,16 +96,48 @@ function SectionHeader({
   );
 }
 
+/** Bandeau d'ouverture de section : numéro, motif, intitulé ; une croix Ndop aux intersections. */
+function Rail({ index, label, motif }: { index: string; label: string; motif: NdopMotif }) {
+  return (
+    <div aria-hidden="true" className="relative border-y border-dashed border-border-default">
+      <div className="relative mx-auto flex h-11 w-full max-w-6xl items-center gap-2.5 px-4 font-mono text-[11px] font-medium tracking-[0.16em] text-text-tertiary uppercase sm:px-6">
+        <NdopMotifGlyph motif={motif} className="size-4 text-accent-text" />
+        <span className="text-accent-text">{index}</span>
+        <span className="h-px w-5 bg-border-strong" />
+        <span className="truncate">{label}</span>
+        {["left-0 -translate-x-1/2", "right-0 translate-x-1/2"].map((side) => (
+          <span
+            key={side}
+            className={cn(
+              "absolute -top-px grid size-5 -translate-y-1/2 place-items-center bg-bg-page text-text-tertiary max-lg:hidden",
+              side,
+            )}
+          >
+            <NdopMotifGlyph motif="croix" className="size-3.5" />
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function Landing() {
   return (
-    <main>
+    <main className="relative overflow-x-clip">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-1/2 w-full max-w-6xl -translate-x-1/2 border-x border-dashed border-border-separator max-lg:hidden"
+      />
       <Hero />
+      <Rail index="01" label="Ce que voient vos clients" motif="roue" />
       <Features />
-      <NdopJunction className="mx-auto" motif="losange" />
+      <Rail index="02" label="Comment ça marche" motif="marches" />
       <Steps />
+      <Rail index="03" label="Du Littoral à l'Extrême-Nord" motif="losange" />
       <Sectors />
+      <Rail index="04" label="Tarifs" motif="perles" />
       <Pricing />
-      <NdopJunction className="mx-auto" motif="roue" />
+      <Rail index="05" label="Questions" motif="spirale" />
       <Questions />
       <FinalCall />
     </main>
@@ -87,20 +146,37 @@ export function Landing() {
 
 /* ---- En-tête de page ------------------------------------------------------------ */
 
+/* Notifications d'exemple de l'île, reprises des textes du site numzer0.store. */
+const islandNotes = [
+  { icon: <ChatBoldIcon />, tone: "bg-whatsapp-solid", title: "WhatsApp", text: "Code reçu · à l'instant" },
+  {
+    icon: <SimCardIcon />,
+    tone: "bg-[#0a0f14] ring-1 ring-white/15",
+    title: "NumZer0",
+    text: "Numéro attribué tout de suite.",
+  },
+];
+
 function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
-      <NdopTexture corner="top-right" size={480} seed={4} strength={0.8} className="-z-10" />
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-4 pt-8 pb-20 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:pt-16">
-        <div className="flex flex-col items-start">
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 -z-20 dot-grid text-border-strong mask-[radial-gradient(70%_60%_at_70%_40%,#000,transparent)]"
+      />
+      <NdopTexture corner="top-right" size={520} seed={4} strength={0.75} className="-z-10" />
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-16 px-4 pt-10 pb-24 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:pt-16">
+        <div className="flex flex-col items-start motion-safe:animate-[rise_0.9s_var(--ease-spring)_both]">
           <Chip leading={<NdopMotifGlyph motif="roue" className="size-4 text-accent-text" />}>{hero.eyebrow}</Chip>
-          <h1 id="hero-title" className="mt-6 text-display text-balance">
-            {hero.title.before}{" "}
-            <span className="whitespace-nowrap">
-              <NdopUnderline>{hero.title.accent}</NdopUnderline>
+          <h1 id="hero-title" className="mt-6 text-display">
+            <span className="block">{hero.title.before}</span>{" "}
+            <span className="block whitespace-nowrap">
+              <NdopUnderline>
+                <RotatingWord words={hero.words} />
+              </NdopUnderline>
               {hero.title.after.slice(0, 1)}
-            </span>
-            {hero.title.after.slice(1)}
+            </span>{" "}
+            <span className="block">{hero.title.after.slice(2)}</span>
           </h1>
           <p className="mt-6 max-w-[34rem] text-body text-text-secondary text-pretty sm:text-title-3 sm:font-normal">
             {hero.lead}
@@ -127,33 +203,25 @@ function Hero() {
           </ul>
         </div>
 
-        <figure id="exemple" className="relative mx-auto flex scroll-mt-24 flex-col items-center gap-9">
-          <div inert className="relative w-[19rem] max-w-full sm:w-[20rem]">
-            <PhoneFrame className="w-full">
-              <SamplePage />
-            </PhoneFrame>
-            <Shell radius={14} className="absolute -bottom-6 -left-3 w-max rotate-[-4deg] shadow-raised sm:-left-16">
-              <ShellCell className="flex items-center gap-3 p-3">
-                <span className="grid size-11 shrink-0 place-items-center rounded-[10px] bg-text-primary text-bg-page squircle">
-                  <QrCodeIcon className="size-7" />
-                </span>
-                <span className="flex flex-col">
-                  <span className="text-subhead font-semibold">QR vitrine</span>
-                  <span className="text-footnote whitespace-nowrap text-text-secondary tabular">
-                    97 scans · 7 jours
-                  </span>
-                </span>
-              </ShellCell>
-            </Shell>
-          </div>
+        <figure id="exemple" className="relative flex min-w-0 scroll-mt-24 flex-col items-center gap-4">
+          <DeviceCarousel
+            slides={showcaseVariants.map((variant) => ({
+              key: variant.key,
+              name: variant.name,
+              node: <variant.Component profile={numzer0} />,
+            }))}
+            island={<LiveIsland notes={islandNotes} />}
+          />
           <figcaption className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-footnote text-text-tertiary">
-            <span>Exemple de page tiekMoi</span>
+            <span>Exemple : la page de NumZer0 en trois styles, avec ses vraies images</span>
             <span aria-hidden="true">·</span>
             <a
-              href="/b/patisserie-saint-michel"
+              href="https://www.numzer0.store/fr"
+              target="_blank"
+              rel="noopener noreferrer"
               className="font-medium text-accent-text underline-offset-4 hover:underline"
             >
-              Ouvrir la page réelle
+              numzer0.store
             </a>
           </figcaption>
         </figure>
@@ -169,32 +237,44 @@ function Features() {
     <section aria-labelledby="features-title" className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
       <SectionHeader
         id="features-title"
-        eyebrow="En un scan"
         title="Tout ce que vos clients cherchent, au même endroit."
         lead="Vos clients ne fouillent plus votre page Facebook pour trouver un numéro ou des horaires. Ils scannent, ils voient, ils vous écrivent."
       />
-      <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {features.map((feature) => (
-          <li key={feature.key}>
-            <Shell radius={22} className="h-full">
-              <ShellCell className="flex h-full flex-col gap-4 p-5">
-                <span
+      <ul className="mt-12 grid gap-3 lg:grid-cols-3">
+        {features.map((feature) => {
+          const wide = feature.key === "whatsapp" || feature.key === "stats";
+          return (
+            <li key={feature.key} className={cn("reveal", featureSpan[feature.key])}>
+              <Shell radius={24} className="h-full">
+                <ShellCell
                   className={cn(
-                    "grid size-11 place-items-center rounded-[12px] text-white squircle [--solar-stroke-width:1.75] [&_svg]:size-6",
-                    tileTone[feature.key],
+                    "flex h-full flex-col gap-6 overflow-hidden p-5 sm:p-6",
+                    wide && "lg:grid lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-10",
                   )}
-                  aria-hidden="true"
                 >
-                  {featureIcons[feature.key]}
-                </span>
-                <span className="flex flex-col gap-1.5">
-                  <h3 className="text-headline">{feature.title}</h3>
-                  <p className="text-callout text-text-secondary text-pretty">{feature.text}</p>
-                </span>
-              </ShellCell>
-            </Shell>
-          </li>
-        ))}
+                  <span className={cn("flex flex-col gap-3", !wide && "order-last")}>
+                    <span
+                      className={cn(
+                        "grid size-10 place-items-center rounded-[11px] squircle [--solar-stroke-width:1.75] [&_svg]:size-[22px]",
+                        tileTone[feature.key],
+                      )}
+                      aria-hidden="true"
+                    >
+                      {featureIcons[feature.key]}
+                    </span>
+                    <span className="flex flex-col gap-1.5">
+                      <h3 className="text-headline">{feature.title}</h3>
+                      <p className="text-callout text-text-secondary text-pretty">{feature.text}</p>
+                    </span>
+                  </span>
+                  <InView className={cn("relative", feature.key === "whatsapp" && "pt-6")}>
+                    {featureArt[feature.key]}
+                  </InView>
+                </ShellCell>
+              </Shell>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
@@ -202,33 +282,37 @@ function Features() {
 
 /* ---- Fonctionnement -------------------------------------------------------------- */
 
+const stepArt = [<FormArt key="form" />, <StorefrontArt key="store" />, <NotifyArt key="notify" />];
+
 function Steps() {
   return (
     <section
       id="fonctionnement"
       aria-labelledby="steps-title"
-      className="mx-auto grid w-full max-w-6xl scroll-mt-20 items-start gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]"
+      className="mx-auto w-full max-w-6xl scroll-mt-20 px-4 py-20 sm:px-6"
     >
       <SectionHeader
         id="steps-title"
-        eyebrow="Fonctionnement"
         title="Trois étapes, et vos clients vous trouvent."
         lead="Pas de site à construire ni de logiciel à installer. Votre page se remplit comme un formulaire, depuis votre téléphone."
       />
-      <ol className="flex flex-col items-stretch">
+      <ol className="mt-12 grid gap-3 lg:grid-cols-3">
         {steps.map((step, index) => (
-          <li key={step.title} className="flex flex-col items-center">
+          <li key={step.title} className="reveal relative">
             {index > 0 ? (
-              <NdopJunction orientation="vertical" motif={index === 1 ? "points" : "losange"} className="h-14" />
+              <NdopArrow variant="curve" className="absolute top-10 -left-7 z-10 h-9 w-11 -rotate-12 max-lg:hidden" />
             ) : null}
-            <Shell radius={22} className="w-full">
-              <ShellCell className="flex items-start gap-4 p-5">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent-subtle text-headline text-accent-text tabular">
-                  {index + 1}
-                </span>
-                <span className="flex flex-col gap-1">
-                  <h3 className="text-headline">{step.title}</h3>
-                  <p className="text-callout text-text-secondary text-pretty">{step.text}</p>
+            <Shell radius={24} className="h-full">
+              <ShellCell className="flex h-full flex-col gap-6 p-5 sm:p-6">
+                <InView className="grid min-h-56 place-items-center [&>*]:w-full">{stepArt[index]}</InView>
+                <span className="flex items-start gap-3.5">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-accent-subtle text-headline text-accent-text tabular">
+                    {index + 1}
+                  </span>
+                  <span className="flex flex-col gap-1">
+                    <h3 className="text-headline">{step.title}</h3>
+                    <p className="text-callout text-text-secondary text-pretty">{step.text}</p>
+                  </span>
                 </span>
               </ShellCell>
             </Shell>
@@ -241,31 +325,59 @@ function Steps() {
 
 /* ---- Secteurs -------------------------------------------------------------------- */
 
+const marqueeMotifs: NdopMotif[] = ["roue", "losange", "points", "spirale", "etoile", "perles", "marches"];
+
+function SectorRow({ items, reverse = false }: { items: readonly string[]; reverse?: boolean }) {
+  return (
+    <div className="overflow-hidden mask-fade-x">
+      <ul
+        className={cn(
+          "flex w-max animate-marquee gap-2 py-1 hover:[animation-play-state:paused]",
+          reverse && "[animation-direction:reverse] [animation-duration:72s]",
+        )}
+      >
+        {[...items, ...items].map((sector, index) => (
+          <li
+            key={`${sector}-${index}`}
+            aria-hidden={index >= items.length ? "true" : undefined}
+            className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-bg-surface ps-3 pe-4 text-callout shadow-(--shadow-border)"
+          >
+            <NdopMotifGlyph motif={marqueeMotifs[index % marqueeMotifs.length]} className="size-4 text-accent-text" />
+            {sector}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function Sectors() {
+  const half = Math.ceil(sectors.length / 2);
   return (
     <section id="secteurs" aria-labelledby="sectors-title" className="relative isolate scroll-mt-20 overflow-hidden">
-      <NdopTexture corner="bottom-left" size={320} seed={12} strength={0.6} className="-z-10" />
-      <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
+      <NdopTexture corner="bottom-left" size={340} seed={12} strength={0.55} className="-z-10" />
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-4 py-20 sm:px-6 lg:grid-cols-[0.85fr_1.15fr]">
         <SectionHeader
           id="sectors-title"
-          eyebrow="Pour tous les commerces"
           title={
             <>
               Vos clients vous cherchent <NdopEncircle>déjà</NdopEncircle>.
             </>
           }
-          lead="« restaurant douala » est tapé près de 2 900 fois par mois sur Google (décembre 2026). Les réponses sont surtout des pages Facebook et des annuaires : une page claire, tenue par vous, a sa place."
+          lead={
+            <>
+              « restaurant douala » est tapé près de{" "}
+              <span className="font-semibold text-text-primary tabular">2 900</span> fois par mois sur Google (décembre
+              2026). Les réponses sont surtout des pages Facebook et des annuaires : une page claire, tenue par vous, a
+              sa place. À Douala, à Yaoundé, et dans les dix régions.
+            </>
+          }
         />
-        <ul className="mt-10 flex flex-wrap gap-2">
-          {sectors.map((sector) => (
-            <li
-              key={sector}
-              className="flex h-10 items-center rounded-full bg-bg-surface px-4 text-callout shadow-(--shadow-border)"
-            >
-              {sector}
-            </li>
-          ))}
-        </ul>
+        <CameroonMap />
+      </div>
+      <div className="flex flex-col gap-2 pb-20">
+        <SectorRow items={sectors.slice(0, half)} />
+        <SectorRow items={sectors.slice(half)} reverse />
       </div>
     </section>
   );
@@ -278,22 +390,40 @@ function Pricing() {
     <section
       id="tarifs"
       aria-labelledby="pricing-title"
-      className="mx-auto grid w-full max-w-6xl scroll-mt-20 items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2"
+      className="mx-auto grid w-full max-w-6xl scroll-mt-20 items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[0.8fr_1.2fr]"
     >
       <SectionHeader
         id="pricing-title"
-        eyebrow="Tarifs"
         title="Gratuit pour commencer."
         lead="Tout ce qu'il faut pour un commerce, sans carte bancaire. Des offres pour les équipes et les domaines personnalisés viendront plus tard."
       />
-      <Shell radius={26}>
-        <ShellCell className="relative flex flex-col gap-6 overflow-hidden p-6 sm:p-8">
-          <NdopTexture corner="top-right" size={170} seed={9} strength={0.7} />
-          <div className="relative flex items-baseline gap-2">
-            <span className="text-large-title">0&nbsp;FCFA</span>
-            <span className="text-callout text-text-secondary">par mois</span>
-          </div>
-          <ul className="relative flex flex-col gap-3">
+      {/* Un ticket : talon à gauche, détail à droite, perforé entre les deux. */}
+      <div className="reveal relative grid overflow-hidden rounded-[28px] bg-bg-surface shadow-raised sm:grid-cols-[0.75fr_1.25fr]">
+        <div className="relative flex flex-col justify-between gap-6 overflow-hidden bg-accent-solid p-6 text-text-on-accent sm:p-8">
+          <NdopTexture corner="top-right" size={200} seed={9} tone="on-accent" strength={0.8} />
+          <span className="relative font-mono text-[11px] font-medium tracking-[0.16em] uppercase opacity-80">
+            Plan gratuit
+          </span>
+          <span className="relative flex flex-col">
+            <span className="text-[4.5rem] leading-none font-semibold tracking-[-0.04em]">0</span>
+            <span className="text-headline">FCFA par mois</span>
+          </span>
+          <NdopStamp motif="etoile" tone="on-accent" className="absolute right-5 bottom-5 size-12 opacity-60" />
+        </div>
+        <span
+          aria-hidden="true"
+          className="absolute top-0 bottom-0 left-[37.5%] hidden w-0 border-l-2 border-dashed border-bg-page sm:block"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute -top-3 left-[37.5%] hidden size-6 -translate-x-1/2 rounded-full bg-bg-page sm:block"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute -bottom-3 left-[37.5%] hidden size-6 -translate-x-1/2 rounded-full bg-bg-page sm:block"
+        />
+        <div className="flex flex-col gap-6 p-6 sm:p-8">
+          <ul className="flex flex-col gap-3">
             {freePlan.map((item) => (
               <li key={item} className="flex items-center gap-3 text-body">
                 <CheckCircleIcon className="size-5 shrink-0 text-accent-text" aria-hidden="true" />
@@ -301,14 +431,11 @@ function Pricing() {
               </li>
             ))}
           </ul>
-          <a
-            href="/inscription"
-            className={cn(buttonVariants({ variant: "filled", size: "xl", block: true }), "relative")}
-          >
+          <a href="/inscription" className={buttonVariants({ variant: "filled", size: "xl", block: true })}>
             Créer ma page gratuitement
           </a>
-        </ShellCell>
-      </Shell>
+        </div>
+      </div>
     </section>
   );
 }
@@ -322,7 +449,10 @@ function Questions() {
       aria-labelledby="faq-title"
       className="mx-auto grid w-full max-w-6xl scroll-mt-20 items-start gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[0.8fr_1.2fr]"
     >
-      <SectionHeader id="faq-title" eyebrow="Questions" title="Ce qu'on nous demande." />
+      <div className="flex flex-col gap-6 lg:sticky lg:top-24">
+        <SectionHeader id="faq-title" title="Ce qu'on nous demande." />
+        <NdopMotifGlyph motif="spirale" stitched className="size-16 text-accent-text opacity-40 max-lg:hidden" />
+      </div>
       <Accordion>
         {faq.map((item, index) => (
           <AccordionItem key={item.question} value={`q${index}`} question={item.question}>
@@ -338,10 +468,10 @@ function Questions() {
 
 function FinalCall() {
   return (
-    <section aria-labelledby="final-title" className="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-6">
-      <div className="relative isolate overflow-hidden rounded-2xl bg-accent-solid px-6 py-14 text-text-on-accent squircle sm:px-12">
-        <NdopTexture corner="top-right" size={300} seed={6} tone="on-accent" />
-        <NdopTexture corner="bottom-left" size={180} seed={2} tone="on-accent" strength={0.6} />
+    <section aria-labelledby="final-title" className="mx-auto w-full max-w-6xl px-4 pb-24 sm:px-6">
+      <div className="reveal relative isolate grid items-center gap-10 overflow-hidden rounded-2xl bg-accent-solid px-6 py-14 text-text-on-accent squircle sm:px-12 lg:grid-cols-[1fr_auto]">
+        <NdopTexture corner="top-right" size={320} seed={6} tone="on-accent" />
+        <NdopTexture corner="bottom-left" size={190} seed={2} tone="on-accent" strength={0.6} />
         <div className="relative flex max-w-xl flex-col items-start gap-5">
           <h2 id="final-title" className="text-title-1 text-balance sm:text-large-title">
             Votre page, aujourd&apos;hui. Votre QR code, ce soir sur la vitrine.
@@ -351,6 +481,13 @@ function FinalCall() {
             Créer ma page
           </a>
         </div>
+        <span
+          aria-hidden="true"
+          className="relative mx-auto flex rotate-[5deg] flex-col items-center gap-2 rounded-[26px] bg-white p-4 text-[oklch(0.18_0.02_263)] shadow-[0_30px_60px_-20px_oklch(0_0_0/0.5)] transition-transform duration-500 ease-spring hover:rotate-0 max-lg:hidden"
+        >
+          <QrScan seed={21} className="size-36" />
+          <span className="font-mono text-[11px] font-medium tracking-[0.1em]">tiekmoi.com/b/votre-commerce</span>
+        </span>
       </div>
     </section>
   );

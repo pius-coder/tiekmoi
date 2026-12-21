@@ -85,6 +85,12 @@ export function MarketingFooter() {
         </nav>
       </div>
       <p className="mx-auto w-full max-w-6xl px-4 pb-8 text-footnote text-text-tertiary sm:px-6">© 2026 tiekMoi</p>
+      {/* La signature : le nom en trame de points, qui s'efface vers le bas. */}
+      <div aria-hidden="true" className="overflow-hidden mask-fade-b select-none">
+        <p className="mx-auto -mb-[0.22em] w-full max-w-6xl px-2 text-center text-[clamp(5rem,23vw,19rem)] leading-[0.9] font-semibold tracking-[-0.05em] text-accent-text/45 text-dotted">
+          tiekMoi
+        </p>
+      </div>
     </footer>
   );
 }

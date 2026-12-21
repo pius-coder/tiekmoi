@@ -66,6 +66,14 @@
 
   --animate-spinner: spinner 1s steps(8) infinite;
   --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-scan: scan 3.2s var(--ease-sheet) infinite;
+  --animate-marquee: marquee 60s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.6s var(--ease-spring) infinite;
+  --animate-blink: blink 1.05s steps(1) infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-typing: typing 1.3s ease-in-out infinite;
+  --animate-word-in: word-in 0.62s var(--ease-spring) both;
+  --animate-word-out: word-out 0.42s var(--ease-spring) both;
 }
 
 /* Ombres : élévation par ombres superposées, structure par bordures (better-ui).
@@ -297,4 +305,253 @@
 .theme-switching,
 .theme-switching * {
   transition: none !important;
+}
+
+/* --- Landing : trames, apparitions et boucles d'illustration -------------------------
+ * Trois règles : rien ne bouge tant que ce n'est pas à l'écran ([data-inview], posé par
+ * <InView>), tout s'arrête si l'utilisateur réduit les animations, et rien n'anime une
+ * propriété qui relance la mise en page. */
+
+@utility dot-grid {
+  background-image: radial-gradient(color-mix(in oklab, currentColor 30%, transparent) 1px, transparent 1.35px);
+  background-size: 14px 14px;
+}
+
+@utility text-dotted {
+  background-image: radial-gradient(currentColor 1.2px, transparent 1.55px);
+  background-size: 6px 6px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility mask-fade-x {
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+
+@utility mask-fade-b {
+  mask-image: linear-gradient(180deg, #000 30%, transparent);
+}
+
+@keyframes scan {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 100%;
+  }
+}
+
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+
+@keyframes pulse-ring {
+  from {
+    scale: 1;
+    opacity: 0.55;
+  }
+  to {
+    scale: 3.2;
+    opacity: 0;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    translate: 0 0;
+    opacity: 0.35;
+  }
+  30% {
+    translate: 0 -3px;
+    opacity: 1;
+  }
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    translate: 0 0.32em;
+    filter: blur(8px);
+  }
+}
+
+@keyframes word-out {
+  to {
+    opacity: 0;
+    translate: 0 -0.28em;
+    filter: blur(8px);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
+    filter: blur(6px);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.92;
+    translate: 0 0.5rem;
+    filter: blur(4px);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bar {
+  from {
+    scale: 1 0;
+  }
+}
+
+/* Compteur qui monte jusqu'à --to (propriété enregistrée, animée en CSS seul). */
+@property --tick {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes tick {
+  from {
+    --tick: 0;
+  }
+}
+
+.iv-tick {
+  --tick: var(--to);
+  counter-reset: tick var(--tick);
+  animation: tick 1.8s var(--ease-sheet) 0.2s both;
+  animation-play-state: paused;
+}
+.iv-tick::after {
+  content: counter(tick);
+}
+
+@keyframes type-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+.iv-type {
+  animation: type-in var(--type-duration, 1.2s) steps(var(--type-steps, 18)) both;
+  animation-play-state: paused;
+}
+
+@keyframes switch-on {
+  to {
+    translate: 1.25rem 0;
+  }
+}
+
+.iv-switch {
+  animation: switch-on 0.45s var(--ease-spring) both;
+  animation-play-state: paused;
+}
+
+/* Une séquence : chaque pièce attend son tour (animation-delay) puis entre une fois. */
+.iv-pop,
+.iv-draw,
+.iv-bar {
+  animation-play-state: paused;
+}
+.iv-pop {
+  animation: pop 0.6s var(--ease-spring) both;
+}
+.iv-draw {
+  stroke-dasharray: 1 1;
+  animation: draw 1.6s var(--ease-sheet) both;
+}
+.iv-bar {
+  transform-origin: bottom;
+  animation: bar 0.9s var(--ease-spring) both;
+}
+[data-inview="true"] :is(.iv-pop, .iv-draw, .iv-bar, .iv-tick, .iv-type, .iv-switch),
+[data-inview="true"] .iv-loop {
+  animation-play-state: running;
+}
+.iv-loop {
+  animation-play-state: paused;
+}
+
+/* Carrousel de téléphones : le voisin rapetisse et pâlit selon sa distance au centre. */
+@keyframes carousel-focus {
+  0%,
+  100% {
+    scale: 0.84;
+    opacity: 0.45;
+  }
+  50% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .carousel-slide {
+      animation: carousel-focus linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iv-pop,
+  .iv-draw,
+  .iv-bar,
+  .iv-tick,
+  .iv-type,
+  .iv-loop,
+  .animate-scan,
+  .animate-marquee,
+  .animate-pulse-ring,
+  .animate-float,
+  .animate-typing,
+  .animate-blink,
+  .iv-switch {
+    animation: none !important;
+  }
+  .iv-switch {
+    translate: 1.25rem 0;
+  }
 }

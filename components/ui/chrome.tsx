@@ -120,67 +120,179 @@ export function TabBar({
 }
 
 /* ---- Cadre iPhone -----------------------------------------------------------------
- * Pour l'aperçu en direct dans l'éditeur et la vitrine. Proportions d'un iPhone récent,
- * Dynamic Island, barre d'état. Le contenu défile à l'intérieur de l'écran.
+ * Un iPhone 16 Pro dessiné à l'échelle (71,5 × 149,6 mm) : cadre titane, verre noir, écran
+ * aux rayons concentriques, Dynamic Island avec son objectif, boutons latéraux en relief,
+ * barre d'état et barre d'accueil. Toutes les cotes sont en cqw (largeur de l'appareil) :
+ * le téléphone reste juste à toutes les tailles. `island` remplace la pastille noire par
+ * une île vivante (notification) ; `screenClassName` règle le fond de l'écran.
  */
+
+const sideKey =
+  "absolute w-[0.95cqw] bg-[linear-gradient(180deg,oklch(0.42_0.006_263),oklch(0.33_0.006_263)_35%,oklch(0.3_0.006_263)_50%,oklch(0.34_0.006_263)_70%,oklch(0.42_0.006_263))]";
 
 export function PhoneFrame({
   children,
   className,
+  screenClassName,
+  statusBarClassName,
+  island,
+  viewport,
   time = "9:41",
 }: {
   children: React.ReactNode;
   className?: string;
+  screenClassName?: string;
+  /** Couleur de la barre d'état, par exemple text-white sur une couverture foncée. */
+  statusBarClassName?: string;
+  island?: React.ReactNode;
+  /**
+   * Largeur en points de l'écran simulé (393 pour un iPhone 16 Pro). Le contenu est alors
+   * composé à la vraie taille iOS (texte 17 pt, marges 16 pt, zone sûre 54 pt en haut) puis
+   * réduit avec zoom : il se lit comme une capture, au lieu d'un texte d'ordinateur tassé.
+   * La largeur du téléphone se donne alors en pixels, sans unité, par --phone-w (304 par
+   * défaut), par exemple className="[--phone-w:296] sm:[--phone-w:320]".
+   */
+  viewport?: number;
   time?: string;
 }) {
   return (
     <div
+      data-slot="phone-frame"
       className={cn(
-        "relative aspect-[393/852] w-[min(100%,20rem)] shrink-0 rounded-[3.25rem] bg-[oklch(0.18_0.012_263)] p-[0.6rem]",
-        "shadow-[0_0_0_1.5px_oklch(0.42_0.012_263),0_0_0_3px_oklch(0.14_0.012_263),0_30px_60px_-20px_oklch(0_0_0/0.45)]",
+        "relative shrink-0 [container-type:inline-size]",
+        viewport ? "w-[calc(var(--phone-w,304)*1px)]" : "w-[min(100%,20rem)]",
         className,
       )}
     >
+      {/* Boutons : action, volume +, volume −, à gauche ; latéral et commande d'appareil photo à droite. */}
       <span
         aria-hidden="true"
-        className="absolute top-[22%] -left-[3px] h-[7%] w-[3px] rounded-l bg-[oklch(0.3_0.012_263)]"
+        className={cn(
+          sideKey,
+          "top-[17%] -left-[0.8cqw] h-[4.6%] rounded-l-[0.6cqw] shadow-[-1px_0_0_oklch(1_0_0/0.14)]",
+        )}
       />
       <span
         aria-hidden="true"
-        className="absolute top-[31%] -left-[3px] h-[7%] w-[3px] rounded-l bg-[oklch(0.3_0.012_263)]"
+        className={cn(
+          sideKey,
+          "top-[24.5%] -left-[0.8cqw] h-[8.4%] rounded-l-[0.6cqw] shadow-[-1px_0_0_oklch(1_0_0/0.14)]",
+        )}
       />
       <span
         aria-hidden="true"
-        className="absolute top-[26%] -right-[3px] h-[11%] w-[3px] rounded-r bg-[oklch(0.3_0.012_263)]"
+        className={cn(
+          sideKey,
+          "top-[34.6%] -left-[0.8cqw] h-[8.4%] rounded-l-[0.6cqw] shadow-[-1px_0_0_oklch(1_0_0/0.14)]",
+        )}
       />
-      <div className="relative size-full overflow-hidden rounded-[2.7rem] bg-bg-page [container-type:size]">
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 z-40 flex h-12 items-center justify-between px-7 pt-1 text-subhead font-semibold tabular"
-        >
-          <span>{time}</span>
-          <span className="flex items-center gap-1">
-            <svg viewBox="0 0 18 12" className="h-2.5 w-4 fill-current">
-              <rect x="0" y="8" width="3" height="4" rx="1" />
-              <rect x="5" y="5.5" width="3" height="6.5" rx="1" />
-              <rect x="10" y="3" width="3" height="9" rx="1" />
-              <rect x="15" y="0" width="3" height="12" rx="1" />
-            </svg>
-            <svg viewBox="0 0 27 13" className="h-3 w-6 fill-current">
-              <rect x="0.5" y="0.5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity="0.4" />
-              <rect x="2" y="2" width="18" height="9" rx="2" />
-              <rect x="24.5" y="4" width="1.8" height="5" rx="0.9" opacity="0.4" />
-            </svg>
-          </span>
-        </div>
-        <span
-          aria-hidden="true"
-          className="absolute top-[0.6rem] left-1/2 z-50 h-[1.85rem] w-[6.6rem] -translate-x-1/2 rounded-full bg-black"
-        />
-        <div className="absolute inset-0 overflow-y-auto overscroll-contain pt-12 [scrollbar-width:none]">
-          {children}
+      <span
+        aria-hidden="true"
+        className={cn(
+          sideKey,
+          "top-[27%] -right-[0.8cqw] h-[13%] rounded-r-[0.6cqw] shadow-[1px_0_0_oklch(1_0_0/0.14)]",
+        )}
+      />
+      <span
+        aria-hidden="true"
+        className="absolute top-[57%] -right-[0.35cqw] h-[7%] w-[0.5cqw] rounded-r-[0.4cqw] bg-[oklch(0.24_0.006_263)]"
+      />
+      {/* Cadre titane : dégradé brossé, arête claire, ombres d'objet posé. */}
+      <div
+        className={cn(
+          "relative aspect-[71.5/149.6] rounded-[16.6cqw] p-[0.9cqw]",
+          "bg-[linear-gradient(145deg,oklch(0.46_0.006_263),oklch(0.36_0.006_263)_18%,oklch(0.31_0.006_263)_34%,oklch(0.38_0.006_263)_52%,oklch(0.45_0.006_263)_70%,oklch(0.35_0.006_263)_86%,oklch(0.29_0.006_263))]",
+          "shadow-[inset_0_0_0_0.5px_oklch(1_0_0/0.3),0_0_0_0.5px_oklch(0_0_0/0.5),0_2px_4px_oklch(0_0_0/0.12),0_24px_48px_-14px_oklch(0_0_0/0.4),0_60px_100px_-40px_oklch(0.25_0.08_263/0.45)]",
+        )}
+      >
+        {/* Verre noir autour de l'écran. */}
+        <div className="relative size-full rounded-[15.7cqw] bg-[oklch(0.08_0.004_263)] p-[2.1cqw] shadow-[inset_0_0_0_0.4cqw_oklch(0.13_0.004_263)]">
+          <div
+            className={cn(
+              "relative size-full overflow-hidden rounded-[13.6cqw] bg-bg-page text-text-primary",
+              screenClassName,
+            )}
+          >
+            <div
+              aria-hidden="true"
+              className={cn(
+                "pointer-events-none absolute inset-x-0 top-0 z-40 flex h-[12.4cqw] items-center justify-between px-[7.4cqw] pt-[0.6cqw] text-[4.1cqw] font-semibold tracking-[-0.01em] tabular",
+                statusBarClassName,
+              )}
+            >
+              <span className="w-[16cqw] text-center">{time}</span>
+              <span className="flex items-center gap-[1.3cqw]">
+                <svg viewBox="0 0 17 11" className="h-[2.9cqw] fill-current">
+                  <rect x="0" y="7.2" width="3" height="3.8" rx="0.9" />
+                  <rect x="4.6" y="5" width="3" height="6" rx="0.9" />
+                  <rect x="9.2" y="2.6" width="3" height="8.4" rx="0.9" />
+                  <rect x="13.8" y="0" width="3" height="11" rx="0.9" />
+                </svg>
+                <svg viewBox="0 0 16 11.5" className="h-[2.9cqw] fill-current">
+                  <path d="M8 2.3c2.2 0 4.2.8 5.8 2.2.2.2.5.2.7 0l.9-1c.2-.2.2-.5 0-.7A10.6 10.6 0 0 0 8 0C5.2 0 2.6 1 .6 2.8c-.2.2-.2.5 0 .7l.9 1c.2.2.5.2.7 0A8.5 8.5 0 0 1 8 2.3Z" />
+                  <path d="M8 5.8c1.2 0 2.4.4 3.3 1.2.2.2.5.2.7 0l.9-1c.2-.2.2-.5 0-.7A7.3 7.3 0 0 0 8 3.5c-1.8 0-3.6.6-5 1.8-.2.2-.2.5 0 .7l.9 1c.2.2.5.2.7 0A5 5 0 0 1 8 5.8Z" />
+                  <path d="M10.4 8.3c.2-.2.2-.5 0-.7A3.6 3.6 0 0 0 8 6.8c-.9 0-1.7.3-2.4.8-.2.2-.2.5 0 .7l2 2.1c.2.2.6.2.8 0l2-2.1Z" />
+                </svg>
+                <svg viewBox="0 0 27 13" className="h-[3.1cqw]">
+                  <rect
+                    x="0.5"
+                    y="0.5"
+                    width="23"
+                    height="12"
+                    rx="3.8"
+                    fill="none"
+                    stroke="currentColor"
+                    opacity="0.38"
+                  />
+                  <rect x="2" y="2" width="17" height="9" rx="2.3" fill="currentColor" />
+                  <path d="M25 4.4v4.2a2.2 2.2 0 0 0 0-4.2Z" fill="currentColor" opacity="0.4" />
+                </svg>
+              </span>
+            </div>
+            {island ?? (
+              <span
+                aria-hidden="true"
+                className="absolute top-[2.7cqw] left-1/2 z-50 flex h-[8.6cqw] w-[29cqw] -translate-x-1/2 items-center justify-end rounded-full bg-black pe-[2.6cqw]"
+              >
+                <PhoneLens />
+              </span>
+            )}
+            {viewport ? (
+              <div className="absolute inset-0 overflow-x-hidden overflow-y-auto overscroll-contain [scrollbar-width:none]">
+                <div
+                  className="min-h-full"
+                  style={{ width: viewport, zoom: `calc(var(--phone-w, 304) * 0.94 / ${viewport})` }}
+                >
+                  {children}
+                </div>
+              </div>
+            ) : (
+              <div className="absolute inset-0 overflow-y-auto overscroll-contain pt-[12.4cqw] [scrollbar-width:none]">
+                {children}
+              </div>
+            )}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-[1.9cqw] left-1/2 z-40 h-[1.25cqw] w-[33cqw] -translate-x-1/2 rounded-full bg-text-primary/85"
+            />
+            {/* Reflet du verre, très léger. */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-40 bg-[linear-gradient(118deg,oklch(1_0_0/0.09),transparent_32%,transparent_70%,oklch(0_0_0/0.04))]"
+            />
+          </div>
         </div>
       </div>
     </div>
+  );
+}
+
+/** Objectif de la caméra frontale, dans la Dynamic Island. */
+export function PhoneLens() {
+  return (
+    <span
+      aria-hidden="true"
+      className="size-[2.7cqw] rounded-full bg-[radial-gradient(circle_at_32%_30%,oklch(0.42_0.06_263),oklch(0.16_0.03_263)_55%,oklch(0_0_0))] shadow-[inset_0_0_1px_oklch(0.7_0.1_263/0.5)]"
+    />
   );
 }

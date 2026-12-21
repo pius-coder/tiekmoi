@@ -1,0 +1,130 @@
+"use client";
+
+import { AltArrowLeftIcon } from "@solar-icons/react/linear/alt-arrow-left";
+import { AltArrowRightIcon } from "@solar-icons/react/linear/alt-arrow-right";
+import * as React from "react";
+import { PhoneFrame } from "@/components/ui/chrome";
+import { haptic } from "@/lib/haptics";
+import { cn } from "@/lib/utils";
+import { useReducedMotion } from "./live-island";
+
+/*
+ * Le carrousel de téléphones : un style par diapositive, le premier (Profil) au centre.
+ * Défilement natif avec aimantation (le doigt glisse, la souris tire ou clique les
+ * flèches), les voisins rapetissent et pâlissent selon leur distance au centre (animation
+ * liée au défilement, CSS seul), et la pastille du style actif suit. Un tic haptique
+ * marque chaque changement fait par l'utilisateur.
+ */
+
+export interface DeviceSlide {
+  key: string;
+  name: string;
+  node: React.ReactNode;
+}
+
+export function DeviceCarousel({ slides, island }: { slides: readonly DeviceSlide[]; island?: React.ReactNode }) {
+  const track = React.useRef<HTMLDivElement>(null);
+  const [active, setActive] = React.useState(0);
+  const reduced = useReducedMotion();
+  const touched = React.useRef(false);
+  const current = React.useRef(0);
+
+  React.useEffect(() => {
+    const root = track.current;
+    if (!root || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const index = Number((entry.target as HTMLElement).dataset.index);
+          if (index === current.current) continue;
+          if (touched.current) haptic("selection");
+          current.current = index;
+          setActive(index);
+        }
+      },
+      { root, threshold: 0.6 },
+    );
+    for (const slide of root.children) observer.observe(slide);
+    return () => observer.disconnect();
+  }, []);
+
+  const go = (index: number) => {
+    const root = track.current;
+    const slide = root?.children[index] as HTMLElement | undefined;
+    if (!root || !slide) return;
+    touched.current = true;
+    root.scrollTo({
+      left: slide.offsetLeft - (root.clientWidth - slide.clientWidth) / 2,
+      behavior: reduced ? "auto" : "smooth",
+    });
+  };
+
+  return (
+    <div className="flex w-full flex-col items-center gap-4">
+      <div className="flex rounded-full bg-bg-fill p-[3px]" aria-label="Styles de page">
+        {slides.map((slide, index) => (
+          <button
+            key={slide.key}
+            type="button"
+            aria-current={index === active ? "true" : undefined}
+            onClick={() => go(index)}
+            className={cn(
+              "h-9 rounded-full px-4 text-subhead font-semibold transition-[background-color,color,box-shadow] duration-200",
+              index === active
+                ? "bg-bg-surface text-text-primary shadow-raised"
+                : "text-text-secondary hover:text-text-primary",
+            )}
+          >
+            {slide.name}
+          </button>
+        ))}
+      </div>
+      <div className="relative w-full">
+        <div
+          ref={track}
+          onPointerDown={() => {
+            touched.current = true;
+          }}
+          className={cn(
+            "flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain py-4 mask-fade-x [scrollbar-width:none]",
+            "px-[calc(50%-var(--phone-w)*0.5px)] [--phone-w:268] sm:[--phone-w:300]",
+          )}
+        >
+          {slides.map((slide, index) => (
+            <div
+              key={slide.key}
+              data-index={index}
+              aria-label={`${slide.name}, ${index + 1} sur ${slides.length}`}
+              className="carousel-slide shrink-0 snap-center"
+            >
+              <div inert>
+                <PhoneFrame viewport={393} statusBarClassName="text-white" island={index === 0 ? island : undefined}>
+                  {slide.node}
+                </PhoneFrame>
+              </div>
+            </div>
+          ))}
+        </div>
+        {[
+          { side: "left-0", label: "Style précédent", icon: <AltArrowLeftIcon />, to: active - 1 },
+          { side: "right-0", label: "Style suivant", icon: <AltArrowRightIcon />, to: active + 1 },
+        ].map((arrow) => (
+          <button
+            key={arrow.side}
+            type="button"
+            aria-label={arrow.label}
+            disabled={arrow.to < 0 || arrow.to >= slides.length}
+            onClick={() => go(arrow.to)}
+            className={cn(
+              "absolute top-1/2 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-bg-surface text-text-primary shadow-raised transition-[opacity,scale] duration-200 pressed:scale-95 disabled:pointer-events-none disabled:opacity-0 pointer-fine:grid [&_svg]:size-5",
+              arrow.side,
+            )}
+          >
+            {arrow.icon}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}

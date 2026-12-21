@@ -1,11 +1,14 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import HomePage, { metadata } from "@/app/(marketing)/page";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import { MarketingFooter, MarketingHeader } from "@/components/layout/marketing-shell";
-import { faq, features, freePlan, sectors, SITE_URL, steps } from "./content";
+import { cameroonRegions } from "./illustrations/cameroon-data";
+import { numzer0 } from "./showcase/profiles";
+import { showcaseVariants } from "./showcase/variants";
+import { faq, features, freePlan, hero, sectors, SITE_URL, steps } from "./content";
 import { JsonLd, landingJsonLd } from "./json-ld";
 import { Landing } from "./landing";
 
@@ -45,10 +48,13 @@ describe("Page d'accueil (Landing)", () => {
     for (const step of steps) {
       expect(screen.getByRole("heading", { level: 3, name: step.title })).toBeInTheDocument();
     }
+    /* Défilé en boucle : chaque secteur est rendu deux fois, la copie est cachée aux lecteurs d'écran. */
     for (const sector of sectors) {
-      expect(screen.getByText(sector)).toBeInTheDocument();
+      const copies = screen.getAllByText(sector);
+      expect(copies).toHaveLength(2);
+      expect(copies.filter((node) => node.closest("[aria-hidden='true']"))).toHaveLength(1);
     }
-    expect(screen.getByText(/0\s*FCFA/)).toBeInTheDocument();
+    expect(screen.getByText("FCFA par mois")).toBeInTheDocument();
     for (const item of freePlan) {
       expect(screen.getByText(item)).toBeInTheDocument();
     }
@@ -56,7 +62,97 @@ describe("Page d'accueil (Landing)", () => {
     /* L'aperçu iPhone est décoratif et marqué inert pour éviter un piège de focus clavier. */
     const inertPreview = container.querySelector("#exemple [inert]");
     expect(inertPreview).not.toBeNull();
-    expect(inertPreview).toHaveTextContent("Pâtisserie Saint-Michel");
+    expect(inertPreview).toHaveTextContent("NumZer0");
+  });
+
+  it("sert le premier mot du titre aux moteurs, puis le fait tourner parmi les métiers", () => {
+    render(<Landing />);
+    const h1 = screen.getByRole("heading", { level: 1 });
+    expect(hero.words[0]).toBe("entreprise");
+    expect(h1).toHaveTextContent(hero.words[0]);
+    for (const word of hero.words.slice(1)) {
+      expect(h1).not.toHaveTextContent(word);
+    }
+  });
+
+  it("présente Profil en premier, puis Vitrine et Carte dans un carrousel, avec les images de NumZer0", () => {
+    const { container } = render(<Landing />);
+    const styles = screen.getByLabelText("Styles de page");
+    const buttons = within(styles).getAllByRole("button");
+    expect(buttons.map((button) => button.textContent)).toEqual(["Profil", "Vitrine", "Carte"]);
+    expect(buttons[0]).toHaveAttribute("aria-current", "true");
+    expect(buttons[1]).not.toHaveAttribute("aria-current");
+
+    showcaseVariants.forEach((variant, index) => {
+      expect(screen.getByLabelText(`${variant.name}, ${index + 1} sur 3`)).toBeInTheDocument();
+    });
+    /* Chaque écran est composé à 393 points puis réduit par zoom. */
+    const screens = container.querySelectorAll("#exemple [style*='zoom']");
+    expect(screens).toHaveLength(3);
+    for (const node of screens) expect((node as HTMLElement).style.width).toBe("393px");
+
+    const sources = [...container.querySelectorAll("#exemple img")].map((node) => node.getAttribute("src"));
+    expect(sources.length).toBeGreaterThan(20);
+    expect(sources.every((src) => src?.startsWith("/demo/numzer0/"))).toBe(true);
+    expect(screen.getByRole("link", { name: "numzer0.store" })).toHaveAttribute("href", "https://www.numzer0.store/fr");
+  });
+
+  it("donne aux trois styles le même profil : nom, chiffres et action principale", () => {
+    for (const variant of showcaseVariants) {
+      const { unmount } = render(<variant.Component profile={numzer0} />);
+      expect(screen.getByRole("heading", { name: numzer0.name })).toBeInTheDocument();
+      const [primary] = numzer0.actions;
+      expect(screen.getAllByText(new RegExp(`^(${primary.label}|${primary.short})$`)).length).toBeGreaterThan(0);
+      for (const tile of numzer0.tiles.slice(0, 6)) {
+        expect(screen.getAllByText(tile.caption).length).toBeGreaterThan(0);
+      }
+      unmount();
+    }
+    const Profil = showcaseVariants[0].Component;
+    render(<Profil profile={numzer0} />);
+    for (const stat of numzer0.stats) expect(screen.getByText(stat.value)).toBeInTheDocument();
+  });
+
+  it("montre les 10 régions du Cameroun et leur chef-lieu sur la carte", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<Landing />);
+
+    expect(cameroonRegions).toHaveLength(10);
+    expect(container.querySelectorAll("path[data-region]")).toHaveLength(10);
+    const list = screen.getByRole("list", { name: "Régions du Cameroun" });
+    expect(within(list).getAllByRole("button")).toHaveLength(10);
+
+    const littoral = within(list).getByRole("button", { name: /Littoral/ });
+    expect(littoral).toHaveAttribute("aria-pressed", "true");
+
+    await user.click(within(list).getByRole("button", { name: /Extrême-Nord/ }));
+    expect(within(list).getByRole("button", { name: /Extrême-Nord/ })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("Chef-lieu : Maroua")).toBeInTheDocument();
+  });
+
+  it("marque « exemple » les chiffres des illustrations et lance les animations à l'écran", () => {
+    /* Un observateur qui voit tout de suite chaque bloc : InView doit poser data-inview une fois. */
+    class SeeEverything {
+      constructor(private readonly callback: IntersectionObserverCallback) {}
+      observe(target: Element) {
+        this.callback([{ isIntersecting: true, target } as IntersectionObserverEntry], this as never);
+      }
+      disconnect() {}
+      unobserve() {}
+      takeRecords() {
+        return [];
+      }
+    }
+    vi.stubGlobal("IntersectionObserver", SeeEverything);
+    try {
+      const { container } = render(<Landing />);
+      expect(screen.getAllByText("Exemple").length).toBeGreaterThanOrEqual(2);
+      const blocks = container.querySelectorAll("[data-inview]");
+      expect(blocks.length).toBe(9);
+      for (const block of blocks) expect(block).toHaveAttribute("data-inview", "true");
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it("rend la FAQ interactive et cohérente avec le contenu source", async () => {
