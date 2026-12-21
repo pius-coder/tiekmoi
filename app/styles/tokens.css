@@ -1,0 +1,95 @@
+/* Généré par scripts/tokens.ts depuis design/colors.json. Ne pas modifier à la main. */
+
+/* Jetons sémantiques uniquement : la palette par défaut de Tailwind est retirée, pour qu'aucun
+   composant n'utilise bg-blue-600 au lieu d'un rôle (règle better-colors). */
+@theme {
+  --color-*: initial;
+  --color-white: oklch(1 0 0);
+  --color-black: oklch(0 0 0);
+  --color-bg-page: light-dark(oklch(0.975 0.007 85), oklch(0.145 0.012 268));
+  --color-bg-surface: light-dark(oklch(1 0 85), oklch(0.195 0.015 268));
+  --color-bg-raised: light-dark(oklch(0.995 0.003 85), oklch(0.225 0.017 268));
+  --color-bg-sunken: light-dark(oklch(0.945 0.008 85), oklch(0.24 0.017 268));
+  --color-bg-fill: light-dark(oklch(0.925 0.009 85), oklch(0.26 0.018 268));
+  --color-bg-fill-strong: light-dark(oklch(0.89 0.01 85), oklch(0.31 0.02 268));
+  --color-bg-pressed: light-dark(oklch(0.905 0.009 85), oklch(0.28 0.018 268));
+  --color-bg-control: light-dark(oklch(1 0 85), oklch(0.4 0.02 268));
+  --color-border-separator: light-dark(oklch(0.885 0.009 85), oklch(0.3 0.016 268));
+  --color-border-default: light-dark(oklch(0.66 0.012 85), oklch(0.52 0.02 268));
+  --color-border-strong: light-dark(oklch(0.52 0.012 85), oklch(0.62 0.02 268));
+  --color-border-focus: light-dark(oklch(0.55 0.18 268), oklch(0.72 0.14 268));
+  --color-text-primary: light-dark(oklch(0.205 0.012 85), oklch(0.965 0.005 268));
+  --color-text-secondary: light-dark(oklch(0.47 0.013 85), oklch(0.74 0.016 268));
+  --color-text-tertiary: light-dark(oklch(0.56 0.012 85), oklch(0.64 0.016 268));
+  --color-text-on-accent: light-dark(oklch(1 0 0), oklch(1 0 0));
+  --color-accent-subtle: light-dark(oklch(0.95 0.021 268), oklch(0.26 0.06 268));
+  --color-accent-border: light-dark(oklch(0.8 0.09 268), oklch(0.42 0.11 268));
+  --color-accent-solid: light-dark(oklch(0.45 0.17 268), oklch(0.53 0.17 268));
+  --color-accent-solid-hover: light-dark(oklch(0.4 0.16 268), oklch(0.49 0.165 268));
+  --color-accent-text: light-dark(oklch(0.47 0.17 268), oklch(0.76 0.12 268));
+  --color-success-subtle: light-dark(oklch(0.95 0.04 152), oklch(0.26 0.05 152));
+  --color-success-solid: light-dark(oklch(0.53 0.13 152), oklch(0.52 0.128 152));
+  --color-success-text: light-dark(oklch(0.47 0.12 152), oklch(0.78 0.14 152));
+  --color-warning-subtle: light-dark(oklch(0.96 0.029 75), oklch(0.28 0.05 70));
+  --color-warning-solid: light-dark(oklch(0.78 0.15 65), oklch(0.8 0.15 65));
+  --color-warning-text: light-dark(oklch(0.5 0.12 55), oklch(0.84 0.13 75));
+  --color-danger-subtle: light-dark(oklch(0.955 0.02 25), oklch(0.27 0.06 25));
+  --color-danger-solid: light-dark(oklch(0.55 0.2 25), oklch(0.58 0.2 25));
+  --color-danger-text: light-dark(oklch(0.52 0.19 25), oklch(0.74 0.15 22));
+  --color-gold-solid: light-dark(oklch(0.8 0.14 85), oklch(0.82 0.14 85));
+  --color-gold-text: light-dark(oklch(0.52 0.1 78), oklch(0.84 0.12 85));
+  --color-whatsapp-solid: light-dark(oklch(0.53 0.128 152), oklch(0.53 0.128 152));
+}
+
+/* Un seul mécanisme de thème : color-scheme. Le système décide par défaut ;
+   data-theme="light" | "dark" sur <html> force un thème. */
+:root {
+  color-scheme: light dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Navigateurs sans light-dark() (avant Chrome 123, Safari 17.5) : thème clair. */
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+    --color-bg-page: oklch(0.975 0.007 85);
+    --color-bg-surface: oklch(1 0 85);
+    --color-bg-raised: oklch(0.995 0.003 85);
+    --color-bg-sunken: oklch(0.945 0.008 85);
+    --color-bg-fill: oklch(0.925 0.009 85);
+    --color-bg-fill-strong: oklch(0.89 0.01 85);
+    --color-bg-pressed: oklch(0.905 0.009 85);
+    --color-bg-control: oklch(1 0 85);
+    --color-border-separator: oklch(0.885 0.009 85);
+    --color-border-default: oklch(0.66 0.012 85);
+    --color-border-strong: oklch(0.52 0.012 85);
+    --color-border-focus: oklch(0.55 0.18 268);
+    --color-text-primary: oklch(0.205 0.012 85);
+    --color-text-secondary: oklch(0.47 0.013 85);
+    --color-text-tertiary: oklch(0.56 0.012 85);
+    --color-text-on-accent: oklch(1 0 0);
+    --color-accent-subtle: oklch(0.95 0.021 268);
+    --color-accent-border: oklch(0.8 0.09 268);
+    --color-accent-solid: oklch(0.45 0.17 268);
+    --color-accent-solid-hover: oklch(0.4 0.16 268);
+    --color-accent-text: oklch(0.47 0.17 268);
+    --color-success-subtle: oklch(0.95 0.04 152);
+    --color-success-solid: oklch(0.53 0.13 152);
+    --color-success-text: oklch(0.47 0.12 152);
+    --color-warning-subtle: oklch(0.96 0.029 75);
+    --color-warning-solid: oklch(0.78 0.15 65);
+    --color-warning-text: oklch(0.5 0.12 55);
+    --color-danger-subtle: oklch(0.955 0.02 25);
+    --color-danger-solid: oklch(0.55 0.2 25);
+    --color-danger-text: oklch(0.52 0.19 25);
+    --color-gold-solid: oklch(0.8 0.14 85);
+    --color-gold-text: oklch(0.52 0.1 78);
+    --color-whatsapp-solid: oklch(0.53 0.128 152);
+  }
+}
