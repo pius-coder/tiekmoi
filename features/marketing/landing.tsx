@@ -146,7 +146,16 @@ function Hero() {
               </ShellCell>
             </Shell>
           </div>
-          <figcaption className="text-footnote text-text-tertiary">Exemple de page tiekMoi</figcaption>
+          <figcaption className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-footnote text-text-tertiary">
+            <span>Exemple de page tiekMoi</span>
+            <span aria-hidden="true">·</span>
+            <a
+              href="/b/patisserie-saint-michel"
+              className="font-medium text-accent-text underline-offset-4 hover:underline"
+            >
+              Ouvrir la page réelle
+            </a>
+          </figcaption>
         </figure>
       </div>
     </section>
