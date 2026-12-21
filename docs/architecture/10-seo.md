@@ -65,17 +65,17 @@ Règles de contenu :
 
 | Élément | Implémentation | Statut |
 |---|---|---|
-| Métadonnées | Metadata API : `metadataBase` = `SITE_URL`, modèle de titre `%s · tiekmoi`, `alternates.canonical` sur chaque page, Open Graph, Twitter | Proposé |
-| Sitemap | `app/sitemap.ts` : index de sitemaps (statique + contenus MDX + pages clients indexables par lots) | Proposé, **à vérifier** : `generateSitemaps` dans vinext |
-| robots.txt | `app/robots.ts` : autorise `/`, `/b/` ; interdit `/app`, `/admin`, `/api`, `/s/` ; déclare le sitemap | Proposé |
-| Robots d'IA | **Tous autorisés** (Q9, D-017), recherche et entraînement, sur tout le site public. `robots.ts` ne les interdit pas. Zone `tiekmoi.com` vérifiée le 2026-12-21 : aucun robot bloqué dans AI Crawl Control > Security, et « Bot Preference Sync » désactivé (aucun ajout Cloudflare en tête du robots.txt, Content Signals non définis) | **Décidé, appliqué** |
+| Métadonnées | Metadata API (`app/layout.tsx`, `app/(marketing)/page.tsx`) : `metadataBase` = `SITE_URL`, modèle de titre `%s · tiekmoi`, `alternates.canonical`, Open Graph, Twitter, `app/icon.svg` | **En place (accueil)** |
+| Sitemap | `app/sitemap.ts` (statique pour `/`) ; à étendre en index de sitemaps (contenus MDX + pages clients indexables par lots) | **En place (base)** / **À vérifier** (`generateSitemaps` dans vinext) |
+| robots.txt | `app/robots.ts` : autorise `/`, `/b/` ; interdit `/app`, `/admin`, `/api`, `/s/`, `/design` ; déclare le sitemap | **En place** |
+| Robots d'IA | **Tous autorisés** (Q9, D-017), recherche et entraînement, sur tout le site public. `robots.ts` ne les interdit pas. Zone `tiekmoi.com` vérifiée le 2026-12-21 : aucun robot bloqué dans AI Crawl Control > Security, et « Bot Preference Sync » désactivé (aucun ajout Cloudflare en tête du robots.txt, Content Signals non définis) | **Décidé, en place** |
 | `llms.txt` | `app/llms.txt/route.ts` : résumé du produit et liens vers les pages clés. Coût faible, effet non prouvé | Proposé |
-| Données structurées | `features/seo/JsonLd.tsx` (RSC) ; `Organization` et `SoftwareApplication` sur le site, `LocalBusiness` sur les pages clients | Proposé |
+| Données structurées | `features/marketing/json-ld.tsx` (RSC, `<` échappé en `\u003c`) : `Organization`, `WebSite`, `SoftwareApplication` et `FAQPage` (même source `content.ts` que la FAQ affichée, D-030) ; `LocalBusiness` sur `/b/{slug}` à venir | **En place (accueil)** / Proposé (`/b/*`) |
 | Images de partage | `opengraph-image.tsx` par page client et par contenu | Proposé, **à vérifier** sur Workers |
-| Redirections | `www` → apex (proxy), anciens slugs → 301, page supprimée → 410, pas de slash final | Proposé |
-| Vitesse | Pages publiques en cache (03 §3), images via le binding `IMAGES` avec dimensions, polices auto-hébergées. Cibles : LCP < 2,5 s, CLS < 0,1, INP < 200 ms | Proposé |
+| Redirections | `www` → apex (`proxy.ts`), anciens slugs → 301, page supprimée → 410, pas de slash final | Proposé |
+| Vitesse | Polices auto-hébergées (Mona Sans), coquille marketing RSC sans JS ; cache pages publiques (03 §3) et `IMAGES` à activer sur `/b/*`. Cibles : LCP < 2,5 s, CLS < 0,1, INP < 200 ms | **Partiel** |
 | Indexation rapide | À la publication : `revalidateTag`, puis IndexNow (Bing, Yandex) via Crawler Hints de Cloudflare ou un appel direct | Proposé |
-| Search Console | Propriété de domaine validée par un enregistrement DNS TXT dans Cloudflare | Proposé |
+| Search Console | Propriété `sc-domain:tiekmoi.com` validée par DNS TXT dans Cloudflare et connectée en lecture seule à treg (n° 52326) | **En place** |
 | Bing Webmaster Tools | Import depuis Search Console. Bing alimente plusieurs moteurs de réponse (Copilot ; ChatGPT s'appuie en partie sur son index) | Proposé |
 
 Code : `lib/seo/` contient les constructeurs de métadonnées et de schema.org, et le calcul du
@@ -139,7 +139,7 @@ flowchart LR
 
 - **Hebdomadaire** plutôt que quotidien : les positions bougent lentement, et un site neuf n'a
   pas assez de données pour une boucle quotidienne.
-- L'agent ouvre une PR ; il ne pousse jamais sur `main` (09).
+- L'agent ouvre une PR vers `dev` ; il ne pousse jamais sur `dev` ni sur `main` (09).
 - Budget plafonné (D-018) : **10 $** pour la recherche initiale (une fois), **2 $ par run**
   hebdomadaire, **10 $ par mois** tout compris. Un run qui atteint son plafond s'arrête et note
   dans `runs/` ce qui n'a pas été fait ; aucun dépassement sans l'accord du propriétaire. Le

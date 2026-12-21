@@ -8,7 +8,7 @@
 | Hébergement | Cloudflare Workers, config typée `cf` (`cloudflare.config.ts`) | **Décidé** | D-001 | Wrangler legacy |
 | Langage | TypeScript strict, ESM | **Décidé** | Déjà configuré | — |
 | Style | Tailwind CSS v4 | **Décidé** | Déjà configuré | CSS maison de Sociolink (3 000 lignes) |
-| UI Kit | Base UI (primitives) + composants maison inspirés de shadcn/ui + lucide-react | **Décidé** (Base UI) / Proposé (reste) | Voir 08 | Radix (choix du propriétaire : Base UI) |
+| UI Kit | Base UI (`@base-ui/react`) + composants maison direction Ndop (`components/ui/`) + Mona Sans + Solar Icons (`@solar-icons/react`) | **Décidé, en place** | D-009, D-020 à D-023 ; voir 08 | Radix, lucide-react, Inter |
 | Base de données | Cloudflare D1 (SQLite) | **Décidé** (Q1) | Binding natif, pas de réseau ni de pool, gratuit au lancement, migrations intégrées | Postgres Neon via Hyperdrive : plus riche (RLS, jsonb), mais un service et un coût de plus |
 | ORM | Drizzle ORM + drizzle-kit | Proposé | Compatible workerd et D1, schéma typé, migrations SQL lisibles | Prisma (moteur plus lourd sur Workers) |
 | Auth | Better Auth, plugins `organization` et `admin` | **Décidé** (Q2) | Sessions en base révocables, organisations, membres, invitations, rôles et bannissement déjà fournis. Fonctionne sur D1 via Drizzle. | Auth maison (dette de sécurité de Sociolink) |
@@ -20,8 +20,8 @@
 | Anti-abus | Binding Rate Limiting + Turnstile | Proposé | Limites partagées entre isolates, CAPTCHA sans traceur | Limiteur en mémoire |
 | Email | Cloudflare Email Service (binding `sendEmail`) | **Décidé** (Q3) | Natif | Resend |
 | Tâches planifiées | Cron Triggers (`scheduled`) | Proposé | Agrégation analytics, purge des suppressions | — |
-| Tests | Vitest (pool Workers) + Playwright | Proposé | Tests dans `workerd`, E2E sur preview | Jest |
-| Lint / format | oxlint + Prettier | Proposé | `vinext lint` délègue à oxlint, rapide | ESLint seul |
+| Tests | Vitest + Testing Library (`happy-dom`) pour UI/vitrine ; Vitest pool Workers + Playwright pour DAL/E2E | **En place (UI)** / Proposé (Workers, E2E) | 65 tests UI/kit/landing en CI (D-023) ; tests `workerd` et E2E à l'arrivée du backend | Jest |
+| Lint / format | oxlint (`--deny-warnings`) + Prettier + `scripts/check-architecture.ts` | **Décidé, en place** | D-019 ; bloquant dans `bun run check` et CI | ESLint seul |
 
 ## Bindings Cloudflare prévus
 
@@ -41,9 +41,9 @@ propriétaire (règle « Ask First » de `AGENTS.md`).
 | `scheduled` | cron | `0 * * * *` agrégation, `0 3 * * *` purge | Non |
 | Secrets | secret | `BETTER_AUTH_SECRET`, `TURNSTILE_SECRET`, `ANALYTICS_SQL_TOKEN` | Non |
 
-Domaine : `domains: ["tiekmoi.com"]` sur le Worker dans `cloudflare.config.ts` (Ask First).
+Domaines déclarés dans `cloudflare.config.ts` (**en place**, D-019) : `dev.tiekmoi.com` en mode `dev` (`tiekmoi-dev`), et `tiekmoi.com` + `www.tiekmoi.com` en production (`tiekmoi`).
 
-## Contraintes du runtime (rappel de `AGENTS.md`)
+## Contraintes du runtime et du typage (rappel de `AGENTS.md` et `decisions.md`)
 
 - Aucun binaire natif Node (`sharp`, `resvg`, `@napi-rs/*`). Le hachage de mot de passe
   doit être en JS pur ou WebCrypto : Better Auth utilise scrypt en JS pur.
@@ -52,12 +52,17 @@ Domaine : `domains: ["tiekmoi.com"]` sur le Worker dans `cloudflare.config.ts` (
   courant se lit toujours depuis la requête.
 - `"use cache"` n'est que partiellement implémenté par vinext : chaque usage doit être validé
   par `bun run build` puis `bun run start` (règle de `app/AGENTS.md`).
+- `.cloudflare/types/index.d.ts` déclare `Element.append` (`HTMLRewriter`), qui masque
+  `ParentNode.append` du DOM : utiliser `appendChild` dans le code client (D-027).
+- `tsconfig.json` utilise `["vinext/types", "node"]` sans `@types/bun` : les scripts sous
+  `scripts/` importent `node:child_process` (`spawnSync`), pas l'API globale `Bun` (D-027).
+- `cloudflare.config.ts` (`cf/config`) exige Node.js 22.18+ : ne pas l'évaluer avec `bun -e` (D-031).
 
 ## Dette constatée dans le scaffold
 
-| Constat | Risque | Correction proposée |
+| Constat | Risque | Correction |
 |---|---|---|
-| Toutes les dépendances sont en `latest` | Builds non reproductibles, cassure silencieuse | Épingler les versions exactes, mises à jour par Renovate (09) |
+| ~~Toutes les dépendances sont en `latest`~~ | — | **Corrigé** (D-019) : versions exactes épinglées, contrôle `check:arch`, `renovate.json` hebdomadaire vers `dev` |
 | ~~`bun.lock` présent, `packageManager: npm`, README qui cite pnpm~~ | — | **Corrigé** : bun seul (Q5) |
 | ~~Worker et paquet nommés `tchekme`~~ | — | **Corrigé** : renommés `tiekmoi` (Q6) |
 | ~~`README.md` générique de create-vinext-app~~ | — | **Corrigé** |

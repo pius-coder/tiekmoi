@@ -1,8 +1,9 @@
 # Dossier d'architecture tiekmoi
 
-- Version : **v0.2**, 2026-12-21 (UI Kit sur Base UI, ajout du SEO/AEO)
-- Périmètre : architecture uniquement (structure App Router, comptes et rôles, KPIs,
-  UI Kit, base de données, composants, CI/CD, SEO/AEO). Aucun code applicatif n'est encore écrit.
+- Version : **v0.3**, 2026-12-21 (CI/CD `dev` → `main`, UI Kit Ndop + tests, page d'accueil et fondations SEO en ligne)
+- Avancement réel :
+  - **En production** (`dev.tiekmoi.com` et `tiekmoi.com`) : pipeline CI/CD GitHub Actions + Cloudflare Workers, UI Kit Ndop (Base UI, tokens OKLCH mesurés, 65 tests Vitest, catalogue `/design`), page d'accueil vitrine (`/`), `robots.txt`, `sitemap.xml`, JSON-LD et `icon.svg`.
+  - **Architecture cible restante** : base D1 + Drizzle, Better Auth, stockage R2, espace client `(dashboard)/app`, pages clients `/b/{slug}`, liens courts `/s/{code}`, analytics et console `(ops)/admin`.
 - Base de départ : l'audit de Sociolink (`pius-coder/sociolink`), dont tiekmoi reprend le
   produit et corrige les défauts.
 - Référence de conventions : le playground App Router de vinext
@@ -14,6 +15,7 @@ Chaque choix porte l'un de ces statuts :
 
 | Statut | Sens |
 |---|---|
+| **En place** | Implémenté, vérifié par `bun run check` et déployé. |
 | **Décidé** | Choisi par le propriétaire. Aussi inscrit dans `.agents/memory/decisions.md`. |
 | **Proposé** | Recommandation de l'architecte, à valider. Ne pas implémenter sans accord. |
 | **À vérifier** | Dépend d'un comportement de vinext ou de Cloudflare à confirmer par un test. |

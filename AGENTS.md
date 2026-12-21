@@ -2,33 +2,37 @@
 
 ## Stack
 - Framework: `vinext` (Next.js App Router on Vite 8 + React 19)
-- Runtime/Deploy: Cloudflare Workers via `cf` (`cloudflare.config.ts`)
-- Styling/Lang: Tailwind CSS v4, TypeScript strict (`@/*` -> `./*`), ESM (`"type": "module"`)
-- Package manager: `bun` only (`bun.lock`); never add `package-lock.json` or `pnpm-lock.yaml`.
+- Runtime/Deploy: Cloudflare Workers via `cf` (`cloudflare.config.ts`: `dev` -> `tiekmoi-dev` / `dev.tiekmoi.com`, prod -> `tiekmoi` / `tiekmoi.com` + `www.tiekmoi.com`)
+- Styling/UI/Lang: Tailwind CSS v4, Base UI (`@base-ui/react`, zero Radix), TypeScript strict (`@/*` -> `./*`), ESM (`"type": "module"`)
+- Package manager: `bun` only (`bun.lock`, pinned exact versions); never add `package-lock.json`, `pnpm-lock.yaml`, or `latest`.
 
 ## Commands
-- Dev: `bun run dev`
-- Build: `bun run build`
-- Preview Worker: `bun run start`
-- Worker types: `bunx cf workers types` (run before standalone typecheck)
-- Typecheck: `bunx tsc --noEmit`
-- Deploy: `bun run deploy`
+- Dev / Preview: `bun run dev` / `bun run start`
+- Full gate (run before every PR): `bun run check` (`typecheck`, `lint`, `format:check`, `check:arch`, `test`, `tokens --check`, `build`)
+- Targeted checks: `bun run typecheck` (`cf workers types` + `tsc --noEmit`), `bun run lint`, `bun run format`, `bun run check:arch`, `bun run test`, `bun run tokens`, `bun run build`
+- Deploy (CI-managed): `bun run deploy:dev` / `bun run deploy` / `bun run deploy:preview`
+
+## Git & Release Flow
+- Default branch is `dev`. Never push directly to `dev` or `main` (protected even for admins).
+- Work on short branches from `dev` -> open PR into `dev` (Conventional Commit PR title, squash merge -> auto-deploys `dev.tiekmoi.com`).
+- Production releases only via PR `dev` -> `main` (enforced by CI, merge commit so histories never diverge -> progressive rollout to `tiekmoi.com`).
 
 ## Boundaries
-- **Always:** Run `bunx cf workers types` before `bunx tsc --noEmit`; verify Workers (`workerd`) compatibility for server code; keep edits minimal.
-- **Ask First:** Adding dependencies; changing `cloudflare.config.ts` bindings or `vite.config.ts`; deploying (`bun run deploy`).
-- **Never:** Use native Node binaries (`sharp`, `resvg`, `@napi-rs/*`) in Worker runtime; store per-request state in module globals; edit `dist/`, `.next/`, or `.cloudflare/`.
+- **Always:** Run `bun run check` before opening a PR; keep server/API code `workerd`-compatible; create `@/*` target files before saving importers during `bun run dev`; use `appendChild` (not `append`) in client DOM code; use `node:child_process` (not global `Bun`) in `scripts/`; verify UI routes visually at `375px` & `1440px` in light & dark themes.
+- **Ask First:** Adding dependencies; changing `cloudflare.config.ts` bindings or `vite.config.ts`; deploying manually or merging `dev` -> `main`.
+- **Never:** Use native Node binaries (`sharp`, `resvg`, `@napi-rs/*`) or Radix packages (`@radix-ui/*`, `vaul`, `cmdk`); store per-request state in module globals; edit `dist/`, `.next/`, `.cloudflare/`, or `app/styles/tokens.css` directly (edit `design/colors.json` -> `bun run tokens`).
 
 ## Session Memory (Never Forget)
 - Before architecture, config, or convention changes, read `.agents/memory/decisions.md`.
-- When the user specifies a rule, preference, or decision during any session, record `Rule + Why` immediately:
-  - Global invariant -> this file (keep root `AGENTS.md` under 80 lines)
+- When the user specifies a rule, preference, or decision, record `Rule + Why` immediately:
+  - Global invariant -> this file (keep root `AGENTS.md` under 80 lines, enforced by `check:arch`)
   - Directory-specific -> scoped `<dir>/AGENTS.md`
   - Architecture / preference / gotcha -> `.agents/memory/decisions.md`
 - Delete obsolete rules immediately when superseded.
 
 ## Split Context & Auto-Skills
-- `app/AGENTS.md` — App Router, RSC, and Worker route rules (auto-loaded in `app/`).
-- `.agents/memory/decisions.md` — Durable cross-session decisions and "never forget" log.
-- `docs/architecture/` — Target architecture (routes, roles, MERISE, UML, KPIs, UI kit, CI/CD); read the relevant doc before any feature.
+- `app/AGENTS.md` — App Router, RSC, SEO routes, and Worker route rules.
+- `components/ui/AGENTS.md` — UI Kit (Base UI, Ndop, iOS shapes, React 19/oxlint, Vitest) rules.
+- `.agents/memory/decisions.md` — Durable cross-session decisions and bug-prevention log.
+- `docs/architecture/` — Target architecture (routes, roles, MERISE, UML, KPIs, UI kit, CI/CD, SEO); read the relevant doc before any feature.
 - `.agents/skills/*/SKILL.md` — Task playbooks auto-invoked by description match; always use a matching skill instead of improvising.
