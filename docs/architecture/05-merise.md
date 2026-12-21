@@ -30,6 +30,8 @@ de correspondance est en section 4.
 | RG-17 | Un signalement vise une page, peut venir d'un visiteur anonyme, et est traité par au plus un opérateur. |
 | RG-18 | Le journal d'audit est append-only. Un acteur absent signifie une action du système. |
 | RG-19 | Une page est indexable par les moteurs seulement si elle est publiée, que son propriétaire n'a pas demandé « ne pas référencer » (`seo_noindex`), et qu'elle atteint le seuil de qualité de 10 §5. |
+| RG-20 | Une inscription à la liste d'attente porte un email unique (insensible à la casse), la date du consentement et la page d'origine ; l'activité et la ville sont facultatives. Aucune autre donnée personnelle. Elle est supprimée sur demande, ou 12 mois après l'ouverture. |
+| RG-21 | Une page a un style d'affichage parmi `profil`, `vitrine`, `carte` (défaut `profil`). Le style ne change ni les données, ni les liens, ni les règles d'indexation. |
 
 ## 2. Dictionnaire des données (entités métier)
 
@@ -56,6 +58,10 @@ sont listés.
 | PAGE | vcard_nom, vcard_fonction | texte 120 | |
 | PAGE | fuseau | texte IANA | Par défaut `Africa/Douala` (marché Cameroun, Q8) |
 | PAGE | seo_noindex | booléen | Défaut faux ; le propriétaire peut exclure sa page des moteurs (RG-19) |
+| PAGE | layout_style | texte | `profil`, `vitrine` ou `carte`, défaut `profil` (RG-21) |
+| LISTE_ATTENTE | email | texte | Unique, insensible à la casse (RG-20) |
+| LISTE_ATTENTE | source · activite · ville | texte | Page d'origine obligatoire ; activité et ville facultatives |
+| LISTE_ATTENTE | consentement_le · cree_le | date-heure | Obligatoires |
 | PAGE | publiee_le, supprimee_le | date | |
 | HORAIRE | jour | entier 1–7 | ISO, 1 = lundi |
 | HORAIRE | rang | entier 0–1 | Plage du jour (RG-10) |
@@ -112,7 +118,7 @@ flowchart LR
 flowchart LR
   E["ESPACE"]
   U["UTILISATEUR"]
-  PG["PAGE<br/>id · slug · statut · nom<br/>accroche · categorie · description<br/>couleur_accent · contacts · adresse<br/>cta · url_avis · vcard · fuseau<br/>seo_noindex · publiee_le · supprimee_le"]
+  PG["PAGE<br/>id · slug · statut · nom<br/>accroche · categorie · description<br/>couleur_accent · contacts · adresse<br/>cta · url_avis · vcard · fuseau<br/>style · seo_noindex · publiee_le · supprimee_le"]
   H["HORAIRE<br/>jour · rang<br/>ouverture · fermeture"]
   RS["LIEN_SOCIAL<br/>reseau · url"]
   SA["SLUG_ANCIEN<br/>slug · remplace_le"]
@@ -215,7 +221,7 @@ invitation(id, email, role, status, expires_at, #organization_id, #inviter_id)
 media(id, r2_key, mime, bytes, width, height, sha256, created_at, #organization_id, #uploaded_by)
 page(id, slug, status, name, tagline, category, description, accent, phone, whatsapp, email,
      website, address, map_url, hours_note, cta1_label, cta1_url, cta2_label, cta2_url,
-     review_url, vcard_name, vcard_title, timezone, seo_noindex, published_at, created_at, updated_at,
+     review_url, vcard_name, vcard_title, timezone, layout_style, seo_noindex, published_at, created_at, updated_at,
      deleted_at, #organization_id, #logo_media_id, #cover_media_id)
 page_hours(#page_id, day, slot, opens, closes)                           -- pk(page_id, day, slot)
 page_social(#page_id, network, url)                                      -- pk(page_id, network)
@@ -354,11 +360,24 @@ CREATE TABLE page (
   vcard_name      TEXT NOT NULL DEFAULT '',
   vcard_title     TEXT NOT NULL DEFAULT '',
   timezone        TEXT NOT NULL DEFAULT 'Africa/Douala',
+  layout_style    TEXT NOT NULL DEFAULT 'profil' CHECK (layout_style IN ('profil','vitrine','carte')),
   seo_noindex     INTEGER NOT NULL DEFAULT 0 CHECK (seo_noindex IN (0,1)),
   published_at    INTEGER,
   created_at      INTEGER NOT NULL,
   updated_at      INTEGER NOT NULL,
   deleted_at      INTEGER
+);
+
+-- Liste d'attente du lancement (RG-20) : migrations/0001_waitlist_entry.sql.
+-- Hors des espaces : elle précède les comptes, et ne se lie à aucun utilisateur.
+CREATE TABLE waitlist_entry (
+  id          TEXT PRIMARY KEY,
+  email       TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  source      TEXT NOT NULL,
+  sector      TEXT,
+  city        TEXT,
+  consent_at  TEXT NOT NULL,
+  created_at  TEXT NOT NULL
 );
 CREATE INDEX page_org_idx ON page (organization_id) WHERE deleted_at IS NULL;
 
