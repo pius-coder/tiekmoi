@@ -4,18 +4,19 @@
 - Framework: `vinext` (Next.js App Router on Vite 8 + React 19)
 - Runtime/Deploy: Cloudflare Workers via `cf` (`cloudflare.config.ts`)
 - Styling/Lang: Tailwind CSS v4, TypeScript strict (`@/*` -> `./*`), ESM (`"type": "module"`)
+- Package manager: `bun` only (`bun.lock`); never add `package-lock.json` or `pnpm-lock.yaml`.
 
 ## Commands
-- Dev: `npm run dev`
-- Build: `npm run build`
-- Preview Worker: `npm run start`
-- Worker types: `npx cf workers types` (run before standalone typecheck)
-- Typecheck: `npx tsc --noEmit`
-- Deploy: `npm run deploy`
+- Dev: `bun run dev`
+- Build: `bun run build`
+- Preview Worker: `bun run start`
+- Worker types: `bunx cf workers types` (run before standalone typecheck)
+- Typecheck: `bunx tsc --noEmit`
+- Deploy: `bun run deploy`
 
 ## Boundaries
-- **Always:** Run `npx cf workers types` before `npx tsc --noEmit`; verify Workers (`workerd`) compatibility for server code; keep edits minimal.
-- **Ask First:** Adding npm dependencies; changing `cloudflare.config.ts` bindings or `vite.config.ts`; deploying (`npm run deploy`).
+- **Always:** Run `bunx cf workers types` before `bunx tsc --noEmit`; verify Workers (`workerd`) compatibility for server code; keep edits minimal.
+- **Ask First:** Adding dependencies; changing `cloudflare.config.ts` bindings or `vite.config.ts`; deploying (`bun run deploy`).
 - **Never:** Use native Node binaries (`sharp`, `resvg`, `@napi-rs/*`) in Worker runtime; store per-request state in module globals; edit `dist/`, `.next/`, or `.cloudflare/`.
 
 ## Session Memory (Never Forget)

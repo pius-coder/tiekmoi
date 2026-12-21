@@ -50,11 +50,11 @@ sont listés.
 | PAGE | nom, accroche, categorie | texte 120 / 180 / 60 | Nom obligatoire |
 | PAGE | description | texte 2000 | |
 | PAGE | couleur_accent | texte | `#rrggbb` |
-| PAGE | telephone, whatsapp | texte 20 | Format E.164 normalisé |
+| PAGE | telephone, whatsapp | texte 20 | Format E.164 normalisé, `+237` par défaut (Q8) |
 | PAGE | email, site, adresse, url_carte | texte | RG-12 |
 | PAGE | cta1_libelle/url, cta2_libelle/url, url_avis | texte | RG-12 |
 | PAGE | vcard_nom, vcard_fonction | texte 120 | |
-| PAGE | fuseau | texte IANA | Par défaut `Africa/Douala` (À valider : pays cible) |
+| PAGE | fuseau | texte IANA | Par défaut `Africa/Douala` (marché Cameroun, Q8) |
 | PAGE | seo_noindex | booléen | Défaut faux ; le propriétaire peut exclure sa page des moteurs (RG-19) |
 | PAGE | publiee_le, supprimee_le | date | |
 | HORAIRE | jour | entier 1–7 | ISO, 1 = lundi |
@@ -469,7 +469,5 @@ CREATE TABLE feature_flag (
 
 ## 7. Points à valider
 
-- Fuseau par défaut et indicatif téléphonique : dépendent du pays cible (le scaffold n'en dit rien).
 - `stat_daily` garde 13 mois ; la purge est faite par le cron quotidien.
-- Si Q1 tranche pour Postgres : le MCD et le MLD restent valables ; le MPD passe en
-  `jsonb`, `timestamptz`, types énumérés et RLS sur `organization_id`.
+- Q1 est tranché pour D1 : le MPD ci-dessus est la cible.

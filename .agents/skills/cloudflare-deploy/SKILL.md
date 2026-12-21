@@ -19,15 +19,15 @@ description: >-
 2. Keep `entrypoint: "vinext/server/fetch-handler"` and `runWorkerFirst` static exclusions intact unless explicitly changing asset routing.
 3. Regenerate Worker types after any binding or config change:
    ```bash
-   npx cf workers types
+   bunx cf workers types
    ```
 4. Verify build and local Worker preview:
    ```bash
-   npx tsc --noEmit
-   npm run build
-   npm run start
+   bunx tsc --noEmit
+   bun run build
+   bun run start
    ```
 5. Deploy only when explicitly requested by the user:
    ```bash
-   npm run deploy
+   bun run deploy
    ```

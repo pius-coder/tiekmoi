@@ -6,5 +6,5 @@ Scoped rules for `app/` (Vinext App Router on Cloudflare Workers).
 - Route Handlers (`app/api/**/route.ts`) run on `workerd`: use Web APIs (`Request`, `Response`, `fetch`, `crypto.subtle`), not Node-only APIs or native addons.
 - Use `next/navigation` for routing; avoid manual raw URL mutation in middleware.
 - Use `@/*` imports for internal modules.
-- Verify any `"use cache"` / PPR / ISR behavior against `npm run build` and `npm run start` (partial support in `vinext`).
+- Verify any `"use cache"` / PPR / ISR behavior against `bun run build` and `bun run start` (partial support in `vinext`).
 - Images use `@vinext/cloudflare` request-time optimizer (`IMAGES` binding); do not introduce `sharp`.

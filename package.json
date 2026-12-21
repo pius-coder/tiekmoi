@@ -1,8 +1,8 @@
 {
-  "name": "tchekme",
+  "name": "tiekmoi",
   "version": "0.1.0",
   "private": true,
-  "packageManager": "npm@11.20.0",
+  "packageManager": "bun@1.4.5",
   "dependencies": {
     "react": "latest",
     "react-dom": "latest",

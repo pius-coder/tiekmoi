@@ -7,7 +7,7 @@ la production sans passer les mêmes contrôles automatiques et une approbation 
 
 | Environnement | URL | Base D1 | Déclencheur | Données |
 |---|---|---|---|---|
-| Local | `localhost:5173` (`npm run dev`) | D1 locale (Miniflare) | Développeur ou agent | Jeu de seed |
+| Local | `localhost:5173` (`bun run dev`) | D1 locale (Miniflare) | Développeur ou agent | Jeu de seed |
 | Preview | URL de preview Workers par PR | `tiekmoi-preview` (partagée, réinitialisable) | Chaque push sur une PR | Seed |
 | Staging | `staging.tiekmoi.com` | `tiekmoi-staging` | Merge sur `main` | Seed + données de test |
 | Production | `tiekmoi.com` | `tiekmoi-prod` | Tag `v*` + approbation | Réelles |
@@ -29,7 +29,7 @@ donnée de production ne sort de la production.
 ```mermaid
 flowchart LR
   subgraph PR["Pull request"]
-    A1[npm ci] --> A2[cf workers types] --> A3[tsc --noEmit]
+    A1[bun install --frozen-lockfile] --> A2[cf workers types] --> A3[tsc --noEmit]
     A3 --> A4[oxlint + prettier --check]
     A4 --> A5["vitest<br/>pool Workers"]
     A5 --> A6["drizzle-kit check<br/>migrations cohérentes"]
@@ -62,9 +62,9 @@ flowchart LR
 | Build | Réussi ; page publique ≤ 60 Ko de JS gzip hors React |
 | Smoke E2E | Inscription, création, publication, visite publique, scan de lien court |
 | Lighthouse (page publique de démo, mobile) | Performance ≥ 90, accessibilité ≥ 95 |
-| Sécurité | `npm audit --audit-level=high` sans alerte ; revue sécurité IA sur les PR qui touchent `lib/auth`, `lib/dal`, `lib/security`, `api/` |
+| Sécurité | `bun audit --audit-level=high` sans alerte ; revue sécurité IA sur les PR qui touchent `lib/auth`, `lib/dal`, `lib/security`, `api/` |
 
-Un script `npm run check` lance localement exactement les contrôles 1 à 6, pour qu'un agent
+Un script `bun run check` lance localement exactement les contrôles 1 à 6, pour qu'un agent
 vérifie son travail avant d'ouvrir la PR.
 
 ## 4. Migrations de base
@@ -138,7 +138,7 @@ Aucun secret dans le dépôt ; `.env*` reste ignoré par git.
 
 ## 7. Déploiement, observabilité, retour arrière
 
-- Déploiement : `npx @vinext/cloudflare deploy --env <staging|production>` avec
+- Déploiement : `bunx @vinext/cloudflare deploy --env <staging|production>` avec
   `CLOUDFLARE_API_TOKEN`. **À vérifier** : comportement exact de `--preview` pour les URLs de
   preview par PR. Alternative : Workers Builds (intégration Git de Cloudflare), qui fournit les
   previews par branche ; GitHub Actions garde alors seulement les contrôles.
@@ -155,5 +155,5 @@ Aucun secret dans le dépôt ; `.env*` reste ignoré par git.
 ## 8. Définition de « terminé »
 
 Une tâche est terminée quand : ses critères d'acceptation passent, ses tests négatifs
-d'autorisation existent, `npm run check` est vert, la preview fonctionne, la documentation
+d'autorisation existent, `bun run check` est vert, la preview fonctionne, la documentation
 concernée est à jour, et la PR est approuvée par un humain.

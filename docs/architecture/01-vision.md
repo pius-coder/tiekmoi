@@ -7,6 +7,14 @@ compte, décrit son établissement (logo, bannière, contacts, horaires, galerie
 publie la page et la partage par lien, QR code ou lien court. Il suit ensuite combien de
 personnes l'ont vue et contacté.
 
+## Marché (décidé, Q8)
+
+- **Cameroun**, tous secteurs d'activité (commerce, restauration, beauté, services, artisanat…).
+- Français au lancement ; anglais ensuite (le pays est bilingue), clés de traduction prêtes.
+- Conséquences : fuseau `Africa/Douala`, numéros normalisés en E.164 avec `+237` par défaut,
+  WhatsApp comme action principale, usage mobile sur réseau lent (budget JS strict, images
+  légères), paiement futur en XAF par mobile money (Orange Money, MTN MoMo).
+
 ## Ce que tiekmoi reprend de Sociolink
 
 | Fonction Sociolink | Dans tiekmoi |
@@ -53,7 +61,7 @@ personnes l'ont vue et contacté.
 |---|---|---|
 | `tiekmoi.com` | Site vitrine, application, console opérateur (un seul Worker) | **Décidé** (domaine) / **Proposé** (un seul Worker) |
 | `www.tiekmoi.com` | Redirection 301 vers l'apex | Proposé |
-| `tiekmoi.com/b/{slug}` | Page publique d'un établissement | Proposé (Q4) |
+| `tiekmoi.com/b/{slug}` | Page publique d'un établissement | **Décidé** (Q4) |
 | `tiekmoi.com/s/{code}` | Lien court, 302, mesuré | Proposé |
 | `tiekmoi.com/app` | Espace client | Proposé |
 | `tiekmoi.com/admin` | Console opérateur | Proposé |
@@ -64,5 +72,5 @@ domaines personnalisés des clients sont hors lancement.
 
 ## Hors périmètre du lancement
 
-Paiement, domaines personnalisés, API publique, multilingue (français seul, clés de traduction
-prêtes), connexion OAuth, application mobile.
+Paiement, domaines personnalisés, API publique, version anglaise (clés de traduction prêtes),
+connexion OAuth, application mobile.

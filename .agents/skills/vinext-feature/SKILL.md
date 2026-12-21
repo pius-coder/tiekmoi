@@ -19,8 +19,8 @@ description: >-
 2. Implement route/component under `app/` (`page.tsx`, `layout.tsx`, or `app/api/<route>/route.ts`).
 3. Verify before finishing:
    ```bash
-   npx cf workers types
-   npx tsc --noEmit
-   npm run build
+   bunx cf workers types
+   bunx tsc --noEmit
+   bun run build
    ```
 4. If new env bindings are required, invoke the `cloudflare-deploy` skill instead of editing `cloudflare.config.ts` ad hoc.

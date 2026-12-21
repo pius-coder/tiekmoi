@@ -35,20 +35,26 @@ Chaque choix porte l'un de ces statuts :
 
 Ordre de lecture pour un agent : 01 → 02 → 03 → 04, puis le document du chantier en cours.
 
-## Questions ouvertes (à trancher avant le premier sprint)
+## Questions tranchées (2026-12-21)
+
+| # | Question | Décision | Doc |
+|---|---|---|---|
+| Q1 | Base de données | **Cloudflare D1** | 02, 05 |
+| Q2 | Authentification | **Better Auth** (plugins organization + admin) | 02, 04 |
+| Q3 | Email transactionnel | **Cloudflare Email Service** | 02 |
+| Q4 | URL publique | **`/b/{slug}`** | 03 |
+| Q5 | Gestionnaire de paquets | **bun** (`bun.lock`) | 09 |
+| Q6 | Nom du Worker et du paquet | **tiekmoi** (renommés) | 02 |
+| Q7 | Plan gratuit | **3 pages, 1 membre, 250 Mo, 25 liens courts, 90 j d'analytics** | 04 |
+| Q8 | Marché cible | **Cameroun, tous secteurs** ; français d'abord, anglais ensuite | 01, 05, 10 |
+| Q10 | Données SEO | **treg** (D-011) | 10 |
+
+## Questions ouvertes
 
 | # | Question | Proposition | Doc |
 |---|---|---|---|
-| Q1 | Base : D1 (SQLite) ou Postgres via Hyperdrive ? | D1 | 02, 05 |
-| Q2 | Auth : Better Auth ou implémentation maison ? | Better Auth (plugins organization + admin) | 02, 04 |
-| Q3 | Fournisseur d'email transactionnel | Cloudflare Email Service, sinon Resend | 02 |
-| Q4 | URL publique : `/b/{slug}` ou `/{slug}` ? | `/b/{slug}` | 03 |
-| Q5 | Gestionnaire de paquets : npm, pnpm ou bun ? Le dépôt mélange les trois. | npm (déjà dans `packageManager`) | 09 |
-| Q6 | Renommer le Worker et le paquet `tchekme` → `tiekmoi` | Oui, avant le premier déploiement | 02 |
-| Q7 | Limites du plan gratuit | Reprendre Sociolink V3 : 3 pages, 250 Mo, 25 liens courts, 90 j d'analytics | 04 |
-| Q8 | Marché cible (pays, langue des requêtes) | À fournir : il détermine les mots-clés, le fuseau et l'indicatif par défaut | 05, 10 |
 | Q9 | Robots d'IA : autoriser les robots de recherche (OAI-SearchBot, PerplexityBot, Claude-SearchBot) ? Et ceux d'entraînement (GPTBot…) ? | Autoriser la recherche, décider à part pour l'entraînement | 10 |
-| Q10 | Outil de données SEO et budget mensuel | Search Console + Bing (gratuits), puis treg ou DataForSEO au paiement à l'appel, plafond à fixer | 10 |
+| Q10b | Plafond de dépense SEO par run et par mois | À fixer | 10 |
 
 ## Glossaire
 

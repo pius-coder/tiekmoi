@@ -42,8 +42,12 @@ nuiraient à la qualité perçue du domaine entier : d'où la règle d'indexatio
 | Guides | `/guides/qr-code-menu-restaurant` | Réponses complètes à des questions réelles (Search Console, questions posées aux IA) | Selon le backlog |
 | Comparatifs | `/comparatifs/tiekmoi-vs-linktree` | Requêtes « alternative à » et « vs » | 3 à 5 |
 
-Concurrents à suivre dans `gap.csv` (à compléter selon le marché, Q8) : Linktree, Beacons,
-Google Business Profile, cartes de visite NFC/QR, constructeurs de mini-sites locaux.
+Marché : **Cameroun** (Q8). Requêtes en français d'abord, avec les villes (Douala, Yaoundé,
+Bafoussam, Garoua…) ; Google en français, pays `CM` pour les données de mots-clés et de SERP.
+
+Concurrents à suivre dans `gap.csv` : Linktree, Beacons, Google Business Profile, cartes de
+visite NFC/QR, annuaires et constructeurs de mini-sites camerounais (à identifier par la
+recherche de la phase 1).
 
 Règles de contenu :
 
@@ -138,6 +142,20 @@ flowchart LR
 - L'agent ouvre une PR ; il ne pousse jamais sur `main` (09).
 - Budget plafonné par run (Q10), noté dans `runs/`.
 
+### Utilisation de treg
+
+- Le CLI `treg` (installé dans `~/.local/bin`) et son skill Claude Code sont la seule voie
+  d'accès. Le jeton vit dans `~/.treg/config.json` (droits 600), **jamais dans le dépôt**, ni
+  dans un fichier `.env`, ni dans `seo/`.
+- Le serveur MCP n'est pas enregistré : `treg mcp install` écrirait le jeton dans la
+  configuration de chaque agent de la machine. Le CLI suffit.
+- Avant tout appel payant : `treg catalog get <id>` pour lire le prix, puis le coût est noté
+  dans `runs/`. Les appels Search Console sont gratuits une fois le compte Google connecté.
+- Équipe : `my-team-ryvr11`. Le solde se lit avec `treg balance`.
+- Search Console est connecté à treg en **lecture seule** (connexion n° 52326, propriété
+  `sc-domain:tiekmoi.com`, validée le 2026-12-21). L'accès couvre toutes les propriétés du compte
+  Google ; les appels doivent viser `sc-domain:tiekmoi.com`.
+
 ### Sources de données
 
 | Source | Coût | Données | Statut |
@@ -145,7 +163,7 @@ flowchart LR
 | Google Search Console (API) | Gratuit | Requêtes, pages, positions, CTR, indexation | Indispensable |
 | Bing Webmaster Tools (API) | Gratuit | Idem pour Bing | Indispensable |
 | Analytics tiekmoi (07) | Inclus | Inscriptions venant de la recherche, conversion par page d'atterrissage | Indispensable |
-| **treg** (outil de la vidéo) | Paiement à l'appel | Agrégateur : DataForSEO, Serpstat, SE Ranking, Perplexity, visibilité IA, Search Console ; skills comme REA-SEO | Option (Q10) ; création de compte par le propriétaire |
+| **treg** (outil de la vidéo) | Paiement à l'appel | Agrégateur : DataForSEO, Serpstat, SE Ranking, Perplexity, visibilité IA, Search Console (gratuit avec son propre compte) ; skills comme REA-SEO | **Retenu** (D-011) : équipe `my-team-ryvr11`, CLI installé |
 | DataForSEO en direct | Paiement à l'appel | Volumes, SERP, backlinks, concurrents | Option (Q10) |
 | Connecteur ChatSEO (disponible dans cette session Claude) | Selon l'abonnement ChatSEO | Audit de page, opportunités et stratégie de mots-clés à partir de Search Console | Option, utile après l'indexation |
 | Tests manuels ChatGPT, Perplexity, Gemini | Gratuit | Visibilité IA sur 20 questions fixes | Mensuel |

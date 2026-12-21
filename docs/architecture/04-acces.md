@@ -102,7 +102,7 @@ Règles :
 | MFA | TOTP obligatoire pour les opérateurs (plugin `twoFactor`), facultatif pour les utilisateurs |
 | Impersonation | Désactivée par défaut. `superadmin` seulement, avec motif, durée d'une heure maximum, bannière visible et audit. |
 
-## 6. Plans et quotas (proposition, Q7)
+## 6. Plans et quotas (décidé, Q7)
 
 Les quotas sont appliqués dans le DAL, au moment de l'écriture, à partir de `plan.limits`.
 
