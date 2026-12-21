@@ -24,10 +24,41 @@ export function Wordmark({ className }: { className?: string }) {
 }
 
 const nav = [
-  { href: "#fonctionnement", label: "Fonctionnement" },
-  { href: "#secteurs", label: "Secteurs" },
-  { href: "#tarifs", label: "Tarifs" },
-  { href: "#questions", label: "Questions" },
+  { href: "/#fonctionnement", label: "Fonctionnement" },
+  { href: "/secteurs", label: "Secteurs" },
+  { href: "/outils", label: "Outils" },
+  { href: "/guides", label: "Guides" },
+  { href: "/tarifs", label: "Tarifs" },
+];
+
+/* Pied de page : trois colonnes, chaque page SEO à deux clics au plus de l'accueil. */
+const footerColumns = [
+  {
+    title: "Produit",
+    links: [
+      { href: "/#fonctionnement", label: "Fonctionnement" },
+      { href: "/tarifs", label: "Tarifs" },
+      { href: "/#questions", label: "Questions" },
+      { href: "/inscription", label: "Liste d'attente" },
+    ],
+  },
+  {
+    title: "Ressources",
+    links: [
+      { href: "/outils", label: "Outils" },
+      { href: "/secteurs", label: "Secteurs" },
+      { href: "/guides", label: "Guides" },
+      { href: "/comparatifs", label: "Comparatifs" },
+    ],
+  },
+  {
+    title: "Légal",
+    links: [
+      { href: "/legal/confidentialite", label: "Confidentialité" },
+      { href: "/legal/mentions", label: "Mentions légales" },
+      { href: "/legal/conditions", label: "Conditions d'utilisation" },
+    ],
+  },
 ];
 
 export function MarketingHeader() {
@@ -70,18 +101,19 @@ export function MarketingFooter() {
             La page de votre entreprise, dans un QR code. Pour les commerces du Cameroun.
           </p>
         </div>
-        <nav aria-label="Pied de page" className="grid grid-cols-2 gap-x-12 gap-y-2 text-subhead">
-          {nav.map((item) => (
-            <a key={item.href} href={item.href} className="text-text-secondary hover:text-text-primary">
-              {item.label}
-            </a>
+        <nav aria-label="Pied de page" className="grid grid-cols-2 gap-x-12 gap-y-8 text-subhead sm:grid-cols-3">
+          {footerColumns.map((column) => (
+            <div key={column.title} className="flex flex-col gap-2.5">
+              <p className="font-mono text-[11px] font-medium tracking-[0.14em] text-text-tertiary uppercase">
+                {column.title}
+              </p>
+              {column.links.map((item) => (
+                <a key={item.href} href={item.href} className="text-text-secondary hover:text-text-primary">
+                  {item.label}
+                </a>
+              ))}
+            </div>
           ))}
-          <a href="/legal/confidentialite" className="text-text-secondary hover:text-text-primary">
-            Confidentialité
-          </a>
-          <a href="/legal/mentions" className="text-text-secondary hover:text-text-primary">
-            Mentions légales
-          </a>
         </nav>
       </div>
       <p className="mx-auto w-full max-w-6xl px-4 pb-8 text-footnote text-text-tertiary sm:px-6">© 2026 tiekMoi</p>
