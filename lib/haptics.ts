@@ -13,14 +13,7 @@
  * l'ignore. Réglage : localStorage « tiekmoi:haptics » = « off ».
  */
 
-export type HapticKind =
-  | "selection"
-  | "light"
-  | "medium"
-  | "heavy"
-  | "success"
-  | "warning"
-  | "error";
+export type HapticKind = "selection" | "light" | "medium" | "heavy" | "success" | "warning" | "error";
 
 const vibration: Record<HapticKind, number | number[]> = {
   selection: 6,
@@ -82,8 +75,7 @@ function iosSwitchLabel(): HTMLLabelElement | null {
 
 function isAppleTouch(): boolean {
   return (
-    /iP(hone|ad|od)/.test(navigator.userAgent) ||
-    (navigator.userAgent.includes("Mac") && navigator.maxTouchPoints > 1)
+    /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.userAgent.includes("Mac") && navigator.maxTouchPoints > 1)
   );
 }
 

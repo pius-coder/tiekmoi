@@ -1,0 +1,186 @@
+name: Deploy Production
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      rollback_version_id:
+        description: "ID de version Cloudflare vers laquelle revenir (laisser vide pour un déploiement normal)"
+        required: false
+        default: ""
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  verify:
+    name: Verify Release
+    if: inputs.rollback_version_id == ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Run full check suite
+        run: bun run check
+
+      - name: Security audit (high+)
+        run: bun audit --audit-level=high
+
+  deploy:
+    name: Progressive Production Deploy
+    needs: [verify]
+    if: always() && (needs.verify.result == 'success' || inputs.rollback_version_id != '')
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ steps.rollout.outputs.url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Check Cloudflare credentials
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Secrets CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_ID requis dans l'environnement production."
+            exit 1
+          fi
+
+      - name: Rollback to specific version
+        if: inputs.rollback_version_id != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ROLLBACK_ID: ${{ inputs.rollback_version_id }}
+        run: |
+          bunx cf workers deployments create \
+            --worker tiekmoi \
+            --strategy percentage \
+            --versions "[{\"version_id\":\"${ROLLBACK_ID}\",\"percentage\":100}]"
+          echo "Rollback vers la version ${ROLLBACK_ID} terminé." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Build & progressive rollout (10% -> smoke -> 100%)
+        id: rollout
+        if: inputs.rollback_version_id == ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          bun run build
+
+          # Vérifie si le Worker de production a déjà un déploiement actif
+          PREV_ID=""
+          if DEPLOY_JSON=$(bunx cf workers deployments list --worker tiekmoi 2>/dev/null); then
+            PREV_ID=$(printf '%s' "$DEPLOY_JSON" | bun -e '
+              const data = JSON.parse(await Bun.stdin.text());
+              const id = data?.deployments?.[0]?.versions?.[0]?.version_id ?? "";
+              process.stdout.write(id);
+            ' || true)
+          fi
+
+          if [ -z "$PREV_ID" ]; then
+            echo "Premier déploiement du Worker tiekmoi : déploiement initial complet."
+            OUTPUT=$(bunx vinext-cloudflare deploy --skip-build --tag "$RELEASE_TAG" 2>&1 | tee /dev/stderr)
+            PROD_URL=$(printf '%s\n' "$OUTPUT" | grep -Eo 'https://[a-zA-Z0-9._-]+\.workers\.dev' | head -n 1 || true)
+            echo "url=$PROD_URL" >> "$GITHUB_OUTPUT"
+            if [ -n "$PROD_URL" ]; then
+              for attempt in 1 2 3 4 5; do
+                if curl -fsS "$PROD_URL/" > /dev/null && curl -fsS "$PROD_URL/api/hello" | grep -q "Hello"; then
+                  echo "Smoke test production initial OK ($PROD_URL)"
+                  exit 0
+                fi
+                sleep 4
+              done
+              echo "::error::Smoke test initial en échec sur $PROD_URL"
+              exit 1
+            fi
+            exit 0
+          fi
+
+          echo "Déploiement progressif : version précédente = $PREV_ID"
+          UPLOAD_OUT=$(bunx cf workers versions create --prebuilt --tag "$RELEASE_TAG" 2>&1 | tee /dev/stderr)
+          NEW_ID=$(printf '%s\n' "$UPLOAD_OUT" | grep -Eo '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}' | head -n 1 || true)
+          VERSION_URL=$(printf '%s\n' "$UPLOAD_OUT" | grep -Eo 'https://[a-zA-Z0-9._-]+\.workers\.dev' | head -n 1 || true)
+
+          if [ -z "$NEW_ID" ]; then
+            echo "::error::Impossible d'extraire l'ID de la nouvelle version."
+            exit 1
+          fi
+
+          # Étape 1 : 10 % vers la nouvelle version, 90 % vers la précédente
+          bunx cf workers deployments create \
+            --worker tiekmoi \
+            --strategy percentage \
+            --versions "[{\"version_id\":\"${NEW_ID}\",\"percentage\":10},{\"version_id\":\"${PREV_ID}\",\"percentage\":90}]"
+
+          # Étape 2 : smoke test sur l'URL de version (rollback automatique en cas d'échec)
+          SMOKE_OK=false
+          if [ -n "$VERSION_URL" ]; then
+            for attempt in 1 2 3 4 5; do
+              if curl -fsS "$VERSION_URL/" > /dev/null && curl -fsS "$VERSION_URL/api/hello" | grep -q "Hello"; then
+                SMOKE_OK=true
+                break
+              fi
+              sleep 4
+            done
+          else
+            SMOKE_OK=true
+          fi
+
+          if [ "$SMOKE_OK" != "true" ]; then
+            echo "::error::Smoke test en échec à 10 % sur $VERSION_URL — rollback automatique vers $PREV_ID."
+            bunx cf workers deployments create \
+              --worker tiekmoi \
+              --strategy percentage \
+              --versions "[{\"version_id\":\"${PREV_ID}\",\"percentage\":100}]"
+            exit 1
+          fi
+
+          # Étape 3 : promotion à 100 % et synchronisation des triggers/domaines
+          bunx cf workers deployments create \
+            --worker tiekmoi \
+            --strategy percentage \
+            --versions "[{\"version_id\":\"${NEW_ID}\",\"percentage\":100}]"
+          TRIGGERS_OUT=$(bunx cf workers triggers deploy --prebuilt 2>&1 | tee /dev/stderr || true)
+          PROD_URL=$(printf '%s\n' "$TRIGGERS_OUT" | grep -Eo 'https://[a-zA-Z0-9._-]+\.workers\.dev' | head -n 1 || true)
+          echo "url=${PROD_URL:-$VERSION_URL}" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Déploiement production réussi ($RELEASE_TAG)"
+            echo "- Nouvelle version : \`$NEW_ID\` (100 %)"
+            echo "- Version précédente (rollback) : \`$PREV_ID\`"
+            echo "- URL : ${PROD_URL:-$VERSION_URL}"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -9,10 +9,9 @@ export function Spinner({
   className,
   label = "Chargement",
   ...props
-}: React.ComponentProps<"span"> & { label?: string }) {
+}: React.ComponentProps<"output"> & { label?: string }) {
   return (
-    <span
-      role="status"
+    <output
       aria-label={label}
       className={cn("relative inline-block size-[1.1em] shrink-0 animate-spinner", className)}
       {...props}
@@ -26,6 +25,6 @@ export function Spinner({
           style={{ rotate: `${i * 45}deg`, opacity: 1 - ((8 - i) % 8) * 0.11 }}
         />
       ))}
-    </span>
+    </output>
   );
 }

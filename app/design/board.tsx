@@ -70,7 +70,11 @@ function Section({
   className?: string;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24 border-t border-border-separator py-10 first:border-t-0">
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className="scroll-mt-24 border-t border-border-separator py-10 first:border-t-0"
+    >
       <div className="mb-6 flex flex-col gap-1">
         <h2 id={`${id}-title`} className="text-title-2">
           {title}
@@ -107,10 +111,16 @@ const sections = [
 
 /* ---------------------------------------------------------------------------- */
 
+const HAPTICS_EVENT = "tiekmoi:haptics";
+
+function subscribeHaptics(listener: () => void) {
+  window.addEventListener(HAPTICS_EVENT, listener);
+  return () => window.removeEventListener(HAPTICS_EVENT, listener);
+}
+
 export function DesignBoard() {
   const { theme, setTheme } = useTheme();
-  const [haptics, setHaptics] = React.useState(true);
-  React.useEffect(() => setHaptics(hapticsEnabled()), []);
+  const haptics = React.useSyncExternalStore(subscribeHaptics, hapticsEnabled, () => true);
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 pb-24 sm:px-8">
@@ -143,13 +153,16 @@ export function DesignBoard() {
             checked={haptics}
             onCheckedChange={(next) => {
               setHapticsEnabled(next);
-              setHaptics(next);
+              window.dispatchEvent(new Event(HAPTICS_EVENT));
             }}
           />
         </label>
       </header>
 
-      <nav aria-label="Sections" className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 py-2 [scrollbar-width:none] sm:-mx-8 sm:px-8">
+      <nav
+        aria-label="Sections"
+        className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 py-2 [scrollbar-width:none] sm:-mx-8 sm:px-8"
+      >
         {sections.map(([id, label]) => (
           <a
             key={id}
@@ -200,19 +213,20 @@ function ColorsSection() {
           <p className="text-footnote font-semibold tracking-[0.06em] uppercase opacity-80">Indigo Ndop</p>
           <p className="text-title-1 text-balance">L'étoffe royale des Grassfields, en couleur de marque.</p>
           <p className="text-subhead opacity-85 text-pretty">
-            Indigo réservé, ivoire kaolin, or bamoun pour les touches rares. Le vert reste à WhatsApp et au succès,
-            le rouge au danger : aucune couleur ne porte deux sens.
+            Indigo réservé, ivoire kaolin, or bamoun pour les touches rares. Le vert reste à WhatsApp et au succès, le
+            rouge au danger : aucune couleur ne porte deux sens.
           </p>
         </div>
       </div>
       {colorGroups.map((group) => (
-        <Specimen key={group.label} label={group.label} className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+        <Specimen
+          key={group.label}
+          label={group.label}
+          className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6"
+        >
           {names.filter(group.prefix).map((name) => (
             <div key={name} className="flex flex-col gap-1.5">
-              <span
-                className="h-14 rounded-md shadow-border squircle"
-                style={{ background: `var(--color-${name})` }}
-              />
+              <span className="h-14 rounded-md shadow-border squircle" style={{ background: `var(--color-${name})` }} />
               <span className="truncate text-footnote font-medium">{name}</span>
             </div>
           ))}
@@ -468,7 +482,9 @@ function FieldsSection() {
       <Field className="sm:col-span-2">
         <FieldLabel>Description</FieldLabel>
         <TextArea defaultValue="Pains, gâteaux d'anniversaire et commandes pour vos événements. Livraison à Akwa et Bonanjo." />
-        <FieldDescription>Elle grandit avec le texte. 150 caractères au moins pour apparaître sur Google.</FieldDescription>
+        <FieldDescription>
+          Elle grandit avec le texte. 150 caractères au moins pour apparaître sur Google.
+        </FieldDescription>
       </Field>
     </Section>
   );
@@ -488,31 +504,83 @@ function ListsSection() {
       <div className="flex flex-col gap-8">
         <ListSection header="Page" footer="La page est visible par tous à l'adresse tiekmoi.com/b/saint-michel.">
           <ListItem
-            leading={<ListIcon tone="success"><GlobalIcon /></ListIcon>}
+            leading={
+              <ListIcon tone="success">
+                <GlobalIcon />
+              </ListIcon>
+            }
             title="Page publiée"
             trailing={<Switch defaultChecked aria-label="Page publiée" />}
           />
           <ListItem
             render={<button type="button" />}
             onClick={() => island.info("Lien copié", "tiekmoi.com/b/saint-michel")}
-            leading={<ListIcon tone="accent"><LinkIcon /></ListIcon>}
+            leading={
+              <ListIcon tone="accent">
+                <LinkIcon />
+              </ListIcon>
+            }
             title="Lien de la page"
             subtitle="tiekmoi.com/b/saint-michel"
             trailing={<CopyIcon className="size-5 text-text-tertiary" />}
           />
           <ListItem
             render={<a href="#listes" />}
-            leading={<ListIcon tone="gold"><QrCodeIcon /></ListIcon>}
+            leading={
+              <ListIcon tone="gold">
+                <QrCodeIcon />
+              </ListIcon>
+            }
             title="QR code"
             detail="3 liens"
             chevron
           />
         </ListSection>
         <ListSection header="Établissement">
-          <ListItem render={<a href="#listes" />} leading={<ListIcon tone="gray"><ShopIcon /></ListIcon>} title="Catégorie" detail="Boulangerie" chevron />
-          <ListItem render={<a href="#listes" />} leading={<ListIcon tone="whatsapp"><PhoneIcon /></ListIcon>} title="Contacts" detail="2" chevron />
-          <ListItem render={<a href="#listes" />} leading={<ListIcon tone="danger"><MapPointIcon /></ListIcon>} title="Adresse" subtitle="Rue Joss, Akwa, Douala" chevron />
-          <ListItem render={<a href="#listes" />} leading={<ListIcon tone="warning"><ClockCircleIcon /></ListIcon>} title="Horaires" detail="Ouvert" chevron />
+          <ListItem
+            render={<a href="#listes" />}
+            leading={
+              <ListIcon tone="gray">
+                <ShopIcon />
+              </ListIcon>
+            }
+            title="Catégorie"
+            detail="Boulangerie"
+            chevron
+          />
+          <ListItem
+            render={<a href="#listes" />}
+            leading={
+              <ListIcon tone="whatsapp">
+                <PhoneIcon />
+              </ListIcon>
+            }
+            title="Contacts"
+            detail="2"
+            chevron
+          />
+          <ListItem
+            render={<a href="#listes" />}
+            leading={
+              <ListIcon tone="danger">
+                <MapPointIcon />
+              </ListIcon>
+            }
+            title="Adresse"
+            subtitle="Rue Joss, Akwa, Douala"
+            chevron
+          />
+          <ListItem
+            render={<a href="#listes" />}
+            leading={
+              <ListIcon tone="warning">
+                <ClockCircleIcon />
+              </ListIcon>
+            }
+            title="Horaires"
+            detail="Ouvert"
+            chevron
+          />
         </ListSection>
       </div>
       <div className="flex flex-col gap-8">
@@ -522,11 +590,26 @@ function ListsSection() {
           <ListItem title="Notifications" trailing={<Switch aria-label="Notifications" />} />
         </ListSection>
         <ListSection header="Équipe">
-          <ListItem leading={<Avatar name="Pius Tuekam" size={32} />} title="Pius Tuekam" subtitle="Propriétaire" trailing={<Badge tone="accent">Vous</Badge>} />
-          <ListItem leading={<Avatar name="Aïcha Mbarga" size={32} />} title="Aïcha Mbarga" subtitle="Éditrice" trailing={<Badge>En attente</Badge>} />
+          <ListItem
+            leading={<Avatar name="Pius Tuekam" size={32} />}
+            title="Pius Tuekam"
+            subtitle="Propriétaire"
+            trailing={<Badge tone="accent">Vous</Badge>}
+          />
+          <ListItem
+            leading={<Avatar name="Aïcha Mbarga" size={32} />}
+            title="Aïcha Mbarga"
+            subtitle="Éditrice"
+            trailing={<Badge>En attente</Badge>}
+          />
         </ListSection>
         <ListSection>
-          <ListItem render={<button type="button" />} onClick={() => island.error("Action de démonstration")} title="Supprimer la page" destructive />
+          <ListItem
+            render={<button type="button" />}
+            onClick={() => island.error("Action de démonstration")}
+            title="Supprimer la page"
+            destructive
+          />
         </ListSection>
       </div>
     </Section>
@@ -638,11 +721,23 @@ function SheetsSection() {
             <div className="flex flex-col gap-6 p-4 pb-6">
               <ListSection header="Semaine">
                 {["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi"].map((day) => (
-                  <ListItem key={day} title={day} detail="06:30 – 19:30" trailing={<Switch defaultChecked aria-label={`Ouvert le ${day}`} />} />
+                  <ListItem
+                    key={day}
+                    title={day}
+                    detail="06:30 – 19:30"
+                    trailing={<Switch defaultChecked aria-label={`Ouvert le ${day}`} />}
+                  />
                 ))}
               </ListSection>
-              <ListSection header="Week-end" footer="Le statut « Ouvert maintenant » se calcule dans le fuseau du visiteur.">
-                <ListItem title="Samedi" detail="07:00 – 14:00" trailing={<Switch defaultChecked aria-label="Ouvert le samedi" />} />
+              <ListSection
+                header="Week-end"
+                footer="Le statut « Ouvert maintenant » se calcule dans le fuseau du visiteur."
+              >
+                <ListItem
+                  title="Samedi"
+                  detail="07:00 – 14:00"
+                  trailing={<Switch defaultChecked aria-label="Ouvert le samedi" />}
+                />
                 <ListItem title="Dimanche" detail="Fermé" trailing={<Switch aria-label="Ouvert le dimanche" />} />
               </ListSection>
             </div>
@@ -814,7 +909,11 @@ function PhoneSection() {
                 <ListItem
                   key={name}
                   render={<a href="#iphone" />}
-                  leading={<ListIcon tone={i === 2 ? "gold" : "accent"}><ShopIcon /></ListIcon>}
+                  leading={
+                    <ListIcon tone={i === 2 ? "gold" : "accent"}>
+                      <ShopIcon />
+                    </ListIcon>
+                  }
                   title={name}
                   subtitle={i === 2 ? "Brouillon" : "En ligne"}
                   chevron
@@ -822,11 +921,51 @@ function PhoneSection() {
               ))}
             </ListSection>
             <ListSection header="Cette semaine">
-              <ListItem leading={<ListIcon tone="whatsapp"><PhoneIcon /></ListIcon>} title="Clics WhatsApp" detail="184" />
-              <ListItem leading={<ListIcon tone="warning"><MapPointIcon /></ListIcon>} title="Itinéraires" detail="61" />
-              <ListItem leading={<ListIcon tone="gold"><QrCodeIcon /></ListIcon>} title="Scans QR" detail="97" />
-              <ListItem leading={<ListIcon tone="gray"><GalleryIcon /></ListIcon>} title="Photos vues" detail="402" />
-              <ListItem leading={<ListIcon tone="danger"><BellIcon /></ListIcon>} title="Avis reçus" detail="9" />
+              <ListItem
+                leading={
+                  <ListIcon tone="whatsapp">
+                    <PhoneIcon />
+                  </ListIcon>
+                }
+                title="Clics WhatsApp"
+                detail="184"
+              />
+              <ListItem
+                leading={
+                  <ListIcon tone="warning">
+                    <MapPointIcon />
+                  </ListIcon>
+                }
+                title="Itinéraires"
+                detail="61"
+              />
+              <ListItem
+                leading={
+                  <ListIcon tone="gold">
+                    <QrCodeIcon />
+                  </ListIcon>
+                }
+                title="Scans QR"
+                detail="97"
+              />
+              <ListItem
+                leading={
+                  <ListIcon tone="gray">
+                    <GalleryIcon />
+                  </ListIcon>
+                }
+                title="Photos vues"
+                detail="402"
+              />
+              <ListItem
+                leading={
+                  <ListIcon tone="danger">
+                    <BellIcon />
+                  </ListIcon>
+                }
+                title="Avis reçus"
+                detail="9"
+              />
             </ListSection>
           </div>
           <div className="sticky bottom-3 flex justify-center px-4">
@@ -854,7 +993,9 @@ function PhoneSection() {
               SM
             </span>
             <div className="flex flex-col gap-1">
-              <p className="text-footnote font-semibold tracking-[0.05em] text-accent-text uppercase">Boulangerie · Akwa</p>
+              <p className="text-footnote font-semibold tracking-[0.05em] text-accent-text uppercase">
+                Boulangerie · Akwa
+              </p>
               <p className="text-title-1 text-balance">Pâtisserie Saint-Michel</p>
               <p className="flex items-center gap-1.5 text-subhead font-medium text-success-text">
                 <StatusDot /> Ouvert jusqu'à 19 h 30
@@ -873,8 +1014,28 @@ function PhoneSection() {
               Pains, gâteaux d'anniversaire et commandes pour vos événements. On répond en moins d'une heure.
             </p>
             <ListSection>
-              <ListItem render={<a href="#iphone" />} leading={<ListIcon tone="danger"><MapPointIcon /></ListIcon>} title="Rue Joss, Akwa" subtitle="Itinéraire" chevron />
-              <ListItem render={<a href="#iphone" />} leading={<ListIcon tone="warning"><ClockCircleIcon /></ListIcon>} title="Horaires" detail="06:30 – 19:30" chevron />
+              <ListItem
+                render={<a href="#iphone" />}
+                leading={
+                  <ListIcon tone="danger">
+                    <MapPointIcon />
+                  </ListIcon>
+                }
+                title="Rue Joss, Akwa"
+                subtitle="Itinéraire"
+                chevron
+              />
+              <ListItem
+                render={<a href="#iphone" />}
+                leading={
+                  <ListIcon tone="warning">
+                    <ClockCircleIcon />
+                  </ListIcon>
+                }
+                title="Horaires"
+                detail="06:30 – 19:30"
+                chevron
+              />
             </ListSection>
           </div>
         </div>

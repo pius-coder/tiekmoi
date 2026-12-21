@@ -190,7 +190,10 @@ export function Select<T extends string>({
           className,
         )}
       >
-        <SelectPrimitive.Value className="flex-1 truncate text-start data-placeholder:text-text-tertiary" placeholder={placeholder} />
+        <SelectPrimitive.Value
+          className="flex-1 truncate text-start data-placeholder:text-text-tertiary"
+          placeholder={placeholder}
+        />
         <SelectPrimitive.Icon className="text-text-tertiary transition-[rotate] duration-200 ease-spring group-data-popup-open/select:rotate-180">
           <AltArrowDownIcon className="size-[18px] [--solar-stroke-width:2]" />
         </SelectPrimitive.Icon>

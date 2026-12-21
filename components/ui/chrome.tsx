@@ -70,7 +70,10 @@ export function TabBar({
   className?: string;
   "aria-label": string;
 }) {
-  const index = Math.max(0, tabs.findIndex((tab) => tab.value === value));
+  const index = Math.max(
+    0,
+    tabs.findIndex((tab) => tab.value === value),
+  );
   return (
     <nav
       aria-label={ariaLabel}
@@ -137,11 +140,23 @@ export function PhoneFrame({
         className,
       )}
     >
-      <span aria-hidden="true" className="absolute top-[22%] -left-[3px] h-[7%] w-[3px] rounded-l bg-[oklch(0.3_0.01_85)]" />
-      <span aria-hidden="true" className="absolute top-[31%] -left-[3px] h-[7%] w-[3px] rounded-l bg-[oklch(0.3_0.01_85)]" />
-      <span aria-hidden="true" className="absolute top-[26%] -right-[3px] h-[11%] w-[3px] rounded-r bg-[oklch(0.3_0.01_85)]" />
+      <span
+        aria-hidden="true"
+        className="absolute top-[22%] -left-[3px] h-[7%] w-[3px] rounded-l bg-[oklch(0.3_0.01_85)]"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute top-[31%] -left-[3px] h-[7%] w-[3px] rounded-l bg-[oklch(0.3_0.01_85)]"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute top-[26%] -right-[3px] h-[11%] w-[3px] rounded-r bg-[oklch(0.3_0.01_85)]"
+      />
       <div className="relative size-full overflow-hidden rounded-[2.7rem] bg-bg-page [container-type:size]">
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 z-40 flex h-12 items-center justify-between px-7 pt-1 text-subhead font-semibold tabular">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 z-40 flex h-12 items-center justify-between px-7 pt-1 text-subhead font-semibold tabular"
+        >
           <span>{time}</span>
           <span className="flex items-center gap-1">
             <svg viewBox="0 0 18 12" className="h-2.5 w-4 fill-current">
@@ -157,8 +172,13 @@ export function PhoneFrame({
             </svg>
           </span>
         </div>
-        <span aria-hidden="true" className="absolute top-[0.6rem] left-1/2 z-50 h-[1.85rem] w-[6.6rem] -translate-x-1/2 rounded-full bg-black" />
-        <div className="absolute inset-0 overflow-y-auto overscroll-contain pt-12 [scrollbar-width:none]">{children}</div>
+        <span
+          aria-hidden="true"
+          className="absolute top-[0.6rem] left-1/2 z-50 h-[1.85rem] w-[6.6rem] -translate-x-1/2 rounded-full bg-black"
+        />
+        <div className="absolute inset-0 overflow-y-auto overscroll-contain pt-12 [scrollbar-width:none]">
+          {children}
+        </div>
       </div>
     </div>
   );

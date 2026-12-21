@@ -15,14 +15,25 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
 
 export type ThemeChoice = "system" | "light" | "dark";
 
+const THEME_EVENT = "tiekmoi:theme";
+
+function subscribeTheme(listener: () => void) {
+  window.addEventListener(THEME_EVENT, listener);
+  return () => window.removeEventListener(THEME_EVENT, listener);
+}
+
+function getThemeSnapshot(): ThemeChoice {
+  const stored = document.documentElement.dataset.theme;
+  return stored === "light" || stored === "dark" ? stored : "system";
+}
+
+function getServerThemeSnapshot(): ThemeChoice {
+  return "system";
+}
+
 /** Thème : « system » suit l'appareil ; sinon data-theme force le thème. Sans transition parasite. */
 export function useTheme() {
-  const [theme, setThemeState] = React.useState<ThemeChoice>("system");
-
-  React.useEffect(() => {
-    const stored = document.documentElement.dataset.theme;
-    if (stored === "light" || stored === "dark") setThemeState(stored);
-  }, []);
+  const theme = React.useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerThemeSnapshot);
 
   const setTheme = React.useCallback((next: ThemeChoice) => {
     const root = document.documentElement;
@@ -35,7 +46,7 @@ export function useTheme() {
     } catch {}
     void root.offsetHeight;
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("theme-switching")));
-    setThemeState(next);
+    window.dispatchEvent(new Event(THEME_EVENT));
   }, []);
 
   return { theme, setTheme };

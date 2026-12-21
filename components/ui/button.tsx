@@ -24,8 +24,7 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        filled:
-          "bg-accent-solid text-text-on-accent hover:bg-accent-solid-hover pressed:bg-accent-solid-hover",
+        filled: "bg-accent-solid text-text-on-accent hover:bg-accent-solid-hover pressed:bg-accent-solid-hover",
         tinted:
           "bg-accent-subtle text-accent-text hover:bg-[color-mix(in_oklab,var(--color-accent-subtle),var(--color-accent-solid)_8%)] pressed:bg-[color-mix(in_oklab,var(--color-accent-subtle),var(--color-accent-solid)_14%)]",
         gray: "bg-bg-fill text-text-primary hover:bg-bg-fill-strong pressed:bg-bg-fill-strong",

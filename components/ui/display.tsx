@@ -35,7 +35,13 @@ export function Badge({
 }
 
 /** Point de statut, toujours accompagné d'un texte : la couleur n'est jamais seule (WCAG 1.4.1). */
-export function StatusDot({ tone = "success", className }: { tone?: "success" | "warning" | "danger" | "neutral"; className?: string }) {
+export function StatusDot({
+  tone = "success",
+  className,
+}: {
+  tone?: "success" | "warning" | "danger" | "neutral";
+  className?: string;
+}) {
   const color = {
     success: "bg-success-solid",
     warning: "bg-warning-solid",
@@ -86,10 +92,16 @@ export function Avatar({
   const tone = avatarTones[[...name].reduce((sum, c) => sum + c.charCodeAt(0), 0) % avatarTones.length];
   return (
     <AvatarPrimitive.Root
-      className={cn("relative inline-grid shrink-0 place-items-center overflow-hidden rounded-full select-none", tone, className)}
+      className={cn(
+        "relative inline-grid shrink-0 place-items-center overflow-hidden rounded-full select-none",
+        tone,
+        className,
+      )}
       style={{ width: size, height: size, fontSize: size * 0.4 }}
     >
-      {src ? <AvatarPrimitive.Image src={src} alt={name} className="size-full object-cover img-outline rounded-full" /> : null}
+      {src ? (
+        <AvatarPrimitive.Image src={src} alt={name} className="size-full object-cover img-outline rounded-full" />
+      ) : null}
       <AvatarPrimitive.Fallback className="font-semibold tracking-tight" aria-label={name}>
         {initials(name)}
       </AvatarPrimitive.Fallback>
@@ -142,7 +154,11 @@ export function StorageMeter({
     <MeterPrimitive.Root value={used} max={max} aria-label={label} className="flex flex-col gap-2">
       <MeterPrimitive.Track className="flex h-2.5 gap-[2px] overflow-hidden rounded-full bg-bg-fill">
         {segments.map((s) => (
-          <span key={s.label} className={cn("h-full first:rounded-s-full", tone[s.tone])} style={{ width: `${(s.value / max) * 100}%` }} />
+          <span
+            key={s.label}
+            className={cn("h-full first:rounded-s-full", tone[s.tone])}
+            style={{ width: `${(s.value / max) * 100}%` }}
+          />
         ))}
       </MeterPrimitive.Track>
       <div className="flex flex-wrap gap-x-4 gap-y-1">

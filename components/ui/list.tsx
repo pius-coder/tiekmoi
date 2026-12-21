@@ -33,11 +33,7 @@ export function ListSection({
           {header}
         </h3>
       ) : null}
-      <div
-        data-slot="list"
-        role="list"
-        className="flex flex-col overflow-hidden rounded-xl bg-bg-surface shadow-border squircle"
-      >
+      <div data-slot="list" className="flex flex-col overflow-hidden rounded-xl bg-bg-surface shadow-border squircle">
         {children}
       </div>
       {footer ? <p className="px-4 text-footnote text-text-secondary text-pretty">{footer}</p> : null}
@@ -63,11 +59,7 @@ const iconTile = cva(
   },
 );
 
-export function ListIcon({
-  tone,
-  className,
-  ...props
-}: React.ComponentProps<"span"> & VariantProps<typeof iconTile>) {
+export function ListIcon({ tone, className, ...props }: React.ComponentProps<"span"> & VariantProps<typeof iconTile>) {
   return <span data-slot="list-icon" aria-hidden="true" className={cn(iconTile({ tone }), className)} {...props} />;
 }
 
@@ -102,7 +94,6 @@ export function ListItem({
     render,
     props: mergeProps<"div">(
       {
-        role: interactive ? undefined : "listitem",
         className: cn(
           "group/item relative flex min-h-11 w-full items-center gap-3 px-4 py-2 text-start",
           "[--sep-start:1rem] has-[[data-slot=list-icon]]:[--sep-start:3.625rem]",

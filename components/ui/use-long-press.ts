@@ -25,7 +25,9 @@ export function useLongPress<T extends HTMLElement = HTMLElement>(
   const origin = React.useRef<{ x: number; y: number } | null>(null);
   const fired = React.useRef(false);
   const callback = React.useRef(onLongPress);
-  callback.current = onLongPress;
+  React.useEffect(() => {
+    callback.current = onLongPress;
+  }, [onLongPress]);
 
   const cancel = React.useCallback(() => {
     window.clearTimeout(timer.current);

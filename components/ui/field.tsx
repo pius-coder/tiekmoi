@@ -17,14 +17,19 @@ import { cn } from "@/lib/utils";
  */
 
 export function Field({ className, ...props }: FieldPrimitive.Root.Props) {
-  return <FieldPrimitive.Root data-slot="field" className={cn("group/field flex flex-col gap-1.5", className)} {...props} />;
+  return (
+    <FieldPrimitive.Root data-slot="field" className={cn("group/field flex flex-col gap-1.5", className)} {...props} />
+  );
 }
 
 export function FieldLabel({ className, ...props }: FieldPrimitive.Label.Props) {
   return (
     <FieldPrimitive.Label
       data-slot="field-label"
-      className={cn("ps-1 text-subhead font-medium text-text-secondary group-data-disabled/field:opacity-50", className)}
+      className={cn(
+        "ps-1 text-subhead font-medium text-text-secondary group-data-disabled/field:opacity-50",
+        className,
+      )}
       {...props}
     />
   );
