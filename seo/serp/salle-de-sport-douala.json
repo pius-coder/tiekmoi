@@ -1,0 +1,93 @@
+{
+ "keyword": "salle de sport douala",
+ "date": "2026-12-21",
+ "country": "CM",
+ "language": "fr",
+ "device": "desktop",
+ "source": "treg crawl4ai.google.serp.organic (page Google « gg »)",
+ "treg_call_id": "01a2966dc8907bbbadf7a05413001b6d",
+ "cost_usd": 0.00048,
+ "blocks": [
+  "organic",
+  "people_also_ask",
+  "local_pack"
+ ],
+ "organic": [
+  {
+   "position": 1,
+   "domain": "facebook.com",
+   "url": "https://www.facebook.com/gymnasiumcenterdouala/?locale=uk_UA",
+   "title": "Gymnasium Center Douala"
+  },
+  {
+   "position": 2,
+   "domain": "facebook.com",
+   "url": "https://www.facebook.com/gymnasiumcenterdouala/?locale=fr_CA",
+   "title": "Gymnasium Center Douala"
+  },
+  {
+   "position": 3,
+   "domain": "visit-douala.com",
+   "url": "https://visit-douala.com/decouvrez-lenergie-sportive-a-douala-la-maison-du-sport/",
+   "title": "La Maison du Sport Douala"
+  },
+  {
+   "position": 4,
+   "domain": "facebook.com",
+   "url": "https://www.facebook.com/energyclubdouala/?locale=tl_PH",
+   "title": "Energy club Douala Cameroun"
+  },
+  {
+   "position": 5,
+   "domain": "jiyufit.com",
+   "url": "https://www.jiyufit.com/fr/salles",
+   "title": "Salles · le registre"
+  },
+  {
+   "position": 6,
+   "domain": "doualatour.net",
+   "url": "http://www.doualatour.net/index.php?id=sicest&pageur=2&categorie=sport&villeur=Douala",
+   "title": "SPORT (✈ Douala)"
+  },
+  {
+   "position": 7,
+   "domain": "facebook.com",
+   "url": "https://www.facebook.com/sportheal/?locale=it_IT",
+   "title": "Douala Sport Health Center"
+  },
+  {
+   "position": 8,
+   "domain": "facebook.com",
+   "url": "https://www.facebook.com/energyclubdouala/?locale=vi_VN",
+   "title": "Energy club Douala Cameroun"
+  },
+  {
+   "position": 9,
+   "domain": "yomboa.com",
+   "url": "https://yomboa.com/lieu/osport-douala-2/",
+   "title": "O'sport Douala - YòMboa"
+  }
+ ],
+ "local_pack": [
+  {
+   "position": 1,
+   "name": "O’sport bonapriso"
+  },
+  {
+   "position": 2,
+   "name": "Salle de sport"
+  },
+  {
+   "position": 3,
+   "name": "MEGAGYM FITNESS"
+  }
+ ],
+ "people_also_ask": [
+  "Quel est le prix moyen d'une salle de sport ?",
+  "Quelles sont les salles de sport les plus connues ?",
+  "Quelle est la capacité du stade Bepanda à Douala ?",
+  "Comment choisir sa salle de sport ?"
+ ],
+ "related_searches": [],
+ "tiekmoi_position": null
+}

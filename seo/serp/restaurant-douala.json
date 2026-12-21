@@ -1,0 +1,98 @@
+{
+ "keyword": "restaurant douala",
+ "date": "2026-12-21",
+ "country": "CM",
+ "language": "fr",
+ "device": "desktop",
+ "source": "treg crawl4ai.google.serp.organic (page Google « gg »)",
+ "treg_call_id": "01a2966dabb2763b9f2d1ed3bc546ecb",
+ "cost_usd": 0.00048,
+ "blocks": [
+  "organic",
+  "people_also_ask",
+  "images",
+  "local_pack",
+  "related_searches"
+ ],
+ "organic": [
+  {
+   "position": 1,
+   "domain": "tripadvisor.fr",
+   "url": "https://www.tripadvisor.fr/Restaurants-g297392-Douala_Littoral_Region.html",
+   "title": "LES 10 MEILLEURS restaurants à Douala - Cameroun"
+  },
+  {
+   "position": 2,
+   "domain": "petitfute.com",
+   "url": "https://www.petitfute.com/v46011-douala/c1165-restaurants/",
+   "title": "Les meilleurs restaurants à DOUALA - Cameroun"
+  },
+  {
+   "position": 3,
+   "domain": "facebook.com",
+   "url": "https://www.facebook.com/LapetiteVillageoise/?locale=fr_FR",
+   "title": "La Petite Villageoise - Restaurant | Douala"
+  },
+  {
+   "position": 4,
+   "domain": "afriqpnb.com",
+   "url": "https://afriqpnb.com/fr/cameroun/douala/restaurants/restaurant",
+   "title": "Restaurants à Douala : menus et prix"
+  },
+  {
+   "position": 5,
+   "domain": "tiktok.com",
+   "url": "https://www.tiktok.com/@otnielmoube/video/7539406945438928134",
+   "title": "12 restaurants à tester à Douala : les meilleurs restos"
+  },
+  {
+   "position": 6,
+   "domain": "hotel-akwa-palace.com",
+   "url": "https://hotel-akwa-palace.com/restaurants/",
+   "title": "Restaurants - Hôtel Akwa Palace Douala"
+  },
+  {
+   "position": 7,
+   "domain": "fr.tripinafrica.com",
+   "url": "https://fr.tripinafrica.com/restaurants/douala/cheap-eats",
+   "title": "Les meilleurs restaurants pas chers à Douala (2026)"
+  },
+  {
+   "position": 8,
+   "domain": "tripadvisor.fr",
+   "url": "https://www.tripadvisor.fr/Restaurants-g297392-zfp3-Douala_Littoral_Region.html",
+   "title": "10 restaurants romantiques de qualité à Douala"
+  }
+ ],
+ "local_pack": [
+  {
+   "position": 1,
+   "name": "50 NUANCES DE GREY - Restaurant Douala"
+  },
+  {
+   "position": 2,
+   "name": "The Yard"
+  },
+  {
+   "position": 3,
+   "name": "Ritz Regal"
+  }
+ ],
+ "people_also_ask": [
+  "Quels sont les 10 meilleurs restaurants à Douala ?",
+  "Quel est le plus grand restaurant de Douala ?",
+  "Quels sont les différents restaurants ?",
+  "Quels sont les meilleurs restaurants au Cameroun ?"
+ ],
+ "related_searches": [
+  "Les 10 meilleurs restaurants de Douala",
+  "Restaurant Douala Bonamoussadi",
+  "Restaurant Douala menu",
+  "Restaurant Douala pas cher",
+  "Restaurant Douala Bonapriso",
+  "Meilleur restaurant Douala",
+  "Restaurant Douala pas cher Bonamoussadi",
+  "Restaurant Douala Village"
+ ],
+ "tiekmoi_position": null
+}

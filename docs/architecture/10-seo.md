@@ -37,17 +37,42 @@ nuiraient à la qualité perçue du domaine entier : d'où la règle d'indexatio
 | Type de page | Exemples | Rôle | Quantité |
 |---|---|---|---|
 | Accueil, tarifs | `/`, `/tarifs` | Requêtes de marque et transactionnelles | 2 |
-| **Outils gratuits** | `/outils/generateur-qr-code`, `/outils/lien-whatsapp`, `/outils/carte-de-visite-qr` | Aimants à trafic, qui mènent à l'inscription (« suivez vos scans : créez votre page ») | 3 à 5 |
-| Secteurs | `/secteurs/restaurant`, `/secteurs/salon-de-coiffure`, `/secteurs/boutique` | Pages d'atterrissage par métier, avec de vraies pages clients en exemple (avec leur accord) | 10 à 20, choisies par les données |
-| Guides | `/guides/qr-code-menu-restaurant` | Réponses complètes à des questions réelles (Search Console, questions posées aux IA) | Selon le backlog |
-| Comparatifs | `/comparatifs/tiekmoi-vs-linktree` | Requêtes « alternative à » et « vs » | 3 à 5 |
+| **Outils gratuits** | `/outils/carte-de-visite-qr`, `/outils/generateur-qr-code`, `/outils/lien-whatsapp` (dans cet ordre de priorité) | Aimants à trafic, qui mènent à l'inscription (« suivez vos scans : créez votre page ») | 3, plus des options intégrées (QR code avis Google, Wi-Fi) |
+| Secteurs | `/secteurs/restaurant`, `/secteurs/hotel`, `/secteurs/salon-de-coiffure` | Pages d'atterrissage par métier, avec de vraies pages clients en exemple (avec leur accord). Elles servent à **convertir** et à être citées par les IA, et s'appuient sur la demande locale mesurée | 10 à 20, classés par la demande locale (`seo/backlog.md` §2) |
+| Guides | `/guides/fiche-google-business-profile`, `/guides/whatsapp-business`, `/guides/qr-code-menu-restaurant` | Réponses complètes à des questions réelles (Search Console, questions posées aux IA) | Selon le backlog |
+| Comparatifs | `/comparatifs/tiekmoi-vs-linktree`, `/comparatifs/alternatives-linktree` | Requêtes « alternative à » et « vs » | 3 à 5 |
 
 Marché : **Cameroun** (Q8). Requêtes en français d'abord, avec les villes (Douala, Yaoundé,
 Bafoussam, Garoua…) ; Google en français, pays `CM` pour les données de mots-clés et de SERP.
 
-Concurrents à suivre dans `gap.csv` : Linktree, Beacons, Google Business Profile, cartes de
-visite NFC/QR, annuaires et constructeurs de mini-sites camerounais (à identifier par la
-recherche de la phase 1).
+### Ce que la recherche de la phase 1 a montré (2026-12-21)
+
+Données : `seo/` (volumes Google Ads via DataForSEO, difficulté Serpstat sur la base Google
+Cameroun, 15 SERP, 10 questions à ChatGPT). Elles corrigent ou précisent ce document sur cinq points.
+
+- **Les requêtes « outil » en français sont faibles au Cameroun** : « générateur qr code » 30
+  recherches par mois, « carte de visite digitale » 10, « alternative linktree » 10,
+  « créer une page entreprise » 10. Le volume est sur les formes courtes ou **anglaises** :
+  « qr code » 880, « qr code generator » 720, « carte de visite » 720, « linktree » 880. Les
+  titres des outils sont donc bilingues (« Générateur de QR code gratuit · QR code generator »).
+- **La carte de visite passe devant le générateur de QR code** : SERP faible (Pinterest,
+  Facebook, TikTok) et difficulté 38, contre des géants mondiaux et une difficulté 50 pour le
+  QR code.
+- **Les secteurs ne se choisissent pas sur des requêtes de commerçants** (« site web
+  restaurant » 10, presque nulles) mais sur la **demande des clients finaux** : « restaurant
+  douala » 2 900, « pharmacie de garde yaoundé » 8 100, « hotel douala » 880. Cette demande se
+  gagne avec les pages clients `/b/` (§5) et fournit les arguments des pages secteur. Les SERP
+  locales sont faibles : pages sociales, annuaires, difficulté 4 à 27.
+- **La plus forte requête « commerçant » est Google Business Profile** (« google my business »
+  22 200, « google business profile » 8 100) : un guide la vise, et l'onboarding y renvoie (§5).
+- **Les AI Overviews s'affichent sur la plupart des requêtes mesurées**, et ChatGPT cite des
+  acteurs camerounais quand ils existent : l'AEO compte dès le lancement.
+
+Concurrents suivis dans `gap.csv` et `seo/concurrents.md` : Linktree, Beacons, Google Business
+Profile ; annuaires camerounais **maligah.com**, **goafricaonline.com**, **cameroun24.net**,
+**lefisk.cm** (ils captent les requêtes de nom d'entreprise) ; cartes de visite NFC/QR
+(**Taaply**) ; menus QR (**MenuQreator**, **Daily Menu**, **Zeat**, cités par ChatGPT) ; niches
+locales **mboapharma.cm** (pharmacies de garde) et **afriqpnb.com** (menus et prix).
 
 Règles de contenu :
 
@@ -107,9 +132,10 @@ Impact sur le schéma (05) : colonne `page.seo_noindex` et règle RG-19.
 seo/
 ├── README.md            # comment lire et mettre à jour ces fichiers
 ├── site.md              # dernier état : pages, requêtes, impressions, CTR, positions
-├── keywords.csv         # mot-clé, volume, difficulté, intention, page cible, statut
+├── keywords.csv         # mot-clé, volume, difficulté, intention, page cible, statut, source
 ├── serp/                # <mot-clé>.json : top 10 au moment du run
 ├── gap.csv              # concurrent, mot-clé, sa position, la nôtre
+├── concurrents.md       # concurrents suivis et leur visibilité par domaine
 ├── ai-visibility.md     # questions testées, moteur, tiekMoi cité ?, concurrents cités
 ├── backlog.md           # actions classées par impact × effort, liées aux PR
 └── runs/

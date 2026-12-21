@@ -1,0 +1,89 @@
+{
+ "keyword": "qr code gratuit",
+ "date": "2026-12-21",
+ "country": "CM",
+ "language": "fr",
+ "device": "desktop",
+ "source": "treg crawl4ai.google.serp.organic (page Google « gg »)",
+ "treg_call_id": "01a2966d550071eb8c762ce4a7f8c05f",
+ "cost_usd": 0.00048,
+ "blocks": [
+  "organic",
+  "people_also_ask",
+  "related_searches"
+ ],
+ "organic": [
+  {
+   "position": 1,
+   "domain": "qrcode-monkey.com",
+   "url": "https://www.qrcode-monkey.com/fr/",
+   "title": "QRCode Monkey : le générateur de codes QR gratuit pour ..."
+  },
+  {
+   "position": 2,
+   "domain": "canva.com",
+   "url": "https://www.canva.com/fr_fr/generateur-qr-code/",
+   "title": "Générateur de QR code gratuit"
+  },
+  {
+   "position": 3,
+   "domain": "adobe.com",
+   "url": "https://www.adobe.com/fr/express/feature/image/qr-code-generator",
+   "title": "Créer un QR code gratuitement instantanément"
+  },
+  {
+   "position": 4,
+   "domain": "qrcode.tec-it.com",
+   "url": "https://qrcode.tec-it.com/fr",
+   "title": "Générateur de code QR graduit en ligne: Créer des codes QR ..."
+  },
+  {
+   "position": 5,
+   "domain": "play.google.com",
+   "url": "https://play.google.com/store/apps/details?id=app.qrcode&hl=fr",
+   "title": "QR Gratuit©: QR Code Scanner – Applications sur ..."
+  },
+  {
+   "position": 6,
+   "domain": "codeur.com",
+   "url": "https://www.codeur.com/blog/generateurs-qr-code/",
+   "title": "Les meilleurs générateurs de QR Code gratuits en 2026"
+  },
+  {
+   "position": 7,
+   "domain": "fr.qr-code-generator.com",
+   "url": "https://fr.qr-code-generator.com/",
+   "title": "QR Code Generator | Créez vos propres codes QR gratuitement"
+  },
+  {
+   "position": 8,
+   "domain": "qrplanet.com",
+   "url": "https://qrplanet.com/fr",
+   "title": "QR Planet: Générateur de QR Code gratuit - Créer des QR ..."
+  },
+  {
+   "position": 9,
+   "domain": "papeo.fr",
+   "url": "https://www.papeo.fr/qrcode",
+   "title": "Générateur de QR Code gratuit en ligne — sans inscription"
+  }
+ ],
+ "local_pack": [],
+ "people_also_ask": [
+  "Quel est le meilleur QR code gratuit ?",
+  "Comment faire pour avoir un QR code gratuit ?",
+  "Comment installer l'application QR code gratuitement ?",
+  "Comment télécharger le code QR gratuitement ?"
+ ],
+ "related_searches": [
+  "QR code gratuit sans inscription",
+  "Créer un QR code gratuit PDF",
+  "QR code gratuit Canva",
+  "QR Code Monkey",
+  "QR code gratuit scanner",
+  "Générateur de QR Code",
+  "QR code Scanner",
+  "QR code Monkey gratuit"
+ ],
+ "tiekmoi_position": null
+}
