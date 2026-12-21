@@ -1,12 +1,12 @@
-name: Deploy Staging
+name: Deploy Dev
 
 on:
   push:
-    branches: [main]
+    branches: [dev]
   workflow_dispatch:
 
 concurrency:
-  group: deploy-staging
+  group: deploy-dev
   cancel-in-progress: false
 
 permissions:
@@ -15,11 +15,11 @@ permissions:
 
 jobs:
   deploy:
-    name: Deploy to Staging
+    name: Deploy to Dev
     runs-on: ubuntu-latest
     environment:
-      name: staging
-      url: https://staging.tiekmoi.com
+      name: dev
+      url: https://dev.tiekmoi.com
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -44,35 +44,35 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::error::Secrets CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_ID requis dans l'environnement staging (ou au niveau dépôt)."
+            echo "::error::Secrets CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_ID requis dans l'environnement dev (ou au niveau dépôt)."
             exit 1
           fi
 
-      - name: Deploy Worker (staging)
+      - name: Deploy Worker (dev)
         id: deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          OUTPUT=$(bunx vinext-cloudflare deploy --env staging 2>&1 | tee /dev/stderr)
+          OUTPUT=$(bunx vinext-cloudflare deploy --env dev 2>&1 | tee /dev/stderr)
           WORKERS_URL=$(printf '%s\n' "$OUTPUT" | grep -Eo 'https://[a-zA-Z0-9._-]+\.workers\.dev' | head -n 1 || true)
           echo "workers_url=$WORKERS_URL" >> "$GITHUB_OUTPUT"
 
-      - name: Smoke test staging
+      - name: Smoke test dev
         env:
           WORKERS_URL: ${{ steps.deploy.outputs.workers_url }}
         run: |
-          TARGET="https://staging.tiekmoi.com"
+          TARGET="https://dev.tiekmoi.com"
           for attempt in 1 2 3 4 5 6; do
             if curl -fsS "$TARGET/" > /dev/null && curl -fsS "$TARGET/api/hello" | grep -q "Hello"; then
-              echo "Staging smoke test OK ($TARGET)"
+              echo "Dev smoke test OK ($TARGET)"
               exit 0
             fi
             sleep 5
           done
           if [ -n "$WORKERS_URL" ] && curl -fsS "$WORKERS_URL/" > /dev/null && curl -fsS "$WORKERS_URL/api/hello" | grep -q "Hello"; then
-            echo "::warning::staging.tiekmoi.com n'a pas encore répondu (propagation DNS/TLS), mais le Worker répond sur $WORKERS_URL."
+            echo "::warning::dev.tiekmoi.com n'a pas encore répondu (propagation DNS/TLS), mais le Worker répond sur $WORKERS_URL."
             exit 0
           fi
-          echo "::error::Le smoke test staging a échoué."
+          echo "::error::Le smoke test dev a échoué."
           exit 1
