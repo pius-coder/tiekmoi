@@ -140,7 +140,10 @@ flowchart LR
 - **Hebdomadaire** plutôt que quotidien : les positions bougent lentement, et un site neuf n'a
   pas assez de données pour une boucle quotidienne.
 - L'agent ouvre une PR ; il ne pousse jamais sur `main` (09).
-- Budget plafonné par run (Q10), noté dans `runs/`.
+- Budget plafonné (D-018) : **10 $** pour la recherche initiale (une fois), **2 $ par run**
+  hebdomadaire, **10 $ par mois** tout compris. Un run qui atteint son plafond s'arrête et note
+  dans `runs/` ce qui n'a pas été fait ; aucun dépassement sans l'accord du propriétaire. Le
+  rechargement du solde treg est fait par le propriétaire.
 
 ### Utilisation de treg
 
