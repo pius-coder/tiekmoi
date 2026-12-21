@@ -144,6 +144,9 @@ flowchart LR
   hebdomadaire, **10 $ par mois** tout compris. Un run qui atteint son plafond s'arrête et note
   dans `runs/` ce qui n'a pas été fait ; aucun dépassement sans l'accord du propriétaire. Le
   rechargement du solde treg est fait par le propriétaire.
+- **En attendant la recharge, le plafond réel est le solde : 1 $.** Sources gratuites d'abord,
+  puis les endpoints treg les moins chers ; arrêt à 0,90 $ dépensés ; le reste est reporté dans
+  `backlog.md` avec son coût estimé.
 
 ### Utilisation de treg
 
