@@ -34,7 +34,7 @@ de correspondance est en section 4.
 ## 2. Dictionnaire des données (entités métier)
 
 Les entités d'identité (utilisateur, session, identifiant, vérification, espace, membre,
-invitation) suivent le schéma de Better Auth ; seuls leurs attributs propres à tiekmoi
+invitation) suivent le schéma de Better Auth ; seuls leurs attributs propres à tiekMoi
 sont listés.
 
 | Entité | Attribut | Type | Contrainte |
@@ -237,7 +237,7 @@ filtrer chaque requête par espace (R-ACC-1) sans jointure.
 D1 applique les clés étrangères par défaut. Identifiants : texte aléatoire (UUID v7 ou
 équivalent, généré par l'application). Dates : entier, millisecondes Unix. Énumérations :
 `CHECK`. Les tables de Better Auth sont générées par son CLI ; elles figurent ici en version
-abrégée pour montrer les contraintes ajoutées par tiekmoi.
+abrégée pour montrer les contraintes ajoutées par tiekMoi.
 
 ```sql
 -- Identité (Better Auth, abrégé) ------------------------------------------

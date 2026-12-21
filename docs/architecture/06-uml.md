@@ -12,7 +12,7 @@ flowchart LR
   O(["👤 Opérateur"])
   C(["⏱ Cron"])
 
-  subgraph T["tiekmoi"]
+  subgraph T["tiekMoi"]
     direction TB
     subgraph PUB["Public"]
       UC1(["Consulter une page"])

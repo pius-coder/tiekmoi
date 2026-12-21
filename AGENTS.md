@@ -1,6 +1,7 @@
 # AGENTS.md
 
 ## Stack
+- Brand: **tiekMoi** (always capital `M` in UI, metadata, JSON-LD, and prose; technical IDs—domains, Workers, repo, package, storage/event keys, slugs—stay lowercase `tiekmoi`).
 - Framework: `vinext` (Next.js App Router on Vite 8 + React 19)
 - Runtime/Deploy: Cloudflare Workers via `cf` (`cloudflare.config.ts`: `dev` -> `tiekmoi-dev` / `dev.tiekmoi.com`, prod -> `tiekmoi` / `tiekmoi.com` + `www.tiekmoi.com`)
 - Styling/UI/Lang: Tailwind CSS v4, Base UI (`@base-ui/react`, zero Radix), TypeScript strict (`@/*` -> `./*`), ESM (`"type": "module"`)

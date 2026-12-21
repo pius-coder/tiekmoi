@@ -1,10 +1,10 @@
-# Dossier d'architecture tiekmoi
+# Dossier d'architecture tiekMoi
 
 - Version : **v0.3**, 2026-12-21 (CI/CD `dev` → `main`, UI Kit Ndop + tests, page d'accueil et fondations SEO en ligne)
 - Avancement réel :
   - **En production** (`dev.tiekmoi.com` et `tiekmoi.com`) : pipeline CI/CD GitHub Actions + Cloudflare Workers, UI Kit Ndop (Base UI, tokens OKLCH mesurés, 65 tests Vitest, catalogue `/design`), page d'accueil vitrine (`/`), `robots.txt`, `sitemap.xml`, JSON-LD et `icon.svg`.
   - **Architecture cible restante** : base D1 + Drizzle, Better Auth, stockage R2, espace client `(dashboard)/app`, pages clients `/b/{slug}`, liens courts `/s/{code}`, analytics et console `(ops)/admin`.
-- Base de départ : l'audit de Sociolink (`pius-coder/sociolink`), dont tiekmoi reprend le
+- Base de départ : l'audit de Sociolink (`pius-coder/sociolink`), dont tiekMoi reprend le
   produit et corrige les défauts.
 - Référence de conventions : le playground App Router de vinext
   (<https://app-router-playground.vinext.workers.dev/>).
@@ -61,5 +61,5 @@ Aucune au 2026-12-21.
 - **Espace** (workspace) : l'organisation cliente. Elle possède des pages et des membres.
 - **Page** : la fiche publique d'une entreprise ou d'un établissement.
 - **Lien court** : `tiekmoi.com/s/{code}`, redirige vers une page avec des paramètres UTM. Un QR code encode toujours un lien court.
-- **Opérateur** : membre de l'équipe tiekmoi (support, modération, super-admin).
+- **Opérateur** : membre de l'équipe tiekMoi (support, modération, super-admin).
 - **DAL** (Data Access Layer) : le seul module autorisé à lire et écrire la base. Il applique le contrôle d'accès.

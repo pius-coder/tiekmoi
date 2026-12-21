@@ -97,14 +97,14 @@ export const freePlan = [
 
 export const faq = [
   {
-    question: "tiekmoi est-il gratuit ?",
+    question: "tiekMoi est-il gratuit ?",
     answer:
-      "Oui. Le plan gratuit comprend jusqu'à 3 pages, 250 Mo de photos, 25 liens courts et QR codes, et vos statistiques sur 90 jours. Une mention « Créé avec tiekmoi » apparaît en bas de la page.",
+      "Oui. Le plan gratuit comprend jusqu'à 3 pages, 250 Mo de photos, 25 liens courts et QR codes, et vos statistiques sur 90 jours. Une mention « Créé avec tiekMoi » apparaît en bas de la page.",
   },
   {
-    question: "Faut-il un site web pour avoir une page tiekmoi ?",
+    question: "Faut-il un site web pour avoir une page tiekMoi ?",
     answer:
-      "Non. tiekmoi remplace le site vitrine : votre page a sa propre adresse (tiekmoi.com/b/votre-commerce), s'ouvre vite sur téléphone et se partage par lien ou par QR code.",
+      "Non. tiekMoi remplace le site vitrine : votre page a sa propre adresse (tiekmoi.com/b/votre-commerce), s'ouvre vite sur téléphone et se partage par lien ou par QR code.",
   },
   {
     question: "Comment mes clients me contactent-ils ?",
@@ -124,6 +124,6 @@ export const faq = [
   {
     question: "Quelle différence avec une fiche Google Business Profile ?",
     answer:
-      "Elles se complètent. La fiche Google vous fait apparaître dans Maps ; la page tiekmoi réunit vos contacts, vos photos et vos horaires en un lien que vous partagez partout. Mettez le lien tiekmoi dans votre fiche Google.",
+      "Elles se complètent. La fiche Google vous fait apparaître dans Maps ; la page tiekMoi réunit vos contacts, vos photos et vos horaires en un lien que vous partagez partout. Mettez le lien tiekMoi dans votre fiche Google.",
   },
 ] as const;

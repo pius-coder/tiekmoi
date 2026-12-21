@@ -1,4 +1,4 @@
-# tiekmoi
+# tiekMoi
 
 La page entreprise qui tient dans un QR code, en SaaS, pour les commerces du Cameroun.
 

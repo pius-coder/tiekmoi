@@ -114,4 +114,4 @@ Les quotas sont appliqués dans le DAL, au moment de l'écriture, à partir de `
 | Images par page / taille par fichier / stockage total | 12 / 8 Mo / 250 Mo |
 | Liens courts actifs | 5 par page, 25 par espace |
 | Historique analytics visible | 90 jours |
-| Badge « Créé avec tiekmoi » | Affiché |
+| Badge « Créé avec tiekMoi » | Affiché |

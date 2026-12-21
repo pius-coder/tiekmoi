@@ -145,7 +145,7 @@ export function DesignBoard() {
               <QrCodeBoldIcon className="size-5" />
             </span>
             <div className="flex flex-col">
-              <span className="text-headline">tiekmoi UI Kit</span>
+              <span className="text-headline">tiekMoi UI Kit</span>
               <span className="text-footnote text-text-secondary">Direction Ndop · Base UI · Mona Sans · Solar</span>
             </div>
           </div>

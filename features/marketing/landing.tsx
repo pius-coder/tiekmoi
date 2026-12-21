@@ -146,7 +146,7 @@ function Hero() {
               </ShellCell>
             </Shell>
           </div>
-          <figcaption className="text-footnote text-text-tertiary">Exemple de page tiekmoi</figcaption>
+          <figcaption className="text-footnote text-text-tertiary">Exemple de page tiekMoi</figcaption>
         </figure>
       </div>
     </section>

@@ -10,9 +10,9 @@ Méthode :
 
 Le site est publié en thème sombre ; les valeurs ci-dessous sont celles de ce thème.
 
-## 1. Correspondance règle → application → tiekmoi
+## 1. Correspondance règle → application → tiekMoi
 
-| Règle du skill | Ce que son site fait vraiment (mesuré) | Décision tiekmoi |
+| Règle du skill | Ce que son site fait vraiment (mesuré) | Décision tiekMoi |
 |---|---|---|
 | Rayon extérieur = intérieur + marge (better-ui) | Carte de skill : rayon 18 px, marge 4 px ; tuile intérieure 14 px (18 = 14 + 4). Puce « by Jakub » : capsule de 42 px avec 4 px de marge autour d'une capsule de 34 px. | Nouveau composant `Shell` : coque à 4 px de marge, enfants au rayon − 4. Puces à double anneau (`Chip`). |
 | Ombres pour l'élévation, anneau en sombre (better-ui) | Toutes les surfaces : `0 0 0 1px #ffffff14` (8 %) ; survol `#ffffff21` (13 %). Aucune ombre portée en sombre. | Déjà appliqué (`--shadow-border`). Ajout d'un état survol et d'un état pressé de l'anneau. |
@@ -31,7 +31,7 @@ Le site est publié en thème sombre ; les valeurs ci-dessous sont celles de ce 
 
 ## 2. Ce que cela change dans l'agencement
 
-1. **Coque et cellules.** Ses blocs (commande `npx`, boutons Skills et GitHub, carte de skill) sont des cellules cerclées posées dans une coque cerclée, à 4 px d'écart. C'est ce qui donne l'impression d'objets usinés. tiekmoi l'adopte pour les cartes de page, les liens à copier et les groupes de boutons.
+1. **Coque et cellules.** Ses blocs (commande `npx`, boutons Skills et GitHub, carte de skill) sont des cellules cerclées posées dans une coque cerclée, à 4 px d'écart. C'est ce qui donne l'impression d'objets usinés. tiekMoi l'adopte pour les cartes de page, les liens à copier et les groupes de boutons.
 2. **Surfaces plutôt qu'aplats.** Les boutons secondaires sont des surfaces : même fond que les cartes, avec un anneau. Ils se lisent comme des objets, pas comme des trous gris.
 3. **Profondeur du bouton principal.** Le dégradé et le reflet sont presque invisibles, mais le bouton paraît en relief.
 4. **Rythme vertical.** Les listes de liens ont des lignes de 37 px (4 px de marge et 29 px d'interligne), avec de grands blancs entre les sections.
