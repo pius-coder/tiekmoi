@@ -136,22 +136,22 @@ export function PhoneFrame({
   return (
     <div
       className={cn(
-        "relative aspect-[393/852] w-[min(100%,20rem)] shrink-0 rounded-[3.25rem] bg-[oklch(0.18_0.01_85)] p-[0.6rem]",
-        "shadow-[0_0_0_1.5px_oklch(0.42_0.01_85),0_0_0_3px_oklch(0.14_0.01_85),0_30px_60px_-20px_oklch(0_0_0/0.45)]",
+        "relative aspect-[393/852] w-[min(100%,20rem)] shrink-0 rounded-[3.25rem] bg-[oklch(0.18_0.012_263)] p-[0.6rem]",
+        "shadow-[0_0_0_1.5px_oklch(0.42_0.012_263),0_0_0_3px_oklch(0.14_0.012_263),0_30px_60px_-20px_oklch(0_0_0/0.45)]",
         className,
       )}
     >
       <span
         aria-hidden="true"
-        className="absolute top-[22%] -left-[3px] h-[7%] w-[3px] rounded-l bg-[oklch(0.3_0.01_85)]"
+        className="absolute top-[22%] -left-[3px] h-[7%] w-[3px] rounded-l bg-[oklch(0.3_0.012_263)]"
       />
       <span
         aria-hidden="true"
-        className="absolute top-[31%] -left-[3px] h-[7%] w-[3px] rounded-l bg-[oklch(0.3_0.01_85)]"
+        className="absolute top-[31%] -left-[3px] h-[7%] w-[3px] rounded-l bg-[oklch(0.3_0.012_263)]"
       />
       <span
         aria-hidden="true"
-        className="absolute top-[26%] -right-[3px] h-[11%] w-[3px] rounded-r bg-[oklch(0.3_0.01_85)]"
+        className="absolute top-[26%] -right-[3px] h-[11%] w-[3px] rounded-r bg-[oklch(0.3_0.012_263)]"
       />
       <div className="relative size-full overflow-hidden rounded-[2.7rem] bg-bg-page [container-type:size]">
         <div

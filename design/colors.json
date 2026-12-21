@@ -1,48 +1,48 @@
 {
-  "$comment": "Couleurs tiekmoi (direction Ndop). Source unique : bun run tokens génère app/styles/tokens.css et vérifie chaque paire de contraste. OKLCH [L, C, h].",
+  "$comment": "Couleurs tiekmoi (direction Ndop, neutres clairs gris iOS froid). Source unique : bun run tokens génère app/styles/tokens.css et vérifie chaque paire de contraste. OKLCH [L, C, h].",
   "colors": {
     "bg-page": {
-      "light": [0.975, 0.007, 85],
+      "light": [0.968, 0.005, 263],
       "dark": [0.145, 0.012, 268]
     },
     "bg-surface": {
-      "light": [1, 0, 85],
+      "light": [1, 0, 0],
       "dark": [0.195, 0.015, 268]
     },
     "bg-raised": {
-      "light": [0.995, 0.003, 85],
+      "light": [0.995, 0.002, 263],
       "dark": [0.225, 0.017, 268]
     },
     "bg-sunken": {
-      "light": [0.945, 0.008, 85],
+      "light": [0.94, 0.006, 263],
       "dark": [0.24, 0.017, 268]
     },
     "bg-fill": {
-      "light": [0.925, 0.009, 85],
+      "light": [0.92, 0.007, 263],
       "dark": [0.26, 0.018, 268]
     },
     "bg-fill-strong": {
-      "light": [0.89, 0.01, 85],
+      "light": [0.885, 0.008, 263],
       "dark": [0.31, 0.02, 268]
     },
     "bg-pressed": {
-      "light": [0.905, 0.009, 85],
+      "light": [0.9, 0.007, 263],
       "dark": [0.28, 0.018, 268]
     },
     "bg-control": {
-      "light": [1, 0, 85],
+      "light": [1, 0, 0],
       "dark": [0.4, 0.02, 268]
     },
     "border-separator": {
-      "light": [0.885, 0.009, 85],
+      "light": [0.885, 0.007, 263],
       "dark": [0.3, 0.016, 268]
     },
     "border-default": {
-      "light": [0.66, 0.012, 85],
+      "light": [0.66, 0.012, 263],
       "dark": [0.52, 0.02, 268]
     },
     "border-strong": {
-      "light": [0.52, 0.012, 85],
+      "light": [0.52, 0.012, 263],
       "dark": [0.62, 0.02, 268]
     },
     "border-focus": {
@@ -50,15 +50,15 @@
       "dark": [0.72, 0.14, 263]
     },
     "text-primary": {
-      "light": [0.205, 0.012, 85],
+      "light": [0.2, 0.015, 263],
       "dark": [0.965, 0.005, 268]
     },
     "text-secondary": {
-      "light": [0.47, 0.013, 85],
+      "light": [0.47, 0.016, 263],
       "dark": [0.74, 0.016, 268]
     },
     "text-tertiary": {
-      "light": [0.56, 0.012, 85],
+      "light": [0.56, 0.014, 263],
       "dark": [0.64, 0.016, 268]
     },
     "text-on-accent": {

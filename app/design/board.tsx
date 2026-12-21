@@ -318,8 +318,8 @@ function ColorsSection() {
           <p className="text-footnote font-semibold tracking-[0.06em] uppercase opacity-80">Indigo Ndop</p>
           <p className="text-title-1 text-balance">L'étoffe royale des Grassfields, en couleur de marque.</p>
           <p className="text-subhead opacity-85 text-pretty">
-            Indigo réservé, ivoire kaolin, or bamoun pour les touches rares. Le vert reste à WhatsApp et au succès, le
-            rouge au danger : aucune couleur ne porte deux sens.
+            Indigo réservé, gris clair à peine bleuté, or bamoun pour les touches rares. Le vert reste à WhatsApp et au
+            succès, le rouge au danger : aucune couleur ne porte deux sens.
           </p>
         </div>
       </div>
