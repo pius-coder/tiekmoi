@@ -1,4 +1,4 @@
-# Rapport de preuves : UI Kit tiekmoi (21 décembre 2026)
+# Rapport de preuves : UI Kit tiekMoi (21 décembre 2026)
 
 Branche `feat/ui-kit-polish`, tirée de `feat/ui-kit` (`8cbf4e4`). Catalogue vivant : `/design`.
 
@@ -43,7 +43,7 @@ Dans les touches (coins, marques), le trait est **cousu** : un pointillé à bou
 
 ![uizze, flèches](captures/uizze-fleches.jpg)
 
-| Ce que fait uizze (mesuré dans le navigateur) | Équivalent tiekmoi |
+| Ce que fait uizze (mesuré dans le navigateur) | Équivalent tiekMoi |
 |---|---|
 | Flèches dessinées vers les contrôles (SVG d'un seul trait, 1,5 à 4 px, inclinées) | `NdopArrow` (courbe, boucle, vers le bas), trait cousu |
 | Liaisons ondulées entre les chiffres (`foreground/12`, 5 px) | `NdopJunction` vertical, avec un losange au milieu |

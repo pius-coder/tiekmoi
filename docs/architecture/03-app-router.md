@@ -1,11 +1,11 @@
 # 03 — Architecture App Router
 
-Ce document projette tiekmoi sur les conventions du playground vinext. Chaque convention
-du playground a un usage précis dans tiekmoi. Aucune n'est utilisée « pour la démonstration ».
+Ce document projette tiekMoi sur les conventions du playground vinext. Chaque convention
+du playground a un usage précis dans tiekMoi. Aucune n'est utilisée « pour la démonstration ».
 
-## 1. Conventions du playground → usage dans tiekmoi
+## 1. Conventions du playground → usage dans tiekMoi
 
-| Convention (playground) | Ce qu'elle garantit | Usage dans tiekmoi |
+| Convention (playground) | Ce qu'elle garantit | Usage dans tiekMoi |
 |---|---|---|
 | **Nested Layouts** | Le layout persiste, garde son état et ne se re-rend pas à la navigation | Coquille de l'espace client (barre latérale, sélecteur d'espace), onglets de l'éditeur de page. **Conséquence : aucun contrôle d'accès ne repose sur un layout seul** (04). |
 | **Route Groups** `(group)` | Organiser sans changer l'URL, sortir d'un layout partagé | `(marketing)`, `(auth)`, `(public)`, `(dashboard)`, `(ops)` : cinq coquilles visuelles distinctes sous une seule racine |
@@ -57,7 +57,7 @@ app/
 │   ├── verifier-email/page.tsx
 │   └── invitation/[token]/page.tsx
 │
-├── (public)/                      # pages des établissements, sans chrome tiekmoi
+├── (public)/                      # pages des établissements, sans chrome tiekMoi
 │   ├── b/[slug]/
 │   │   ├── layout.tsx             # thème de la page (accent), slot @modal
 │   │   ├── page.tsx               # getPublishedPage() en cache + îlots client

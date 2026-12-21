@@ -18,7 +18,9 @@ describe("Coquille marketing", () => {
       </>,
     );
 
-    expect(screen.getAllByRole("link", { name: "tiekmoi, accueil" })[0]).toHaveAttribute("href", "/");
+    const wordmarks = screen.getAllByRole("link", { name: "tiekMoi, accueil" });
+    expect(wordmarks[0]).toHaveAttribute("href", "/");
+    expect(wordmarks[0]).toHaveTextContent("tiekMoi");
     expect(screen.getByRole("link", { name: "Connexion" })).toHaveAttribute("href", "/connexion");
     expect(screen.getByRole("link", { name: "Créer ma page" })).toHaveAttribute("href", "/inscription");
     expect(screen.getByRole("link", { name: "Confidentialité" })).toHaveAttribute("href", "/legal/confidentialite");
@@ -89,13 +91,13 @@ describe("Page d'accueil (Landing)", () => {
 
 describe("Métadonnées, JSON-LD et fondations SEO", () => {
   it("déclare les métadonnées OpenGraph, Twitter et canonical pour le Cameroun (fr_CM)", () => {
-    expect(metadata.title).toEqual({ absolute: "tiekmoi · La page de votre entreprise dans un QR code" });
+    expect(metadata.title).toEqual({ absolute: "tiekMoi · La page de votre entreprise dans un QR code" });
     expect(metadata.description).toContain("Cameroun");
     expect(metadata.alternates?.canonical).toBe("/");
     expect(metadata.openGraph).toMatchObject({
       type: "website",
       url: SITE_URL,
-      siteName: "tiekmoi",
+      siteName: "tiekMoi",
       locale: "fr_CM",
     });
     expect(metadata.twitter).toMatchObject({ card: "summary_large_image" });
@@ -107,7 +109,7 @@ describe("Métadonnées, JSON-LD et fondations SEO", () => {
     expect(graph.map((node) => node["@type"])).toEqual(["Organization", "WebSite", "SoftwareApplication", "FAQPage"]);
 
     const org = graph[0];
-    expect(org).toMatchObject({ name: "tiekmoi", url: SITE_URL });
+    expect(org).toMatchObject({ name: "tiekMoi", url: SITE_URL });
 
     const app = graph[2];
     expect(app).toMatchObject({ offers: { "@type": "Offer", price: "0", priceCurrency: "XAF" } });

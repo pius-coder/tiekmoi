@@ -1,5 +1,5 @@
 {
-  "$comment": "Couleurs tiekmoi (direction Ndop, neutres clairs gris iOS froid). Source unique : bun run tokens génère app/styles/tokens.css et vérifie chaque paire de contraste. OKLCH [L, C, h].",
+  "$comment": "Couleurs tiekMoi (direction Ndop, neutres clairs gris iOS froid). Source unique : bun run tokens génère app/styles/tokens.css et vérifie chaque paire de contraste. OKLCH [L, C, h].",
   "colors": {
     "bg-page": {
       "light": [0.968, 0.005, 263],

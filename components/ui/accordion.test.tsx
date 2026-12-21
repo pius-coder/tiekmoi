@@ -8,7 +8,7 @@ describe("Accordion", () => {
     const user = userEvent.setup();
     render(
       <Accordion>
-        <AccordionItem value="q1" question="tiekmoi est-il gratuit ?">
+        <AccordionItem value="q1" question="tiekMoi est-il gratuit ?">
           Oui, le plan gratuit inclut 3 pages.
         </AccordionItem>
         <AccordionItem value="q2" question="Faut-il un site web ?">
@@ -17,7 +17,7 @@ describe("Accordion", () => {
       </Accordion>,
     );
 
-    const trigger = screen.getByRole("button", { name: "tiekmoi est-il gratuit ?" });
+    const trigger = screen.getByRole("button", { name: "tiekMoi est-il gratuit ?" });
     expect(trigger).toHaveAttribute("aria-expanded", "false");
 
     const answer = screen.getByText("Oui, le plan gratuit inclut 3 pages.");

@@ -1,24 +1,40 @@
-# tiekmoi
+# tiekMoi
 
 La page entreprise qui tient dans un QR code, en SaaS, pour les commerces du Cameroun.
-Site : <https://tiekmoi.com>.
 
-Stack : vinext (App Router Next.js 16 sur Vite 8), Cloudflare Workers, D1, Tailwind CSS v4,
-Base UI. L'architecture cible est décrite dans [`docs/architecture/`](docs/architecture/README.md).
+- Production (`main`) : <https://tiekmoi.com> (et <https://www.tiekmoi.com>)
+- Intégration (`dev`) : <https://dev.tiekmoi.com>
+
+Stack : vinext (App Router Next.js 16 sur Vite 8, React 19), Cloudflare Workers (`cf`),
+Tailwind CSS v4, Base UI, Mona Sans, Solar Icons, Vitest, oxlint + Prettier.
+L'architecture cible est décrite dans [`docs/architecture/`](docs/architecture/README.md).
 
 ## Commandes
 
 ```bash
 bun install
-bun run dev        # serveur de développement
-bun run build      # build du Worker
-bun run start      # aperçu local du Worker
-bunx cf workers types && bunx tsc --noEmit   # types
+bun run dev          # serveur de développement
+bun run check        # suite complète (types, lint, format, arch, tests, tokens, build)
+bun run test         # tests Vitest (composants, règles du kit, landing)
+bun run tokens       # régénérer app/styles/tokens.css depuis design/colors.json
+bun run lint         # oxlint (--deny-warnings)
+bun run format       # prettier --write .
+bun run build        # build du Worker
+bun run start        # aperçu local du Worker
 ```
 
-Le déploiement (`bun run deploy`) se fait par la CI, pas à la main (voir `docs/architecture/09-ci-cd.md`).
+## Flux Git et déploiement
+
+- **Aucun push direct** sur `dev` ni sur `main` (protection GitHub appliquée même aux admins).
+- Tout travail part d'une branche courte issue de `dev` et passe par une **PR vers `dev`**
+  (titre Conventional Commits, preview Workers automatique, squash merge → déploiement sur
+  `dev.tiekmoi.com`).
+- La mise en production passe uniquement par une **PR `dev` → `main`** (merge commit →
+  déploiement progressif 10 % → 100 % sur `tiekmoi.com`). Voir [`docs/architecture/09-ci-cd.md`](docs/architecture/09-ci-cd.md).
 
 ## Pour les agents
 
-Lire `AGENTS.md`, puis `.agents/memory/decisions.md`, puis le document de
+Lire [`AGENTS.md`](AGENTS.md), les règles locales ([`app/AGENTS.md`](app/AGENTS.md),
+[`components/ui/AGENTS.md`](components/ui/AGENTS.md)), puis
+[`.agents/memory/decisions.md`](.agents/memory/decisions.md), et enfin le document de
 `docs/architecture/` qui concerne la tâche.

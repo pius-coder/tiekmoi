@@ -11,7 +11,7 @@ export function landingJsonLd() {
       {
         "@type": "Organization",
         "@id": `${SITE_URL}/#organisation`,
-        name: "tiekmoi",
+        name: "tiekMoi",
         url: SITE_URL,
         logo: `${SITE_URL}/icon.svg`,
         areaServed: { "@type": "Country", name: "Cameroun" },
@@ -20,13 +20,13 @@ export function landingJsonLd() {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#site`,
         url: SITE_URL,
-        name: "tiekmoi",
+        name: "tiekMoi",
         inLanguage: "fr-CM",
         publisher: { "@id": `${SITE_URL}/#organisation` },
       },
       {
         "@type": "SoftwareApplication",
-        name: "tiekmoi",
+        name: "tiekMoi",
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web",
         description:

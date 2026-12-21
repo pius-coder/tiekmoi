@@ -13,12 +13,12 @@ export function Wordmark({ className }: { className?: string }) {
     <a
       href="/"
       className={cn("group flex items-center gap-2.5 rounded-full pe-2", className)}
-      aria-label="tiekmoi, accueil"
+      aria-label="tiekMoi, accueil"
     >
       <span className="grid size-9 place-items-center rounded-[10px] bg-accent-solid text-text-on-accent squircle transition-[scale] duration-200 ease-out group-active:scale-[0.94]">
         <QrCodeIcon className="size-5" />
       </span>
-      <span className="text-title-3 tracking-[-0.02em]">tiekmoi</span>
+      <span className="text-title-3 tracking-[-0.02em]">tiekMoi</span>
     </a>
   );
 }
@@ -84,7 +84,7 @@ export function MarketingFooter() {
           </a>
         </nav>
       </div>
-      <p className="mx-auto w-full max-w-6xl px-4 pb-8 text-footnote text-text-tertiary sm:px-6">© 2026 tiekmoi</p>
+      <p className="mx-auto w-full max-w-6xl px-4 pb-8 text-footnote text-text-tertiary sm:px-6">© 2026 tiekMoi</p>
     </footer>
   );
 }

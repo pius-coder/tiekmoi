@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tiekmoi.com"),
-  title: { default: "tiekmoi", template: "%s · tiekmoi" },
+  title: { default: "tiekMoi", template: "%s · tiekMoi" },
   description: "La page de votre entreprise, dans un QR code.",
 };
 

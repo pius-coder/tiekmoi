@@ -3,7 +3,7 @@ import { DesignBoard } from "./board";
 
 export const metadata: Metadata = {
   title: "UI Kit",
-  description: "Le catalogue des composants tiekmoi, direction Ndop.",
+  description: "Le catalogue des composants tiekMoi, direction Ndop.",
   robots: { index: false, follow: false },
 };
 

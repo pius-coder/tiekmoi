@@ -3,8 +3,10 @@
 Scoped rules for `app/` (Vinext App Router on Cloudflare Workers).
 
 - Server Components are default; add `"use client"` only when using React hooks, event handlers, or browser APIs.
+- Keep pure styling helpers (e.g., `cva` variants in `components/ui/button-variants.ts`) in plain `.ts` files outside `"use client"` so RSC pages and shells stay zero-JS.
 - Route Handlers (`app/api/**/route.ts`) run on `workerd`: use Web APIs (`Request`, `Response`, `fetch`, `crypto.subtle`), not Node-only APIs or native addons.
-- Use `next/navigation` for routing; avoid manual raw URL mutation in middleware.
-- Use `@/*` imports for internal modules.
+- Use `next/navigation` for routing; avoid manual raw URL mutation in middleware; import internal modules with `@/*`.
+- **Vinext dev cache gotcha:** Create a new `@/*` module *before* saving a file that imports it while `bun run dev` runs; otherwise `vinext`'s alias resolver caches an extensionless ID in the RSC graph until the importer is re-saved or dev restarts.
 - Verify any `"use cache"` / PPR / ISR behavior against `bun run build` and `bun run start` (partial support in `vinext`).
 - Images use `@vinext/cloudflare` request-time optimizer (`IMAGES` binding); do not introduce `sharp`.
+- SEO routes (`robots.ts`, `sitemap.ts`, JSON-LD): keep all AI crawlers allowed (D-017), share one source of truth for rendered copy and structured data (e.g. `features/marketing/content.ts`), and escape `<` as `\u003c` inside `application/ld+json`.

@@ -15,13 +15,14 @@ la production sans passer les mêmes contrôles automatiques et une approbation 
 Chaque environnement a ses propres bindings (D1, R2, KV, Analytics Engine) et secrets. Aucune
 donnée de production ne sort de la production.
 
-## 2. Branches et conventions
+## 2. Branches et conventions (en place, D-019, D-024)
 
+- **Branche par défaut GitHub : `dev`**.
 - **Flux à deux branches (`dev` → `main`)** :
-  - Jamais de push direct sur `dev` ni sur `main` (protection GitHub appliquée y compris aux admins).
+  - Jamais de push direct sur `dev` ni sur `main` (`enforce_admins: true` sur les deux branches). Pour permettre au propriétaire solo de merger ses propres PR sans blocage GitHub (« impossible d'approuver sa propre PR »), `required_pull_request_reviews` est actif avec `required_approving_review_count: 0`.
   - Les branches courtes (`feat/…`, `fix/…`, `chore/…`, `docs/…`) ouvrent toujours une **PR vers `dev`** (squash merge).
-  - La mise en production passe uniquement par une **PR de `dev` vers `main`** (contrôle CI bloquant `Enforce branch flow`, merge commit pour garder `dev` et `main` alignés).
-- **Conventional Commits** sur le titre de PR (`feat(pages): …`), vérifiés en CI. Ils
+  - La mise en production passe uniquement par une **PR de `dev` vers `main`** (contrôle CI bloquant `Enforce branch flow`, **merge commit** avec `required_linear_history: false` pour éviter toute divergence d'historique entre `dev` et `main`).
+- **Conventional Commits** sur le titre de PR (`feat(pages): …`), vérifiés en CI (`Conventional PR title`). Ils
   alimentent le changelog des releases.
 - **Une PR = une fiche de tâche** (`docs/tasks/T-NNN.md`) quand la PR vient d'un agent.
 
@@ -52,20 +53,21 @@ flowchart LR
 
 ### Contrôles requis
 
-| Contrôle | Seuil bloquant |
-|---|---|
-| Types | 0 erreur, `strict`, pas de `any` explicite |
-| Lint | 0 erreur, règles d'import de 06 §3 |
-| Tests unitaires | 100 % verts ; couverture ≥ 90 % sur `lib/dal` et `lib/security` |
-| Tests d'architecture | Voir §5 |
-| Migrations | `drizzle-kit check` sans écart ; migration rétrocompatible (§4) |
-| Build | Réussi ; page publique ≤ 60 Ko de JS gzip hors React |
-| Smoke E2E | Inscription, création, publication, visite publique, scan de lien court |
-| Lighthouse (page publique de démo, mobile) | Performance ≥ 90, accessibilité ≥ 95 |
-| Sécurité | `bun audit --audit-level=high` sans alerte ; revue sécurité IA sur les PR qui touchent `lib/auth`, `lib/dal`, `lib/security`, `api/` |
+| Contrôle | Seuil bloquant | Statut |
+|---|---|---|
+| Types (`bun run typecheck`) | 0 erreur (`cf workers types` + `tsc --noEmit`, `strict`, pas de `any` explicite) | **En place** |
+| Lint & format (`bun run lint`, `format:check`) | 0 erreur (`oxlint --deny-warnings`), 0 écart Prettier (`app/styles/tokens.css` exclu) | **En place** |
+| Tests d'architecture (`bun run check:arch`) | Voir §5 | **En place** (socle) |
+| Tests unitaires (`bun run test`) | 100 % verts (65 tests `happy-dom` UI/kit/landing) ; couverture ≥ 90 % sur `lib/dal` et `lib/security` dès leur création | **En place (UI)** / Prévu (DAL) |
+| Contrastes WCAG (`bun run tokens --check`) | 100 % des couleurs dans sRGB et paires au-dessus du seuil WCAG | **En place** |
+| Migrations | `drizzle-kit check` sans écart ; migration rétrocompatible (§4) | Prévu (avec D1) |
+| Build (`bun run build`) | Réussi ; budget JS page publique ≤ 60 Ko gzip hors React à contrôler sur `/b/*` | **En place** (build) |
+| Sécurité (`bun audit --audit-level=high`) | 0 vulnérabilité high+ ; revue sécurité IA sur `lib/auth`, `lib/dal`, `lib/security`, `api/` | **En place** (audit) |
+| Smoke preview / dev / prod | `/` et `/api/hello` `200 OK` ; E2E parcours complets dès le backend | **En place** (smoke HTTP) |
+| Contrôle visuel & Lighthouse | Mobile `375 px` + bureau `1440 px` (clair & sombre) sur changement UI (D-030) ; Lighthouse mobile Perf ≥ 90, A11y ≥ 95 | Manuel (Chrome) / Prévu (Lighthouse CI) |
 
-Un script `bun run check` lance localement exactement les contrôles 1 à 6, pour qu'un agent
-vérifie son travail avant d'ouvrir la PR.
+Le script `bun run check` lance localement `typecheck`, `lint`, `format:check`, `check:arch`,
+`test`, `tokens --check` et `build`, pour qu'un agent vérifie tout son travail avant d'ouvrir la PR.
 
 ## 4. Migrations de base
 
@@ -85,7 +87,7 @@ vérifie son travail avant d'ouvrir la PR.
 
 | Élément | Rôle |
 |---|---|
-| `AGENTS.md`, `app/AGENTS.md` | Règles globales et par dossier (moins de 80 lignes à la racine) |
+| `AGENTS.md`, `app/AGENTS.md`, `components/ui/AGENTS.md` | Règles globales et par dossier (moins de 80 lignes à la racine, vérifié par `check:arch`) |
 | `.agents/memory/decisions.md` | Décisions durables, avec leur raison |
 | `.agents/skills/*` | Procédures déclenchées par l'intention |
 | `docs/architecture/` | Ce dossier : la cible, à lire avant tout chantier |
@@ -98,11 +100,19 @@ hebdomadaire, voir 10 §7).
 
 ### Tests d'architecture (garde-fous automatiques)
 
-Ces tests échouent si un agent s'écarte de l'architecture :
+**Déjà actifs** dans `scripts/check-architecture.ts` (`bun run check:arch`) et `tests/kit-rules.test.ts` :
+
+- aucun lockfile autre que `bun.lock` (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock` interdits) ;
+- `AGENTS.md` racine strictement ≤ 80 lignes (D-002) ;
+- aucune dépendance Radix (`@radix-ui/*`, `vaul`, `cmdk`), aucun binaire natif (`sharp`, `resvg`, `@napi-rs/*`), aucune version `latest` ou `*` dans `package.json` ;
+- frontières d'imports : `components/ui/` n'importe ni `features/`, ni `lib/dal`, `lib/db`, `lib/auth` ; `app/` et `features/` n'importent jamais `lib/db` ; aucun fichier `"use client"` n'importe `lib/dal`, `lib/db` ou `lib/auth` ;
+- contrastes WCAG et génération des tokens à jour (`scripts/tokens.ts --check`) ;
+- règles UI Kit source (`tests/kit-rules.test.ts`) : pas de `squircle` sur `rounded-full`, pas de `transition-all`, pas de couleurs Tailwind brutes, pas de Liquid Glass hors `ndop.tsx`, pas de Radix.
+
+**À ajouter dès l'arrivée du backend (D1, Better Auth, routes client/ops)** :
 
 - chaque dossier de premier niveau de `app/` figure dans la liste des slugs réservés ;
 - chaque route de `(dashboard)` et `(ops)` a un `loading.tsx` et un `error.tsx` dans sa zone ;
-- aucun fichier `"use client"` n'importe `lib/dal`, `lib/db` ou `lib/auth` ;
 - chaque fonction exportée de `lib/dal` prend un `AccessContext` en premier argument ;
 - chaque Server Action appelle un schéma Zod avant le DAL ;
 - les tables du schéma Drizzle correspondent à la liste du MLD (05 §4) ;
@@ -125,23 +135,23 @@ majeures sont relues.
 
 ## 6. Secrets
 
-| Secret | Où | Usage |
-|---|---|---|
-| `CLOUDFLARE_API_TOKEN` | GitHub, environnements `preview`, `dev`, `production` | Déploiement (modèle « Edit Cloudflare Workers » + D1 + DNS + Analytics lecture) |
-| `CLOUDFLARE_ACCOUNT_ID` | GitHub | Idem |
-| `BETTER_AUTH_SECRET` | Secret du Worker, par environnement | Signature des sessions |
-| `TURNSTILE_SECRET` | Secret du Worker | Vérification CAPTCHA |
-| `ANALYTICS_SQL_TOKEN` | Secret du Worker | Lecture SQL d'Analytics Engine par le cron |
-| `ANTHROPIC_API_KEY` ou app GitHub Claude | GitHub | Revue IA |
+| Secret | Où | Usage | Statut |
+|---|---|---|---|
+| `CLOUDFLARE_API_TOKEN` | GitHub (dépôt, utilisé par `preview`, `dev`, `production`) | Déploiement Workers + Custom Domains (+ D1/Analytics à venir) | **En place** |
+| `CLOUDFLARE_ACCOUNT_ID` | GitHub (dépôt) | Idem | **En place** |
+| `BETTER_AUTH_SECRET` | Secret du Worker, par environnement | Signature des sessions | Prévu (avec auth) |
+| `TURNSTILE_SECRET` | Secret du Worker | Vérification CAPTCHA | Prévu (avec auth) |
+| `ANALYTICS_SQL_TOKEN` | Secret du Worker | Lecture SQL d'Analytics Engine par le cron | Prévu (avec analytics) |
+| `ANTHROPIC_API_KEY` ou app GitHub Claude | GitHub | Revue IA | Optionnel |
 
-Aucun secret dans le dépôt ; `.env*` reste ignoré par git.
+Les environnements GitHub `preview`, `dev` (branche `dev` uniquement) et `production`
+(branche `main` uniquement) sont configurés. Aucun secret dans le dépôt ; `.env*` reste ignoré par git.
 
 ## 7. Déploiement, observabilité, retour arrière
 
-- Déploiement : `bunx vinext-cloudflare deploy --env dev` (dev) et `bunx vinext-cloudflare deploy` / `cf workers versions create --prebuilt` + `cf workers deployments create --strategy percentage` (production) avec `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`. Previews par PR vers `dev` : `bunx vinext-cloudflare previews deploy --preview-name pr-<N> --mode dev` (déploie une preview sous `tiekmoi-dev` sans toucher la production).
-- Domaines : `dev.tiekmoi.com` déclaré sur le mode `dev` (`tiekmoi-dev`) et `tiekmoi.com` + `www.tiekmoi.com` déclarés sur la production (`tiekmoi`) dans `cloudflare.config.ts` (D-019).
-- Mise en production progressive par versions de Worker (10 %, puis 100 %), retour arrière
-  vers la version précédente en une commande.
+- Déploiement (workflows `.github/workflows/ci.yml`, `deploy-dev.yml`, `deploy-production.yml`) : `bunx vinext-cloudflare deploy --env dev` (dev) et `bunx vinext-cloudflare deploy` / `cf workers versions create --prebuilt` + `cf workers deployments create --strategy percentage` (production) avec `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`. Previews par PR vers `dev` : `bunx vinext-cloudflare previews deploy --preview-name pr-<N> --mode dev` (déploie une preview sous `tiekmoi-dev` sans toucher la production).
+- Domaines : `dev.tiekmoi.com` déclaré sur le mode `dev` (`tiekmoi-dev`) et `tiekmoi.com` + `www.tiekmoi.com` déclarés sur la production (`tiekmoi`) dans `cloudflare.config.ts` (D-019). **Prérequis DNS (D-025)** : supprimer tout ancien enregistrement `A`, `AAAA` ou `CNAME` géré en externe sur ces hôtes avant le déploiement (en conservant les `TXT` et `MX`), sinon Cloudflare échoue avec l'erreur `[code: 100117]`.
+- Mise en production progressive par versions de Worker (10 % → smoke → 100 %, rollback automatique si le smoke échoue à 10 %). Retour arrière manuel possible à tout moment via `Deploy Production` (`workflow_dispatch` avec `rollback_version_id`).
 - Observabilité : `observability` activé dans `cloudflare.config.ts`, `instrumentation.ts`
   (`onRequestError`) pour journaliser les erreurs serveur ; alertes sur le taux de 5xx et le
   p75 TTFB de `/b/*`.
