@@ -5,10 +5,11 @@ import { describe, expect, it } from "vitest";
 /* Règles du kit vérifiées sur le code source, pour qu'aucun composant ne les casse plus tard. */
 
 const root = join(import.meta.dirname, "..");
-const files = ["components/ui", "app/design"].flatMap((dir) =>
-  readdirSync(join(root, dir))
-    .filter((f) => f.endsWith(".tsx") && !f.endsWith(".test.tsx"))
-    .map((f) => ({ path: `${dir}/${f}`, source: readFileSync(join(root, dir, f), "utf8") })),
+const files = ["components/ui", "components/layout", "features/marketing", "app/design", "app/(marketing)"].flatMap(
+  (dir) =>
+    readdirSync(join(root, dir))
+      .filter((f) => f.endsWith(".tsx") && !f.endsWith(".test.tsx"))
+      .map((f) => ({ path: `${dir}/${f}`, source: readFileSync(join(root, dir, f), "utf8") })),
 );
 const classStrings = files.flatMap(({ path, source }) =>
   [...source.matchAll(/"([^"\n]*)"/g)].map((m) => ({ path, value: m[1] })),

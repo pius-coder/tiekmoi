@@ -14,6 +14,11 @@
   /* Rôles typographiques inspirés de Dynamic Type (iOS), en rem. Un rôle = taille,
      interlignage, approche et graisse décidés ensemble. */
   --text-*: initial;
+  /* Grand titre de vitrine : suit la largeur d'écran, de 40 px (téléphone) à 68 px. */
+  --text-display: clamp(2.5rem, 1.55rem + 4.1vw, 4.25rem);
+  --text-display--line-height: 1.14;
+  --text-display--letter-spacing: -0.032em;
+  --text-display--font-weight: 650;
   --text-large-title: 2.125rem;
   --text-large-title--line-height: 1.15;
   --text-large-title--letter-spacing: -0.022em;

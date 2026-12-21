@@ -15,8 +15,8 @@ import { cn } from "@/lib/utils";
  *   NdopStamp      un motif seul, posé près d'un titre.
  *
  * Le trait est « cousu » (pointillé à bouts ronds) : le ndop naît de motifs cousus au raphia
- * avant la teinture. Tout est décor : aria-hidden, aucun événement, rendu identique au
- * serveur et au client (tirages à graine).
+ * avant la teinture. Tout est décor : aria-hidden, aucun événement, aucun hook (composants
+ * serveur possibles), rendu identique au serveur et au client (tirages à graine).
  */
 
 export type NdopMotif = "roue" | "croix" | "losange" | "marches" | "spirale" | "dents" | "perles" | "points" | "etoile";
@@ -245,8 +245,10 @@ export function NdopTexture({
   strength?: number;
   className?: string;
 }) {
-  const id = React.useId().replace(/[^a-zA-Z0-9]/g, "");
-  const motifs = React.useMemo(() => cornerMotifs(seed), [seed]);
+  /* Identifiant tiré des props, sans hook : utilisable dans un composant serveur, et le même
+     au serveur et au client. Deux instances identiques partagent des définitions identiques. */
+  const id = `ndop-${corner}-${seed}-${size}`;
+  const motifs = cornerMotifs(seed);
   return (
     <span
       aria-hidden="true"
@@ -323,7 +325,7 @@ export function NdopJunction({
   className?: string;
 }) {
   const vertical = orientation === "vertical";
-  const fade = `ndop-fade-${React.useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  const fade = `ndop-fade-${orientation}-${motif}`;
   return (
     <div
       aria-hidden="true"
@@ -468,7 +470,7 @@ export function NdopUnderline({
         viewBox="0 0 120 10"
         preserveAspectRatio="none"
         className={cn(
-          "pointer-events-none absolute inset-x-0 -bottom-[0.28em] h-[0.32em] w-full overflow-visible",
+          "pointer-events-none absolute inset-x-0 -bottom-[0.16em] h-[0.24em] w-full overflow-visible",
           tones[tone],
         )}
         fill="none"

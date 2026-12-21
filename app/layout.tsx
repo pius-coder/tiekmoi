@@ -3,6 +3,7 @@ import { UIProvider } from "@/components/ui/provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://tiekmoi.com"),
   title: { default: "tiekmoi", template: "%s · tiekmoi" },
   description: "La page de votre entreprise, dans un QR code.",
 };
