@@ -1,16 +1,14 @@
 import { bindings, defineConfig, defineWorker } from "cf/config";
 
 export default defineConfig((ctx) => {
-  const isStaging = ctx.mode === "staging";
+  const isDev = ctx.mode === "dev";
 
   return {
     worker: defineWorker({
-      name: isStaging ? "tiekmoi-staging" : "tiekmoi",
+      name: isDev ? "tiekmoi-dev" : "tiekmoi",
       entrypoint: "vinext/server/fetch-handler",
       compatibilityDate: "2026-12-20",
-      // Staging is attached to staging.tiekmoi.com; production stays on workers.dev
-      // until the marketing site is ready to bind tiekmoi.com.
-      ...(isStaging ? { domains: ["staging.tiekmoi.com"] } : {}),
+      domains: isDev ? ["dev.tiekmoi.com"] : ["tiekmoi.com", "www.tiekmoi.com"],
       workersDev: true,
       previewUrls: true,
       observability: {

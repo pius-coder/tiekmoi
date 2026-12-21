@@ -2,10 +2,10 @@ name: CI
 
 on:
   pull_request:
-    branches: [main]
+    branches: [dev, main]
     types: [opened, edited, synchronize, reopened]
   push:
-    branches: [main]
+    branches: [dev, main]
   workflow_dispatch:
 
 concurrency:
@@ -16,6 +16,22 @@ permissions:
   contents: read
 
 jobs:
+  branch-policy:
+    name: Enforce branch flow
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Allow only dev -> main
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          BASE_REPO: ${{ github.repository }}
+        run: |
+          if [ "$HEAD_REF" != "dev" ] || [ "$HEAD_REPO" != "$BASE_REPO" ]; then
+            echo "::error::Seule la branche 'dev' peut ouvrir une PR vers 'main' (source actuelle : ${HEAD_REPO}:${HEAD_REF}). Ouvrez votre PR vers 'dev'."
+            exit 1
+          fi
+
   pr-title:
     name: Conventional PR title
     if: github.event_name == 'pull_request'
@@ -74,7 +90,7 @@ jobs:
 
   preview:
     name: Cloudflare Preview
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name == 'pull_request' && github.base_ref == 'dev' && github.event.pull_request.head.repo.full_name == github.repository
     needs: [quality]
     runs-on: ubuntu-latest
     environment:
@@ -116,7 +132,7 @@ jobs:
             exit 0
           fi
 
-          OUTPUT=$(bunx vinext-cloudflare previews deploy --preview-name "pr-${PR_NUMBER}" --mode staging 2>&1 | tee /dev/stderr)
+          OUTPUT=$(bunx vinext-cloudflare previews deploy --preview-name "pr-${PR_NUMBER}" --mode dev 2>&1 | tee /dev/stderr)
           PREVIEW_URL=$(printf '%s\n' "$OUTPUT" | grep -Eo 'https://[a-zA-Z0-9._-]+\.workers\.dev' | head -n 1 || true)
 
           if [ -z "$PREVIEW_URL" ]; then

@@ -1,6 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
+  "baseBranches": ["dev"],
   "timezone": "Africa/Douala",
   "schedule": ["before 08:00 on monday"],
   "rangeStrategy": "pin",
