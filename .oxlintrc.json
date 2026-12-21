@@ -8,8 +8,20 @@
   "rules": {
     "typescript/no-explicit-any": "error",
     "react/react-in-jsx-scope": "off",
-    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
-    "nextjs/no-html-link-for-pages": "off"
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": ["**/*.css", "@testing-library/jest-dom/vitest"]
+      }
+    ],
+    "nextjs/no-html-link-for-pages": "off",
+    "jsx-a11y/label-has-associated-control": [
+      "error",
+      {
+        "controlComponents": ["Checkbox", "Switch", "TextField", "TextArea", "Select"]
+      }
+    ],
+    "jsx-a11y/control-has-associated-label": "off"
   },
   "ignorePatterns": [
     ".claude/**",
