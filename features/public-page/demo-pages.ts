@@ -9,6 +9,7 @@ export const DEMO_PUBLIC_PAGES: readonly PublicPage[] = [
   {
     id: "demo-patisserie-saint-michel",
     slug: "patisserie-saint-michel",
+    style: "profil",
     name: "Pâtisserie Saint-Michel",
     tagline: "Pains chauds, viennoiseries maison et gâteaux sur commande à Akwa.",
     category: "Boulangerie · Pâtisserie",
@@ -73,6 +74,7 @@ export const DEMO_PUBLIC_PAGES: readonly PublicPage[] = [
   {
     id: "demo-le-ndole-d-or",
     slug: "le-ndole-d-or",
+    style: "vitrine",
     name: "Le Ndolé d'Or",
     tagline: "Cuisine camerounaise contemporaine, poisson braisé et terrasse à Bonapriso.",
     category: "Restaurant",
@@ -165,6 +167,7 @@ export const DEMO_PUBLIC_PAGES: readonly PublicPage[] = [
   {
     id: "demo-atelier-coiffure-bastos",
     slug: "atelier-coiffure-bastos",
+    style: "carte",
     name: "Atelier Coiffure Bastos",
     tagline: "Soins capillaires, tresses, coupes et mise en beauté sur rendez-vous à Yaoundé.",
     category: "Salon de coiffure",

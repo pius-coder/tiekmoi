@@ -72,6 +72,13 @@ export interface PublicPage {
     jobTitle?: string;
   };
 
+  /**
+   * Style de la page (05-merise.md, `page.layout_style`, RG-21) : « profil » (photo fondue,
+   * grand nom, grille bord à bord), « vitrine » (la photo d'abord) ou « carte » (identité au
+   * centre, touches Ndop). Par défaut « profil ».
+   */
+  style?: "profil" | "vitrine" | "carte";
+
   /** Exclut la page de l'indexation (RG-19). */
   seoNoindex?: boolean;
   /** Affiche la mention « Créé avec tiekMoi » (plan gratuit, D-015). */
