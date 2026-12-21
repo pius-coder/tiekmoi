@@ -8,18 +8,19 @@ la production sans passer les mêmes contrôles automatiques et une approbation 
 | Environnement | URL | Base D1 | Déclencheur | Données |
 |---|---|---|---|---|
 | Local | `localhost:5173` (`bun run dev`) | D1 locale (Miniflare) | Développeur ou agent | Jeu de seed |
-| Preview | URL de preview Workers par PR | `tiekmoi-preview` (partagée, réinitialisable) | Chaque push sur une PR | Seed |
-| Staging | `staging.tiekmoi.com` | `tiekmoi-staging` | Merge sur `main` | Seed + données de test |
-| Production | `tiekmoi.com` | `tiekmoi-prod` | Tag `v*` + approbation | Réelles |
+| Preview | URL de preview Workers par PR (`tiekmoi-dev`) | `tiekmoi-preview` (partagée, réinitialisable) | Chaque push sur une PR vers `dev` | Seed |
+| Dev | `dev.tiekmoi.com` | `tiekmoi-dev` | Merge de PR sur `dev` | Seed + données de test |
+| Production | `tiekmoi.com` / `www.tiekmoi.com` | `tiekmoi-prod` | Merge de PR `dev` → `main` | Réelles |
 
 Chaque environnement a ses propres bindings (D1, R2, KV, Analytics Engine) et secrets. Aucune
 donnée de production ne sort de la production.
 
 ## 2. Branches et conventions
 
-- **Trunk-based** : `main` toujours déployable, branches courtes `feat/…`, `fix/…`, `chore/…`, `docs/…`.
-- **`main` protégée** : PR obligatoire, contrôles requis verts, 1 approbation humaine,
-  historique linéaire (squash merge).
+- **Flux à deux branches (`dev` → `main`)** :
+  - Jamais de push direct sur `dev` ni sur `main` (protection GitHub appliquée y compris aux admins).
+  - Les branches courtes (`feat/…`, `fix/…`, `chore/…`, `docs/…`) ouvrent toujours une **PR vers `dev`** (squash merge).
+  - La mise en production passe uniquement par une **PR de `dev` vers `main`** (contrôle CI bloquant `Enforce branch flow`, merge commit pour garder `dev` et `main` alignés).
 - **Conventional Commits** sur le titre de PR (`feat(pages): …`), vérifiés en CI. Ils
   alimentent le changelog des releases.
 - **Une PR = une fiche de tâche** (`docs/tasks/T-NNN.md`) quand la PR vient d'un agent.
@@ -28,26 +29,25 @@ donnée de production ne sort de la production.
 
 ```mermaid
 flowchart LR
-  subgraph PR["Pull request"]
+  subgraph PR["Pull request → dev"]
     A1[bun install --frozen-lockfile] --> A2[cf workers types] --> A3[tsc --noEmit]
     A3 --> A4[oxlint + prettier --check]
-    A4 --> A5["vitest<br/>pool Workers"]
+    A4 --> A5["check:arch + vitest"]
     A5 --> A6["drizzle-kit check<br/>migrations cohérentes"]
-    A6 --> A7[vite build + budget JS]
-    A7 --> A8["déploiement preview<br/>+ migrations preview"]
-    A8 --> A9["Playwright smoke<br/>sur l'URL preview"]
-    A9 --> A10["Revue IA<br/>(Claude Code Review)"]
-    A10 --> A11[Approbation humaine]
+    A6 --> A7[vite build + bun audit]
+    A7 --> A8["déploiement preview<br/>(--mode dev)"]
+    A8 --> A9["Smoke sur l'URL preview"]
+    A9 --> A10[Revue et merge humain]
   end
-  subgraph MAIN["Merge sur main"]
-    B1[migrations staging] --> B2[deploy staging] --> B3[E2E complets]
+  subgraph DEV["Merge sur dev"]
+    B1[migrations dev] --> B2["deploy tiekmoi-dev<br/>(dev.tiekmoi.com)"] --> B3[smoke dev]
   end
-  subgraph REL["Tag v*"]
-    C1["approbation<br/>environnement production"] --> C2[migrations prod]
-    C2 --> C3["deploy progressif<br/>10 % → 100 %"] --> C4[smoke prod]
+  subgraph MAIN["PR dev → main"]
+    C1["Enforce branch flow<br/>(dev → main uniquement)"] --> C2[migrations prod]
+    C2 --> C3["deploy progressif<br/>10 % → 100 %<br/>(tiekmoi.com + www)"] --> C4[smoke prod]
     C4 -->|échec| C5[rollback de version]
   end
-  A11 --> MAIN --> REL
+  A10 --> DEV --> MAIN
 ```
 
 ### Contrôles requis
@@ -127,7 +127,7 @@ majeures sont relues.
 
 | Secret | Où | Usage |
 |---|---|---|
-| `CLOUDFLARE_API_TOKEN` | GitHub, environnements `preview`, `staging`, `production` | Déploiement (modèle « Edit Cloudflare Workers » + D1 + Analytics lecture) |
+| `CLOUDFLARE_API_TOKEN` | GitHub, environnements `preview`, `dev`, `production` | Déploiement (modèle « Edit Cloudflare Workers » + D1 + DNS + Analytics lecture) |
 | `CLOUDFLARE_ACCOUNT_ID` | GitHub | Idem |
 | `BETTER_AUTH_SECRET` | Secret du Worker, par environnement | Signature des sessions |
 | `TURNSTILE_SECRET` | Secret du Worker | Vérification CAPTCHA |
@@ -138,8 +138,8 @@ Aucun secret dans le dépôt ; `.env*` reste ignoré par git.
 
 ## 7. Déploiement, observabilité, retour arrière
 
-- Déploiement : `bunx vinext-cloudflare deploy --env staging` (staging) et `bunx vinext-cloudflare deploy` / `cf workers versions create --prebuilt` + `cf workers deployments create --strategy percentage` (production) avec `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`. Previews par PR vérifiées : `bunx vinext-cloudflare previews deploy --preview-name pr-<N> --mode staging` (déploie une preview sous `tiekmoi-staging` sans toucher la production).
-- Domaines : `staging.tiekmoi.com` déclaré sur le mode `staging` (`tiekmoi-staging`) dans `cloudflare.config.ts` ; la production (`tiekmoi`) reste sur `*.workers.dev` jusqu'à ce que le site vitrine soit prêt à lier `tiekmoi.com` (D-019).
+- Déploiement : `bunx vinext-cloudflare deploy --env dev` (dev) et `bunx vinext-cloudflare deploy` / `cf workers versions create --prebuilt` + `cf workers deployments create --strategy percentage` (production) avec `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`. Previews par PR vers `dev` : `bunx vinext-cloudflare previews deploy --preview-name pr-<N> --mode dev` (déploie une preview sous `tiekmoi-dev` sans toucher la production).
+- Domaines : `dev.tiekmoi.com` déclaré sur le mode `dev` (`tiekmoi-dev`) et `tiekmoi.com` + `www.tiekmoi.com` déclarés sur la production (`tiekmoi`) dans `cloudflare.config.ts` (D-019).
 - Mise en production progressive par versions de Worker (10 %, puis 100 %), retour arrière
   vers la version précédente en une commande.
 - Observabilité : `observability` activé dans `cloudflare.config.ts`, `instrumentation.ts`

@@ -65,7 +65,7 @@ personnes l'ont vue et contacté.
 | `tiekmoi.com/s/{code}` | Lien court, 302, mesuré | Proposé |
 | `tiekmoi.com/app` | Espace client | Proposé |
 | `tiekmoi.com/admin` | Console opérateur | Proposé |
-| `staging.tiekmoi.com` | Préproduction | Proposé (09) |
+| `dev.tiekmoi.com` | Préproduction / intégration (`dev`) | **Décidé** (D-019) |
 
 Un seul domaine garde les cookies de session simples (un seul hôte, `SameSite=Lax`). Les
 domaines personnalisés des clients sont hors lancement.

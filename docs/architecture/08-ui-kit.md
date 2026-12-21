@@ -32,6 +32,33 @@ Points d'attention pour les agents :
 - Les composants Base UI sont des composants client : les envelopper dans `components/ui/`
   et ne les utiliser que dans des feuilles de l'arbre.
 
+## 1 bis. Formes iOS 26/27, sans Liquid Glass (D-021)
+
+| Élément | Forme |
+|---|---|
+| Boutons | Capsules, échelle 32 / 36 / 40 / 44 / 48 px relevée sur interfaces.dev ; l'action pleine a du relief (dégradé léger, reflet, anneau) ; les autres sont des surfaces cerclées |
+| Interrupteur | Piste de 64 × 28, pastille en capsule de 38 × 24 qui grossit à l'appui |
+| Segmenté, sélecteur, champs d'une ligne | Capsules |
+| Listes | Groupes en encart au rayon 26, lignes de 52 px, séparateur aligné sur le texte |
+| Menus | Rayon 26, lignes de 48 px, icône en tête |
+| Feuilles | Flottantes à 8 px des bords, rayon 38 ; en-tête avec boutons ronds × et ✓ |
+| Barre de navigation | Pas de fond plein : boutons en disques de 44 px, bord de défilement flou qui s'efface |
+| Barre d'onglets | Capsule flottante, pastille qui glisse vers l'onglet actif |
+| Matière | Flou givré simple (`material-*`), jamais de réfraction ni de reflet de verre |
+
+## 1 ter. Touches Ndop (D-022)
+
+Le ndop n'est jamais un fond plein. On en pose des touches, à des endroits précis, à la manière des annotations dessinées de uizze.com :
+
+| Composant | Où |
+|---|---|
+| `NdopTexture` | Coin de page, de carte ou de couverture : teinte et grain de sable mats, quelques motifs, effacés vers l'intérieur |
+| `NdopJunction` | Entre deux sections ou deux chiffres |
+| `NdopArrow`, `NdopEncircle`, `NdopUnderline` | Pour désigner un contrôle, entourer un chiffre ou souligner un mot |
+| `NdopStamp` | Un motif seul, près d'un titre |
+
+Le trait est cousu (pointillé à bouts ronds). Les 9 motifs et leur correspondance avec de vrais ndop sont dans [`../ui-kit/rapport.md`](../ui-kit/rapport.md).
+
 ## 2. Tokens
 
 Définis une fois dans `app/globals.css` (`@theme` de Tailwind v4) :
