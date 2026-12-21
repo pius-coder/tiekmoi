@@ -2,6 +2,9 @@
 
 import * as React from "react";
 import { Drawer } from "@base-ui/react/drawer";
+import { CheckIcon } from "@solar-icons/react/linear/check";
+import { CloseIcon } from "@solar-icons/react/linear/close";
+import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/utils";
 
 /*
@@ -61,7 +64,7 @@ export function SheetContent({
       <Drawer.Viewport className="fixed inset-0 z-50 flex items-end justify-center p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:items-center md:p-6">
         <Drawer.Popup
           className={cn(
-            "relative flex max-h-[calc(100dvh-3.5rem)] w-full flex-col overflow-hidden rounded-2xl bg-bg-raised shadow-raised outline-none squircle md:max-w-[34rem]",
+            "relative flex max-h-[calc(100dvh-3.5rem)] w-full flex-col overflow-hidden rounded-[2.375rem] bg-bg-raised shadow-raised outline-none squircle md:max-w-[34rem]",
             "[transform:translateY(calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)))]",
             "transition-transform duration-450 ease-sheet data-swiping:duration-0 data-swiping:select-none",
             "data-starting-style:[transform:translateY(calc(100%+1rem))] data-ending-style:[transform:translateY(calc(100%+1rem))]",
@@ -86,7 +89,10 @@ export function SheetContent({
   );
 }
 
-/** Barre d'en-tête HIG : Annuler à gauche, titre au centre, Terminé à droite. */
+/**
+ * Barre d'en-tête d'iOS 26/27 : fermer (×) à gauche, titre au centre, valider (✓) à droite,
+ * en boutons ronds de 44 px. Annuler reste à gauche et Valider à droite (HIG).
+ */
 export function SheetHeader({
   title,
   description,
@@ -99,7 +105,7 @@ export function SheetHeader({
   trailing?: React.ReactNode;
 }) {
   return (
-    <div className="sticky top-0 z-10 grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-2 pt-1 pb-2 material-thick">
+    <div className="sticky top-0 z-10 grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 pt-1 pb-3 material-thick">
       <div className="flex justify-start">{leading}</div>
       <div className="flex min-w-0 flex-col items-center text-center">
         <Drawer.Title className="truncate text-headline">{title}</Drawer.Title>
@@ -109,5 +115,35 @@ export function SheetHeader({
       </div>
       <div className="flex justify-end">{trailing}</div>
     </div>
+  );
+}
+
+/** Boutons ronds de l'en-tête : `close` (gris) ou `confirm` (accent plein). */
+export function SheetHeaderButton({
+  kind,
+  label,
+  onClick,
+}: {
+  kind: "close" | "confirm";
+  label?: string;
+  onClick?: () => void;
+}) {
+  return (
+    <Drawer.Close
+      aria-label={label ?? (kind === "close" ? "Fermer" : "Valider")}
+      onClick={() => {
+        if (kind === "confirm") haptic("success");
+        onClick?.();
+      }}
+      className={cn(
+        "relative grid size-11 place-items-center rounded-full transition-[scale,background-color] duration-200 ease-out pressed:scale-[0.92]",
+        "[--solar-stroke-width:2] [&_svg]:size-5",
+        kind === "close"
+          ? "bg-bg-fill text-text-secondary hover:bg-bg-fill-strong"
+          : "btn-solid [--btn-color:var(--color-accent-solid)] [--btn-color-hover:var(--color-accent-solid-hover)]",
+      )}
+    >
+      {kind === "close" ? <CloseIcon /> : <CheckIcon />}
+    </Drawer.Close>
   );
 }

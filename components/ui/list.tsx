@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 /*
  * Listes groupées en encart (Réglages iOS). Le fond du groupe est la surface, la page reste
- * ivoire. Le séparateur commence au texte, pas à l'icône. Une ligne pressée s'éclaire tout
+ * gris clair. Le séparateur commence au texte, pas à l'icône. Une ligne pressée s'éclaire tout
  * de suite et s'éteint en douceur au relâchement, comme une cellule UIKit.
  */
 
@@ -52,7 +52,7 @@ const iconTile = cva(
         danger: "bg-danger-solid",
         gold: "bg-gold-solid text-text-primary",
         whatsapp: "bg-whatsapp-solid",
-        gray: "bg-[oklch(0.55_0.012_85)]",
+        gray: "bg-[oklch(0.55_0.014_263)]",
       },
     },
     defaultVariants: { tone: "accent" },
@@ -95,7 +95,7 @@ export function ListItem({
     props: mergeProps<"div">(
       {
         className: cn(
-          "group/item relative flex min-h-11 w-full items-center gap-3 px-4 py-2 text-start",
+          "group/item relative flex min-h-13 w-full items-center gap-3 px-4 py-2.5 text-start",
           "[--sep-start:1rem] has-[[data-slot=list-icon]]:[--sep-start:3.625rem]",
           "after:pointer-events-none after:absolute after:end-0 after:bottom-0 after:start-(--sep-start) after:h-px after:bg-border-separator last:after:hidden",
           "[@media(min-resolution:2dppx)]:after:h-[0.5px]",

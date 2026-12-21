@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { AddCircleIcon } from "@solar-icons/react/linear/add-circle";
+import { AltArrowRightIcon } from "@solar-icons/react/linear/alt-arrow-right";
 import { BellIcon } from "@solar-icons/react/linear/bell";
 import { Chart2Icon } from "@solar-icons/react/linear/chart-2";
 import { Chart2Icon as Chart2BoldIcon } from "@solar-icons/react/bold/chart-2";
@@ -24,9 +25,21 @@ import { ShopIcon } from "@solar-icons/react/linear/shop";
 import { StarIcon } from "@solar-icons/react/bold/star";
 import { TrashBinTrashIcon } from "@solar-icons/react/linear/trash-bin-trash";
 import { Alert, AlertContent, AlertTrigger } from "@/components/ui/alert";
-import { Button, IconButton } from "@/components/ui/button";
+import { Button, HoldButton, IconButton } from "@/components/ui/button";
+import { Chip, SectionHeading, Shell, ShellCell } from "@/components/ui/shell";
 import { Checkbox } from "@/components/ui/checkbox";
-import { NavBar, NdopPattern, PhoneFrame, TabBar } from "@/components/ui/chrome";
+import { NavBar, PhoneFrame, TabBar } from "@/components/ui/chrome";
+import {
+  NdopArrow,
+  NdopEncircle,
+  NdopJunction,
+  NdopMotifGlyph,
+  NdopStamp,
+  NdopTexture,
+  NdopUnderline,
+  ndopMotifs,
+  type NdopMotif,
+} from "@/components/ui/ndop";
 import { Avatar, Badge, Progress, Skeleton, StatusDot, StorageMeter } from "@/components/ui/display";
 import { Field, FieldDescription, FieldError, FieldLabel, TextArea, TextField } from "@/components/ui/field";
 import { useIsland } from "@/components/ui/island";
@@ -46,7 +59,7 @@ import {
 } from "@/components/ui/popover-menu";
 import { useTheme, type ThemeChoice } from "@/components/ui/provider";
 import { Segmented } from "@/components/ui/segmented";
-import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetHeaderButton, SheetTrigger } from "@/components/ui/sheet";
 import { Spinner } from "@/components/ui/spinner";
 import { Switch } from "@/components/ui/switch";
 import { useLongPress } from "@/components/ui/use-long-press";
@@ -70,16 +83,12 @@ function Section({
   className?: string;
 }) {
   return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-title`}
-      className="scroll-mt-24 border-t border-border-separator py-10 first:border-t-0"
-    >
-      <div className="mb-6 flex flex-col gap-1">
-        <h2 id={`${id}-title`} className="text-title-2">
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28 py-10">
+      <div className="mb-7 flex flex-col gap-2.5">
+        <SectionHeading id={`${id}-title`} className="[&_h2]:text-title-3">
           {title}
-        </h2>
-        {rule ? <p className="max-w-[60ch] text-subhead text-text-secondary text-pretty">{rule}</p> : null}
+        </SectionHeading>
+        {rule ? <p className="max-w-[62ch] text-callout text-text-secondary text-pretty">{rule}</p> : null}
       </div>
       <div className={cn("flex flex-col gap-6", className)}>{children}</div>
     </section>
@@ -96,6 +105,7 @@ function Specimen({ label, children, className }: { label: string; children: Rea
 }
 
 const sections = [
+  ["ndop", "Ndop"],
   ["couleurs", "Couleurs"],
   ["typographie", "Typographie"],
   ["boutons", "Boutons"],
@@ -123,69 +133,164 @@ export function DesignBoard() {
   const haptics = React.useSyncExternalStore(subscribeHaptics, hapticsEnabled, () => true);
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 pb-24 sm:px-8">
-      <header className="sticky top-0 z-30 -mx-4 mb-2 flex flex-wrap items-center gap-3 px-4 py-3 material-bar sm:-mx-8 sm:px-8">
-        <div className="me-auto flex items-center gap-3">
-          <span className="relative grid size-9 place-items-center overflow-hidden rounded-[10px] bg-accent-solid text-text-on-accent squircle">
-            <NdopPattern opacity={0.5} className="text-white" />
-            <QrCodeBoldIcon className="relative size-5" />
-          </span>
-          <div className="flex flex-col">
-            <span className="text-headline">tiekmoi UI Kit</span>
-            <span className="text-footnote text-text-secondary">Direction Ndop · Base UI · Mona Sans · Solar</span>
+    <>
+      {/* Touche Ndop : un coin de page, en haut à droite, qui s'efface vers le contenu. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[26rem] overflow-hidden">
+        <NdopTexture corner="top-right" size={420} seed={4} strength={0.85} />
+      </div>
+      <div className="relative mx-auto w-full max-w-5xl px-4 pb-24 sm:px-8">
+        <header className="sticky top-0 z-30 -mx-4 mb-2 flex flex-wrap items-center gap-3 px-4 py-3 material-bar sm:-mx-8 sm:px-8">
+          <div className="me-auto flex items-center gap-3">
+            <span className="grid size-9 place-items-center rounded-[10px] bg-accent-solid text-text-on-accent squircle">
+              <QrCodeBoldIcon className="size-5" />
+            </span>
+            <div className="flex flex-col">
+              <span className="text-headline">tiekmoi UI Kit</span>
+              <span className="text-footnote text-text-secondary">Direction Ndop · Base UI · Mona Sans · Solar</span>
+            </div>
           </div>
-        </div>
-        <Segmented<ThemeChoice>
-          aria-label="Thème"
-          size="sm"
-          value={theme}
-          onValueChange={setTheme}
-          options={[
-            { value: "system", label: "Système" },
-            { value: "light", label: "Clair" },
-            { value: "dark", label: "Sombre" },
-          ]}
-          className="w-60"
-        />
-        <label className="flex items-center gap-2 text-subhead text-text-secondary">
-          Haptique
-          <Switch
-            checked={haptics}
-            onCheckedChange={(next) => {
-              setHapticsEnabled(next);
-              window.dispatchEvent(new Event(HAPTICS_EVENT));
-            }}
+          <Segmented<ThemeChoice>
+            aria-label="Thème"
+            size="sm"
+            value={theme}
+            onValueChange={setTheme}
+            options={[
+              { value: "system", label: "Système" },
+              { value: "light", label: "Clair" },
+              { value: "dark", label: "Sombre" },
+            ]}
+            className="w-[17.5rem]"
           />
-        </label>
-      </header>
+          <label className="flex items-center gap-2 text-subhead text-text-secondary">
+            Haptique
+            <Switch
+              checked={haptics}
+              onCheckedChange={(next) => {
+                setHapticsEnabled(next);
+                window.dispatchEvent(new Event(HAPTICS_EVENT));
+              }}
+            />
+          </label>
+        </header>
 
-      <nav
-        aria-label="Sections"
-        className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 py-2 [scrollbar-width:none] sm:-mx-8 sm:px-8"
+        <nav
+          aria-label="Sections"
+          className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 py-2 [scrollbar-width:none] sm:-mx-8 sm:px-8"
+        >
+          {sections.map(([id, label]) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className="shrink-0 rounded-full bg-bg-fill px-3.5 py-1.5 text-subhead font-medium text-text-secondary transition-[scale,background-color] duration-150 ease-out hover:bg-bg-fill-strong pressed:scale-[0.96]"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+
+        <NdopSection />
+        <NdopJunction className="mx-auto" />
+        <ColorsSection />
+        <TypeSection />
+        <ButtonsSection />
+        <ControlsSection />
+        <FieldsSection />
+        <NdopJunction className="mx-auto" motif="roue" />
+        <ListsSection />
+        <MenusSection />
+        <SheetsSection />
+        <IslandSection />
+        <DisplaySection />
+        <NdopJunction className="mx-auto" motif="croix" />
+        <PhoneSection />
+      </div>
+    </>
+  );
+}
+
+/* ---- Ndop --------------------------------------------------------------------- */
+
+function NdopSection() {
+  return (
+    <Section
+      id="ndop"
+      title="Touches Ndop"
+      rule="On ne reproduit pas l'étoffe : on en pose des touches, à des endroits précis, comme les annotations dessinées de uizze. Un coin de carte ou de page, une jonction entre deux sections, une flèche, un cercle, un souligné. Le trait est cousu, comme les motifs du ndop avant la teinture. Mat : ni flou ni verre."
+    >
+      <Specimen
+        label="Motifs relevés sur de vrais ndop"
+        className="grid grid-cols-3 items-start gap-3 sm:grid-cols-5 lg:grid-cols-9"
       >
-        {sections.map(([id, label]) => (
-          <a
-            key={id}
-            href={`#${id}`}
-            className="shrink-0 rounded-full bg-bg-fill px-3.5 py-1.5 text-subhead font-medium text-text-secondary transition-[scale,background-color] duration-150 ease-out hover:bg-bg-fill-strong pressed:scale-[0.96]"
-          >
-            {label}
-          </a>
+        {(Object.keys(ndopMotifs) as NdopMotif[]).map((motif) => (
+          <figure key={motif} className="flex flex-col items-center gap-2 text-center">
+            <span className="grid aspect-square w-full place-items-center rounded-lg bg-bg-surface text-accent-text shadow-border squircle">
+              <NdopMotifGlyph motif={motif} className="size-1/2" />
+            </span>
+            <figcaption className="text-footnote text-text-secondary text-balance">
+              {ndopMotifs[motif].label}
+            </figcaption>
+          </figure>
         ))}
-      </nav>
+      </Specimen>
 
-      <ColorsSection />
-      <TypeSection />
-      <ButtonsSection />
-      <ControlsSection />
-      <FieldsSection />
-      <ListsSection />
-      <MenusSection />
-      <SheetsSection />
-      <IslandSection />
-      <DisplaySection />
-      <PhoneSection />
-    </div>
+      <div className="grid gap-6 sm:grid-cols-2">
+        <Specimen label="Coin de carte" className="block">
+          <div className="relative overflow-hidden rounded-xl bg-bg-surface p-5 shadow-border squircle">
+            <NdopTexture corner="top-right" size={150} seed={9} />
+            <div className="relative flex flex-col gap-1">
+              <p className="text-footnote font-semibold tracking-[0.05em] text-accent-text uppercase">
+                Boulangerie · Akwa
+              </p>
+              <p className="text-title-3">Pâtisserie Saint-Michel</p>
+              <p className="flex items-center gap-1.5 text-subhead text-text-secondary">
+                <StatusDot /> En ligne · 1&#8239;284 vues
+              </p>
+            </div>
+          </div>
+        </Specimen>
+        <Specimen label="Coin de couverture" className="block">
+          <div className="relative h-full min-h-36 overflow-hidden rounded-xl bg-accent-solid p-5 text-text-on-accent squircle">
+            <NdopTexture corner="top-right" size={220} seed={2} tone="on-accent" strength={0.9} />
+            <NdopTexture corner="bottom-left" size={120} seed={5} tone="on-accent" strength={0.6} />
+            <p className="relative max-w-56 text-title-3 text-balance">La page de votre entreprise, dans un QR code.</p>
+          </div>
+        </Specimen>
+      </div>
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <Specimen label="Jonction entre des chiffres" className="flex-col items-center gap-0">
+          <p className="text-title-1 text-accent-text tabular">1&#8239;284</p>
+          <p className="text-subhead text-text-secondary">vues cette semaine</p>
+          <NdopJunction orientation="vertical" motif="losange" />
+          <p className="text-title-1 text-success-text tabular">312</p>
+          <p className="text-subhead text-text-secondary">contacts WhatsApp</p>
+        </Specimen>
+        <Specimen label="Flèche, cercle, souligné" className="flex-col items-start gap-5">
+          <p className="text-title-3 text-balance">
+            Votre <NdopUnderline>entreprise</NdopUnderline> en ligne en deux minutes.
+          </p>
+          <p className="text-body">
+            Ouvert jusqu'à <NdopEncircle>19 h 30</NdopEncircle> aujourd'hui.
+          </p>
+          <div className="flex items-end gap-1">
+            <div className="flex flex-col items-start pb-6">
+              <span className="-rotate-3 text-footnote font-medium text-accent-text">commencez ici</span>
+              <NdopArrow variant="curve" className="ms-6 mt-1 w-16" />
+            </div>
+            <Button variant="filled" size="lg">
+              Créer ma page
+            </Button>
+          </div>
+        </Specimen>
+      </div>
+
+      <Specimen label="Tampon près d'un titre">
+        <div className="relative pe-8">
+          <p className="text-title-2">Vos pages</p>
+          <NdopStamp motif="roue" className="absolute -top-2 right-0" />
+        </div>
+      </Specimen>
+    </Section>
   );
 }
 
@@ -208,13 +313,13 @@ function ColorsSection() {
       rule={`${names.length} rôles, chacun mesuré en clair et en sombre : ${colors.pairs.length} paires de contraste vérifiées par bun run tokens. Les composants n'utilisent que ces rôles.`}
     >
       <div className="relative overflow-hidden rounded-2xl bg-accent-solid p-6 text-text-on-accent squircle sm:p-8">
-        <NdopPattern opacity={0.22} className="text-white" />
+        <NdopTexture corner="top-right" size={300} seed={6} tone="on-accent" />
         <div className="relative flex max-w-md flex-col gap-2">
           <p className="text-footnote font-semibold tracking-[0.06em] uppercase opacity-80">Indigo Ndop</p>
           <p className="text-title-1 text-balance">L'étoffe royale des Grassfields, en couleur de marque.</p>
           <p className="text-subhead opacity-85 text-pretty">
-            Indigo réservé, ivoire kaolin, or bamoun pour les touches rares. Le vert reste à WhatsApp et au succès, le
-            rouge au danger : aucune couleur ne porte deux sens.
+            Indigo réservé, gris clair à peine bleuté, or bamoun pour les touches rares. Le vert reste à WhatsApp et au
+            succès, le rouge au danger : aucune couleur ne porte deux sens.
           </p>
         </div>
       </div>
@@ -286,28 +391,36 @@ function ButtonsSection() {
     <Section
       id="boutons"
       title="Boutons"
-      rule="Capsules. Une seule action pleine par vue. Appuyez : le bouton se resserre à 0,96 en 150 ms, sans jamais bouger quand il est désactivé. Pendant une action, le libellé reste et l'indicateur s'ajoute à côté."
+      rule="Capsules, sur l'échelle relevée sur interfaces.dev : 32, 36, 40, 44 et 48 px. Une seule action pleine par vue, en relief ; les autres sont des surfaces cerclées. Appuyez : 0,97 en 200 ms, jamais quand le bouton est désactivé. Le côté icône perd 2 à 4 px, sans rien à régler."
     >
       <Specimen label="Variantes">
         <Button variant="filled">Publier</Button>
-        <Button variant="tinted">Aperçu</Button>
+        <Button variant="surface">Aperçu</Button>
+        <Button variant="tinted">Partager</Button>
         <Button variant="gray">Annuler</Button>
         <Button variant="plain">En savoir plus</Button>
         <Button variant="danger">Supprimer</Button>
         <Button variant="whatsapp">WhatsApp</Button>
       </Specimen>
-      <Specimen label="Tailles et icônes">
+      <Specimen label="Tailles · xs 32 · sm 36 · md 40 · lg 44 · xl 48">
+        {(["xs", "sm", "md", "lg", "xl"] as const).map((size) => (
+          <Button key={size} variant="surface" size={size}>
+            <QrCodeIcon />
+            QR code
+          </Button>
+        ))}
+      </Specimen>
+      <Specimen label="Icône en tête, en fin, seule">
         <Button variant="filled" size="lg">
-          <AddCircleIcon data-icon="start" />
+          <AddCircleIcon />
           Nouvelle page
         </Button>
-        <Button variant="tinted">
-          <ShareIcon data-icon="start" />
-          Partager
+        <Button variant="surface" size="lg">
+          Continuer
+          <AltArrowRightIcon />
         </Button>
-        <Button variant="gray" size="sm">
-          <QrCodeIcon data-icon="start" />
-          QR code
+        <Button variant="surface" size="lg" aria-label="Partager" className="min-w-0">
+          <ShareIcon />
         </Button>
       </Specimen>
       <Specimen label="États">
@@ -328,12 +441,55 @@ function ButtonsSection() {
         <Button variant="filled" disabled>
           Désactivé
         </Button>
-        <Button variant="gray" disabled>
+        <Button variant="surface" disabled>
           Désactivé
         </Button>
       </Specimen>
+      <Specimen label="Maintenir pour confirmer · 1 s">
+        <HoldButton
+          holdLabel="Suppression…"
+          onConfirm={() => island.error("Page supprimée", "Action de démonstration")}
+        >
+          <TrashBinTrashIcon />
+          Maintenir pour supprimer
+        </HoldButton>
+      </Specimen>
+      <Specimen label="Coque et cellules · rayon 18 = 14 + 4">
+        <Shell className="w-full max-w-md">
+          <ShellCell className="flex h-12 items-center gap-2 ps-4 pe-1.5">
+            <span className="min-w-0 flex-1 truncate font-mono text-subhead">
+              <span className="text-text-tertiary">tiekmoi.com/b/</span>saint-michel
+            </span>
+            <IconButton
+              aria-label="Copier le lien"
+              variant="plain"
+              size="md"
+              onClick={() => island.info("Lien copié", "tiekmoi.com/b/saint-michel")}
+            >
+              <CopyIcon />
+            </IconButton>
+          </ShellCell>
+          <div className="grid grid-cols-2 gap-1">
+            <Button variant="surface" size="lg" className="rounded-(--shell-r)">
+              <QrCodeIcon />
+              QR code
+            </Button>
+            <Button variant="surface" size="lg" className="rounded-(--shell-r)">
+              <ShareIcon />
+              Partager
+            </Button>
+          </div>
+        </Shell>
+      </Specimen>
+      <Specimen label="Puces à double anneau">
+        <Chip leading={<StatusDot />}>En ligne</Chip>
+        <Chip leading={<Avatar name="Pius Tuekam" size={20} />}>par Pius Tuekam</Chip>
+        <Chip>
+          <span className="font-mono tabular">1&#8239;284 vues</span>
+        </Chip>
+      </Specimen>
       <Specimen label="Boutons-icônes · zone tactile de 44 px">
-        <IconButton aria-label="Partager" variant="gray">
+        <IconButton aria-label="Partager" variant="surface">
           <ShareIcon />
         </IconButton>
         <IconButton aria-label="Copier le lien" variant="tinted">
@@ -346,7 +502,7 @@ function ButtonsSection() {
           <PenIcon />
         </IconButton>
         <div className="relative isolate grid size-24 place-items-center overflow-hidden rounded-xl bg-accent-solid squircle">
-          <NdopPattern opacity={0.35} className="text-white" />
+          <NdopTexture corner="top-right" size={110} seed={21} tone="on-accent" />
           <IconButton aria-label="Réglages" variant="material" size="lg">
             <SettingsIcon />
           </IconButton>
@@ -354,11 +510,11 @@ function ButtonsSection() {
       </Specimen>
       <Specimen label="Pleine largeur (mobile)">
         <div className="flex w-full max-w-sm flex-col gap-2">
-          <Button variant="whatsapp" size="lg" block>
+          <Button variant="whatsapp" size="xl" block>
             Écrire sur WhatsApp
           </Button>
-          <Button variant="gray" size="lg" block>
-            <PhoneIcon data-icon="start" />
+          <Button variant="surface" size="xl" block>
+            <PhoneIcon />
             Appeler
           </Button>
         </div>
@@ -375,7 +531,7 @@ function ControlsSection() {
     <Section
       id="controles"
       title="Contrôles"
-      rule="Maintenez l'interrupteur : la pastille s'étire, comme sur iPhone. Chaque bascule joue un retour haptique « selection » sur Android et sur iPhone (iOS 18+)."
+      rule="Proportions d'iOS 26/27 : interrupteur en capsule de 64 × 28, segmenté en capsule. Maintenez l'interrupteur : la pastille grossit et se soulève. Chaque bascule joue un retour haptique « selection » sur Android et sur iPhone (iOS 18+)."
     >
       <Specimen label="Interrupteurs">
         <Switch defaultChecked aria-label="Page publiée" />
@@ -627,12 +783,12 @@ function MenusSection() {
     <Section
       id="menus"
       title="Menus"
-      rule="Matière translucide, lignes de 44 px, groupes séparés par une bande. Les menus naissent du bouton qui les ouvre. L'appui long (Haptic Touch) resserre la cible, puis ouvre le menu avec un impact haptique ; clic droit et touche Menu y mènent aussi."
+      rule="Flou givré sans verre, rayon 26, lignes de 48 px, icône en tête comme sur iOS 26/27, groupes séparés par une bande. Les menus naissent du bouton qui les ouvre. L'appui long (Haptic Touch) resserre la cible, puis ouvre le menu avec un impact haptique ; clic droit et touche Menu y mènent aussi."
       className="grid gap-6 sm:grid-cols-3"
     >
       <Specimen label="Bouton « … »">
         <Menu>
-          <MenuTrigger render={<Button variant="gray" />}>Actions</MenuTrigger>
+          <MenuTrigger render={<Button variant="surface" />}>Actions</MenuTrigger>
           <MenuContent>
             <MenuItem icon={<PenIcon />}>Modifier</MenuItem>
             <MenuItem icon={<ShareIcon />}>Partager</MenuItem>
@@ -648,9 +804,8 @@ function MenusSection() {
         <ContextMenu>
           <ContextMenuTrigger className="w-full">
             <div className="flex items-center gap-3 rounded-xl bg-bg-surface p-3 shadow-border squircle">
-              <span className="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-md bg-accent-solid text-white squircle">
-                <NdopPattern opacity={0.4} />
-                <ShopIcon className="relative size-6" />
+              <span className="grid size-12 shrink-0 place-items-center rounded-md bg-accent-solid text-white squircle">
+                <ShopIcon className="size-6" />
               </span>
               <span className="flex min-w-0 flex-col">
                 <span className="truncate text-headline">Saint-Michel</span>
@@ -701,22 +856,15 @@ function SheetsSection() {
       title="Feuilles et alertes"
       rule="La feuille monte avec la courbe iOS en 450 ms ; la page recule derrière elle. On la ferme en la glissant vers le bas : la vitesse du doigt décide de la durée. Les alertes, elles, restent rares : un titre, une phrase, deux verbes."
     >
-      <Specimen label="Feuille avec en-tête HIG">
+      <Specimen label="Feuille iOS 27 · fermer et valider en boutons ronds">
         <Sheet>
           <SheetTrigger render={<Button variant="filled" />}>Modifier les horaires</SheetTrigger>
           <SheetContent>
             <SheetHeader
               title="Horaires"
               description="Saint-Michel"
-              leading={<SheetClose render={<Button variant="plain" size="sm" />}>Annuler</SheetClose>}
-              trailing={
-                <SheetClose
-                  render={<Button variant="plain" size="sm" className="font-bold" />}
-                  onClick={() => island.success("Horaires enregistrés")}
-                >
-                  OK
-                </SheetClose>
-              }
+              leading={<SheetHeaderButton kind="close" />}
+              trailing={<SheetHeaderButton kind="confirm" onClick={() => island.success("Horaires enregistrés")} />}
             />
             <div className="flex flex-col gap-6 p-4 pb-6">
               <ListSection header="Semaine">
@@ -851,7 +999,11 @@ function DisplaySection() {
       <Specimen label="Progression et stockage" className="flex-col items-stretch">
         <div className="flex items-center gap-3">
           <Progress value={progress} label="Envoi de l'image" className="flex-1" />
-          <Button variant="gray" size="sm" onClick={() => setProgress((p) => (p >= 100 ? 8 : Math.min(100, p + 23)))}>
+          <Button
+            variant="surface"
+            size="sm"
+            onClick={() => setProgress((p) => (p >= 100 ? 8 : Math.min(100, p + 23)))}
+          >
             Avancer
           </Button>
         </div>
@@ -886,7 +1038,7 @@ function PhoneSection() {
           <NavBar
             title="Vos pages"
             trailing={
-              <IconButton aria-label="Nouvelle page" variant="plain" size="lg">
+              <IconButton aria-label="Nouvelle page" variant="material" size="lg">
                 <AddCircleIcon />
               </IconButton>
             }
@@ -894,9 +1046,9 @@ function PhoneSection() {
           <div className="flex flex-col gap-6 px-4">
             <div className="grid grid-cols-3 gap-2">
               {[
-                ["1 284", "Vues"],
+                ["1\u202F284", "Vues"],
                 ["312", "Contacts"],
-                ["24,3 %", "Taux"],
+                ["24,3\u202F%", "Taux"],
               ].map(([value, label]) => (
                 <div key={label} className="rounded-md bg-bg-surface p-3 shadow-border squircle">
                   <p className="text-title-3 tabular">{value}</p>
@@ -986,7 +1138,8 @@ function PhoneSection() {
       <PhoneFrame>
         <div className="relative">
           <div className="relative h-44 overflow-hidden bg-accent-solid">
-            <NdopPattern opacity={0.3} className="text-white" />
+            <NdopTexture corner="top-right" size={200} seed={8} tone="on-accent" />
+            <NdopTexture corner="bottom-left" size={110} seed={3} tone="on-accent" strength={0.6} />
           </div>
           <div className="relative -mt-10 flex flex-col gap-4 px-4 pb-8">
             <span className="grid size-20 place-items-center rounded-[22px] bg-bg-surface text-title-1 text-accent-text shadow-raised squircle">
@@ -1002,11 +1155,11 @@ function PhoneSection() {
               </p>
             </div>
             <div className="grid grid-cols-2 gap-2">
-              <Button variant="whatsapp" block>
+              <Button variant="whatsapp" size="lg" block>
                 WhatsApp
               </Button>
-              <Button variant="gray" block>
-                <PhoneIcon data-icon="start" />
+              <Button variant="surface" size="lg" block>
+                <PhoneIcon />
                 Appeler
               </Button>
             </div>

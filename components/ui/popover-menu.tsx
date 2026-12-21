@@ -10,13 +10,13 @@ import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/utils";
 
 /*
- * Menus façon iOS : matière translucide, rayon 18, lignes de 44 px, groupes séparés par une
- * bande et non par un trait. Entrée depuis le déclencheur (transform-origin) : échelle 0,97
+ * Menus aux proportions d'iOS 26/27 : flou givré (pas de Liquid Glass), rayon 26, lignes de
+ * 48 px, icône en tête de ligne, groupes séparés par une bande et non par un trait. Entrée depuis le déclencheur (transform-origin) : échelle 0,97
  * en 200 ms ; sortie plus courte, 150 ms (better-motion).
  */
 
 const popupClass = cn(
-  "min-w-56 overflow-hidden rounded-[18px] p-1.5 squircle material-thick shadow-raised outline-none",
+  "min-w-60 overflow-hidden rounded-xl p-1.5 squircle material-thick shadow-raised outline-none",
   "origin-(--transform-origin) max-h-(--available-height) overflow-y-auto overscroll-contain",
   "transition-[opacity,scale] duration-200 ease-spring",
   "data-starting-style:scale-[0.97] data-starting-style:opacity-0",
@@ -24,7 +24,7 @@ const popupClass = cn(
 );
 
 const itemClass = cn(
-  "group/menu-item relative flex min-h-11 cursor-pointer items-center gap-3 rounded-[12px] px-3 text-body text-text-primary outline-none select-none",
+  "group/menu-item relative flex min-h-12 cursor-pointer items-center gap-3 rounded-[20px] px-3.5 text-body text-text-primary outline-none select-none",
   "data-highlighted:bg-bg-fill data-disabled:cursor-default data-disabled:opacity-40",
   "[&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:text-text-secondary",
 );
@@ -69,8 +69,8 @@ export function MenuItem({
       }}
       {...props}
     >
-      <span className="flex-1 truncate">{children}</span>
       {icon}
+      <span className="flex-1 truncate">{children}</span>
     </MenuPrimitive.Item>
   );
 }
@@ -137,8 +137,8 @@ export function ContextMenuItem({
       className={cn(itemClass, destructive && "text-danger-text [&_svg]:text-danger-text", className)}
       {...props}
     >
-      <span className="flex-1 truncate">{children}</span>
       {icon}
+      <span className="flex-1 truncate">{children}</span>
     </ContextMenuPrimitive.Item>
   );
 }
@@ -184,7 +184,7 @@ export function Select<T extends string>({
       <SelectPrimitive.Trigger
         aria-label={ariaLabel}
         className={cn(
-          "group/select inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-[12px] ps-3.5 pe-2.5 text-body squircle",
+          "group/select inline-flex min-h-12 cursor-pointer items-center gap-1.5 rounded-full ps-4.5 pe-3 text-body",
           "bg-bg-sunken text-text-primary shadow-[inset_0_0_0_1px_var(--color-border-default)]",
           "transition-[scale,background-color] duration-150 ease-out pressed:scale-[0.98] data-popup-open:bg-bg-fill",
           className,

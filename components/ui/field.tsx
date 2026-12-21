@@ -59,7 +59,7 @@ export function FieldError({ className, children, ...props }: FieldPrimitive.Err
 }
 
 const controlBox = cn(
-  "group/control relative flex min-h-11 w-full items-center gap-2 rounded-[12px] bg-bg-sunken px-3.5 squircle",
+  "group/control relative flex min-h-12 w-full items-center gap-2 rounded-full bg-bg-sunken px-4.5",
   "shadow-[inset_0_0_0_1px_var(--color-border-default)] transition-[box-shadow] duration-150 ease-out",
   "has-[:focus-visible]:shadow-[inset_0_0_0_2px_var(--color-border-focus)]",
   "has-[[data-invalid]]:shadow-[inset_0_0_0_1.5px_var(--color-danger-solid)]",
@@ -103,7 +103,7 @@ export function TextField({
           onValueChange?.(next, details);
         }}
         className={cn(
-          "peer h-11 min-w-0 flex-1 bg-transparent text-body text-text-primary caret-accent-solid outline-none",
+          "peer h-12 min-w-0 flex-1 bg-transparent text-body text-text-primary caret-accent-solid outline-none",
           "placeholder:text-text-tertiary",
           className,
         )}
@@ -147,7 +147,7 @@ export function TextArea({
   ...props
 }: React.ComponentProps<"textarea"> & { minRows?: number; maxRows?: number }) {
   return (
-    <div className={cn(controlBox, "items-start py-2.5")} data-slot="text-area">
+    <div className={cn(controlBox, "items-start rounded-[20px] py-3 squircle")} data-slot="text-area">
       <FieldPrimitive.Control
         render={
           <textarea

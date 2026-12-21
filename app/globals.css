@@ -17,22 +17,22 @@
   --text-large-title: 2.125rem;
   --text-large-title--line-height: 1.15;
   --text-large-title--letter-spacing: -0.022em;
-  --text-large-title--font-weight: 700;
+  --text-large-title--font-weight: 650;
   --text-title-1: 1.75rem;
   --text-title-1--line-height: 1.2;
   --text-title-1--letter-spacing: -0.02em;
-  --text-title-1--font-weight: 700;
+  --text-title-1--font-weight: 650;
   --text-title-2: 1.375rem;
   --text-title-2--line-height: 1.25;
   --text-title-2--letter-spacing: -0.012em;
-  --text-title-2--font-weight: 700;
+  --text-title-2--font-weight: 620;
   --text-title-3: 1.25rem;
   --text-title-3--line-height: 1.25;
   --text-title-3--letter-spacing: -0.01em;
-  --text-title-3--font-weight: 600;
+  --text-title-3--font-weight: 580;
   --text-headline: 1.0625rem;
   --text-headline--line-height: 1.3;
-  --text-headline--font-weight: 600;
+  --text-headline--font-weight: 560;
   --text-body: 1.0625rem;
   --text-body--line-height: 1.47;
   --text-callout: 1rem;
@@ -134,7 +134,8 @@
   -webkit-backdrop-filter: blur(20px) saturate(180%);
 }
 
-/* Coins continus façon iOS là où le navigateur sait les dessiner (corner-shape). */
+/* Coins continus façon iOS là où le navigateur sait les dessiner (corner-shape).
+   Jamais sur une capsule (rounded-full) : le navigateur en ferait un rectangle arrondi. */
 @utility squircle {
   @supports (corner-shape: squircle) {
     corner-shape: squircle;
@@ -148,6 +149,31 @@
 
 @utility tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* --- Boutons pleins ---------------------------------------------- */
+/* Relief relevé sur interfaces.dev : dégradé vertical à peine perceptible, reflet intérieur,
+   petite ombre portée, anneau de la teinte foncée. --btn-color porte la teinte. */
+@utility btn-solid {
+  color: var(--color-text-on-accent);
+  background-color: var(--btn-color);
+  background-image: linear-gradient(to bottom, color-mix(in oklab, var(--btn-color), white 9%), var(--btn-color));
+  box-shadow:
+    inset 0 0 1px 1px oklch(1 0 0 / 0.08),
+    0 1.5px 2px oklch(0 0 0 / 0.14),
+    0 0 0 1px color-mix(in oklab, var(--btn-color), black 18%);
+  @media (hover: hover) {
+    &:hover:not(:disabled, [data-disabled]) {
+      --btn-color: var(--btn-color-hover);
+    }
+  }
+  &:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"], [data-disabled]) {
+    background-image: none;
+    background-color: color-mix(in oklab, var(--btn-color), black 10%);
+    box-shadow:
+      inset 0 1px 2px oklch(0 0 0 / 0.18),
+      0 0 0 1px color-mix(in oklab, var(--btn-color), black 22%);
+  }
 }
 
 /* --- Base -------------------------------------------------------- */
@@ -209,18 +235,31 @@
   }
 }
 
-/* --- Barre de navigation : grand titre replié au défilement --------------------- */
-/* Animation liée au défilement du conteneur le plus proche ; sans prise en charge,
-   la barre reste fixe et le titre en ligne reste visible. */
-.nav-bar-scroll {
-  background-color: transparent;
+/* --- Barre de navigation : bord de défilement et grand titre replié ------------- */
+/* iOS 26/27 : pas de barre pleine ni de filet. Quand le contenu passe sous la barre, un bord
+   flou apparaît et s'efface vers le bas. Lié au défilement du conteneur le plus proche. */
+.nav-bar-scroll::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1.25rem 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--color-bg-page) 35%,
+    color-mix(in oklab, var(--color-bg-page) 0%, transparent)
+  );
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+  opacity: 1;
 }
 
 @supports (animation-timeline: scroll()) {
-  .nav-bar-scroll {
-    animation: nav-bar-material linear both;
+  .nav-bar-scroll::before {
+    animation: nav-bar-edge linear both;
     animation-timeline: scroll(nearest);
-    animation-range: 0 3rem;
+    animation-range: 0 2.5rem;
   }
   .nav-bar-inline-title {
     animation: nav-bar-inline-title linear both;
@@ -229,18 +268,12 @@
   }
 }
 
-@supports not (animation-timeline: scroll()) {
-  .nav-bar-scroll {
-    background-color: color-mix(in oklab, var(--color-bg-page) 92%, transparent);
+@keyframes nav-bar-edge {
+  from {
+    opacity: 0;
   }
-}
-
-@keyframes nav-bar-material {
   to {
-    background-color: color-mix(in oklab, var(--color-bg-page) 78%, transparent);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    box-shadow: 0 0.5px 0 var(--color-border-separator);
+    opacity: 1;
   }
 }
 

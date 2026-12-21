@@ -60,6 +60,12 @@ jobs:
       - name: Architecture guardrails
         run: bun run check:arch
 
+      - name: Tests des composants
+        run: bun run test
+
+      - name: Couleurs mesurées (contraste WCAG)
+        run: bun run tokens --check
+
       - name: Build Worker
         run: bun run build
 
