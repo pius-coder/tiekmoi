@@ -4,10 +4,11 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { haptic } from "@/lib/haptics";
 
-/* ---- Barre de navigation à grand titre ------------------------------------------
- * Le grand titre se replie dans la barre en défilant, comme sur iPhone : animation liée
- * au défilement (animation-timeline), sans JavaScript. Sans prise en charge, la barre reste
- * simplement fixe avec son titre. La barre devient translucide quand le contenu passe dessous.
+/* ---- Barre de navigation à grand titre (iOS 26/27) --------------------------------
+ * Pas de barre pleine : les boutons sont des disques de 44 px qui flottent, et quand le
+ * contenu passe dessous un « bord de défilement » flou et dégradé apparaît (sans verre).
+ * Le grand titre se replie dans la barre en défilant : animation liée au défilement
+ * (animation-timeline), sans JavaScript. Sans prise en charge, le bord reste visible.
  */
 
 export function NavBar({
@@ -27,16 +28,16 @@ export function NavBar({
     <>
       <header
         className={cn(
-          "sticky top-0 z-30 grid h-11 grid-cols-[1fr_auto_1fr] items-center gap-2 px-2 pt-[env(safe-area-inset-top)]",
+          "sticky top-0 z-30 isolate grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 pt-[env(safe-area-inset-top)]",
           "nav-bar-scroll",
           className,
         )}
       >
-        <div className="flex min-w-0 justify-start">{leading}</div>
+        <div className="flex min-w-0 justify-start gap-2">{leading}</div>
         <p className={cn("truncate text-headline", large && "nav-bar-inline-title")} aria-hidden={large || undefined}>
           {title}
         </p>
-        <div className="flex min-w-0 justify-end">{trailing}</div>
+        <div className="flex min-w-0 justify-end gap-2">{trailing}</div>
       </header>
       {large ? <h1 className="nav-bar-large-title px-4 pt-0.5 pb-2 text-large-title text-balance">{title}</h1> : null}
     </>
@@ -77,7 +78,7 @@ export function TabBar({
   return (
     <nav
       aria-label={ariaLabel}
-      className={cn("rounded-full p-1 squircle material-regular shadow-raised", className)}
+      className={cn("rounded-full p-1 material-regular shadow-raised", className)}
       style={{ "--tab-count": tabs.length, "--tab-index": index } as React.CSSProperties}
     >
       <ul className="relative grid auto-cols-fr grid-flow-col">
@@ -101,9 +102,9 @@ export function TabBar({
                   onValueChange?.(tab.value);
                 }}
                 className={cn(
-                  "flex h-[3.25rem] w-full min-w-16 flex-col items-center justify-center gap-0.5 rounded-full px-3",
+                  "flex h-14 w-full min-w-16 flex-col items-center justify-center gap-1 rounded-full px-3",
                   "text-[0.625rem] leading-none font-semibold transition-[scale,color] duration-150 ease-out pressed:scale-[0.92]",
-                  "[&_svg]:size-6",
+                  "[&_svg]:size-[26px]",
                   active ? "text-accent-text" : "text-text-secondary",
                 )}
               >
@@ -181,31 +182,5 @@ export function PhoneFrame({
         </div>
       </div>
     </div>
-  );
-}
-
-/* ---- Motif Ndop ---------------------------------------------------------------------
- * L'étoffe royale des Grassfields : indigo réservé, motifs blancs géométriques (losanges
- * concentriques, bandes en dents, points). Décor pur : aria-hidden, aucun événement.
- */
-
-export function NdopPattern({ className, opacity = 0.12 }: { className?: string; opacity?: number }) {
-  const id = React.useId().replace(/:/g, "");
-  return (
-    <svg aria-hidden="true" className={cn("pointer-events-none absolute inset-0 size-full", className)}>
-      <defs>
-        <pattern id={`ndop-${id}`} width="56" height="56" patternUnits="userSpaceOnUse">
-          <g fill="none" stroke="currentColor" strokeWidth="1.5" opacity={opacity}>
-            <path d="M28 6 50 28 28 50 6 28Z" />
-            <path d="M28 14 42 28 28 42 14 28Z" />
-            <path d="M0 0l7 7-7 7M56 0l-7 7 7 7M0 42l7 7-7 7M56 42l-7 7 7 7" />
-          </g>
-          <circle cx="28" cy="28" r="2.5" fill="currentColor" opacity={opacity * 1.4} />
-          <circle cx="0" cy="28" r="1.5" fill="currentColor" opacity={opacity} />
-          <circle cx="56" cy="28" r="1.5" fill="currentColor" opacity={opacity} />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill={`url(#ndop-${id})`} />
-    </svg>
   );
 }

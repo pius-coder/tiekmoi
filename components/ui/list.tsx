@@ -95,7 +95,7 @@ export function ListItem({
     props: mergeProps<"div">(
       {
         className: cn(
-          "group/item relative flex min-h-11 w-full items-center gap-3 px-4 py-2 text-start",
+          "group/item relative flex min-h-13 w-full items-center gap-3 px-4 py-2.5 text-start",
           "[--sep-start:1rem] has-[[data-slot=list-icon]]:[--sep-start:3.625rem]",
           "after:pointer-events-none after:absolute after:end-0 after:bottom-0 after:start-(--sep-start) after:h-px after:bg-border-separator last:after:hidden",
           "[@media(min-resolution:2dppx)]:after:h-[0.5px]",
