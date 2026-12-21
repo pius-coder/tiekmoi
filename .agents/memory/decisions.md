@@ -20,3 +20,4 @@ Prune superseded entries immediately.
 - **D-014 (2026-12-21):** Worker and package are named **tiekmoi** (renamed from `tchekme`). **Why:** Owner answered Q6; one name everywhere.
 - **D-015 (2026-12-21):** Free plan: 3 pages per workspace, 1 member, 250 MB media, 25 short links (5 per page), 90 days of analytics, tiekmoi badge. **Why:** Owner answered Q7.
 - **D-016 (2026-12-21):** Target market is **Cameroon**, all business sectors; French first, English later; defaults `Africa/Douala` and `+237`. **Why:** Owner answered Q8.
+- **D-017 (2026-12-21):** All AI crawlers are allowed on the public site, both search (OAI-SearchBot, PerplexityBot, Claude-SearchBot) and training (GPTBot, ClaudeBot, Google-Extended, CCBot). `robots.ts` must not disallow them, Cloudflare's zone-level AI bot blocking stays off and "Bot Preference Sync" stays disabled (turned off 2026-12-21) so the served robots.txt is exactly the app's. **Why:** Owner answered Q9; maximise AEO visibility.

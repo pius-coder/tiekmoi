@@ -68,7 +68,7 @@ Règles de contenu :
 | Métadonnées | Metadata API : `metadataBase` = `SITE_URL`, modèle de titre `%s · tiekmoi`, `alternates.canonical` sur chaque page, Open Graph, Twitter | Proposé |
 | Sitemap | `app/sitemap.ts` : index de sitemaps (statique + contenus MDX + pages clients indexables par lots) | Proposé, **à vérifier** : `generateSitemaps` dans vinext |
 | robots.txt | `app/robots.ts` : autorise `/`, `/b/` ; interdit `/app`, `/admin`, `/api`, `/s/` ; déclare le sitemap | Proposé |
-| Robots d'IA | Règles par robot dans `robots.ts` (Q9). **Cloudflare peut bloquer les robots d'IA au niveau de la zone**, réglage souvent actif par défaut sur les nouveaux domaines : à vérifier sur `tiekmoi.com`, sinon l'AEO est impossible | **À vérifier** |
+| Robots d'IA | **Tous autorisés** (Q9, D-017), recherche et entraînement, sur tout le site public. `robots.ts` ne les interdit pas. Zone `tiekmoi.com` vérifiée le 2026-12-21 : aucun robot bloqué dans AI Crawl Control > Security, et « Bot Preference Sync » désactivé (aucun ajout Cloudflare en tête du robots.txt, Content Signals non définis) | **Décidé, appliqué** |
 | `llms.txt` | `app/llms.txt/route.ts` : résumé du produit et liens vers les pages clés. Coût faible, effet non prouvé | Proposé |
 | Données structurées | `features/seo/JsonLd.tsx` (RSC) ; `Organization` et `SoftwareApplication` sur le site, `LocalBusiness` sur les pages clients | Proposé |
 | Images de partage | `opengraph-image.tsx` par page client et par contenu | Proposé, **à vérifier** sur Workers |

@@ -47,13 +47,13 @@ Ordre de lecture pour un agent : 01 → 02 → 03 → 04, puis le document du ch
 | Q6 | Nom du Worker et du paquet | **tiekmoi** (renommés) | 02 |
 | Q7 | Plan gratuit | **3 pages, 1 membre, 250 Mo, 25 liens courts, 90 j d'analytics** | 04 |
 | Q8 | Marché cible | **Cameroun, tous secteurs** ; français d'abord, anglais ensuite | 01, 05, 10 |
+| Q9 | Robots d'IA | **Tous autorisés** : recherche (OAI-SearchBot, PerplexityBot, Claude-SearchBot…) et entraînement (GPTBot, ClaudeBot, Google-Extended, CCBot…) | 10 |
 | Q10 | Données SEO | **treg** (D-011) | 10 |
 
 ## Questions ouvertes
 
 | # | Question | Proposition | Doc |
 |---|---|---|---|
-| Q9 | Robots d'IA : autoriser les robots de recherche (OAI-SearchBot, PerplexityBot, Claude-SearchBot) ? Et ceux d'entraînement (GPTBot…) ? | Autoriser la recherche, décider à part pour l'entraînement | 10 |
 | Q10b | Plafond de dépense SEO par run et par mois | À fixer | 10 |
 
 ## Glossaire
