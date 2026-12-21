@@ -1,0 +1,29 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "Africa/Douala",
+  "schedule": ["before 08:00 on monday"],
+  "rangeStrategy": "pin",
+  "prConcurrentLimit": 3,
+  "labels": ["dependencies"],
+  "packageRules": [
+    {
+      "description": "Grouper les mises à jour de patch chaque semaine avec automerge si la CI est verte (09-ci-cd.md §5)",
+      "matchUpdateTypes": ["patch"],
+      "groupName": "patch dependencies",
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      "description": "Grouper les mises à jour mineures pour relecture humaine hebdomadaire",
+      "matchUpdateTypes": ["minor"],
+      "groupName": "minor dependencies",
+      "automerge": false
+    },
+    {
+      "description": "Isoler les mises à jour majeures pour relecture humaine",
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    }
+  ]
+}
