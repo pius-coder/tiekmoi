@@ -1,0 +1,84 @@
+{
+ "keyword": "whatsapp business",
+ "date": "2026-12-21",
+ "country": "CM",
+ "language": "fr",
+ "device": "desktop",
+ "source": "treg crawl4ai.google.serp.organic (page Google « gg »)",
+ "treg_call_id": "01a2966d90ba751484ce212bbef2eb21",
+ "cost_usd": 0.00048,
+ "blocks": [
+  "organic",
+  "images",
+  "people_also_ask",
+  "related_searches"
+ ],
+ "organic": [
+  {
+   "position": 1,
+   "domain": "play.google.com",
+   "url": "https://play.google.com/store/apps/details?id=com.whatsapp.w4b&hl=fr",
+   "title": "WhatsApp Business – Applications sur Google Play"
+  },
+  {
+   "position": 2,
+   "domain": "whatsappbusiness.com",
+   "url": "https://whatsappbusiness.com/fr/",
+   "title": "Gagnez en efficacité avec les conversations"
+  },
+  {
+   "position": 3,
+   "domain": "apps.apple.com",
+   "url": "https://apps.apple.com/fr/app/whatsapp-business/id1386412985",
+   "title": "WhatsApp Business - App Store - Apple"
+  },
+  {
+   "position": 4,
+   "domain": "faq.whatsapp.com",
+   "url": "https://faq.whatsapp.com/641572844337957/?locale=fr_FR",
+   "title": "À propos de WhatsApp Business"
+  },
+  {
+   "position": 5,
+   "domain": "whatsapp.com",
+   "url": "https://www.whatsapp.com/download?lang=fr",
+   "title": "Télécharger WhatsApp"
+  },
+  {
+   "position": 6,
+   "domain": "whatsappbusiness.com",
+   "url": "https://whatsappbusiness.com/fr/products/business-app/",
+   "title": "Application WhatsApp Business"
+  },
+  {
+   "position": 7,
+   "domain": "whatsapp-business.fr.softonic.com",
+   "url": "https://whatsapp-business.fr.softonic.com/android",
+   "title": "WhatsApp Business pour Android - Télécharger"
+  },
+  {
+   "position": 8,
+   "domain": "presse-citron.net",
+   "url": "https://www.presse-citron.net/telecharger/internet/whatsapp-business.html",
+   "title": "Télécharger WhatsApp Business (gratuit) sur Android (APK ..."
+  }
+ ],
+ "local_pack": [],
+ "people_also_ask": [
+  "Comment télécharger le WhatsApp Business ?",
+  "Quelle est la différence entre WhatsApp et WhatsApp Business ?",
+  "Comment puis-je télécharger la nouvelle version de WhatsApp Business en 2026 ?",
+  "Comment créer son WhatsApp Business ?"
+ ],
+ "related_searches": [
+  "WhatsApp Business APK",
+  "WhatsApp Business télécharger",
+  "WhatsApp Business Web",
+  "WhatsApp Business télécharger nouvelle",
+  "WhatsApp Business login",
+  "WhatsApp Business télécharger PC",
+  "WhatsApp Business mise à jour",
+  "WhatsApp Business 2026"
+ ],
+ "tiekmoi_position": null
+}
