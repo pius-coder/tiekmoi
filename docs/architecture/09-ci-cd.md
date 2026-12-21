@@ -138,12 +138,8 @@ Aucun secret dans le dépôt ; `.env*` reste ignoré par git.
 
 ## 7. Déploiement, observabilité, retour arrière
 
-- Déploiement : `bunx @vinext/cloudflare deploy --env <staging|production>` avec
-  `CLOUDFLARE_API_TOKEN`. **À vérifier** : comportement exact de `--preview` pour les URLs de
-  preview par PR. Alternative : Workers Builds (intégration Git de Cloudflare), qui fournit les
-  previews par branche ; GitHub Actions garde alors seulement les contrôles.
-- Domaines : `tiekmoi.com` (production) et `staging.tiekmoi.com` déclarés dans
-  `cloudflare.config.ts` (Ask First).
+- Déploiement : `bunx vinext-cloudflare deploy --env staging` (staging) et `bunx vinext-cloudflare deploy` / `cf workers versions create --prebuilt` + `cf workers deployments create --strategy percentage` (production) avec `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`. Previews par PR vérifiées : `bunx vinext-cloudflare previews deploy --preview-name pr-<N> --mode staging` (déploie une preview sous `tiekmoi-staging` sans toucher la production).
+- Domaines : `staging.tiekmoi.com` déclaré sur le mode `staging` (`tiekmoi-staging`) dans `cloudflare.config.ts` ; la production (`tiekmoi`) reste sur `*.workers.dev` jusqu'à ce que le site vitrine soit prêt à lier `tiekmoi.com` (D-019).
 - Mise en production progressive par versions de Worker (10 %, puis 100 %), retour arrière
   vers la version précédente en une commande.
 - Observabilité : `observability` activé dans `cloudflare.config.ts`, `instrumentation.ts`

@@ -1,0 +1,78 @@
+name: Deploy Staging
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  deploy:
+    name: Deploy to Staging
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: https://staging.tiekmoi.com
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Verify quality gates
+        run: bun run typecheck && bun run lint && bun run format:check && bun run check:arch
+
+      - name: Check Cloudflare credentials
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Secrets CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_ID requis dans l'environnement staging (ou au niveau dépôt)."
+            exit 1
+          fi
+
+      - name: Deploy Worker (staging)
+        id: deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          OUTPUT=$(bunx vinext-cloudflare deploy --env staging 2>&1 | tee /dev/stderr)
+          WORKERS_URL=$(printf '%s\n' "$OUTPUT" | grep -Eo 'https://[a-zA-Z0-9._-]+\.workers\.dev' | head -n 1 || true)
+          echo "workers_url=$WORKERS_URL" >> "$GITHUB_OUTPUT"
+
+      - name: Smoke test staging
+        env:
+          WORKERS_URL: ${{ steps.deploy.outputs.workers_url }}
+        run: |
+          TARGET="https://staging.tiekmoi.com"
+          for attempt in 1 2 3 4 5 6; do
+            if curl -fsS "$TARGET/" > /dev/null && curl -fsS "$TARGET/api/hello" | grep -q "Hello"; then
+              echo "Staging smoke test OK ($TARGET)"
+              exit 0
+            fi
+            sleep 5
+          done
+          if [ -n "$WORKERS_URL" ] && curl -fsS "$WORKERS_URL/" > /dev/null && curl -fsS "$WORKERS_URL/api/hello" | grep -q "Hello"; then
+            echo "::warning::staging.tiekmoi.com n'a pas encore répondu (propagation DNS/TLS), mais le Worker répond sur $WORKERS_URL."
+            exit 0
+          fi
+          echo "::error::Le smoke test staging a échoué."
+          exit 1

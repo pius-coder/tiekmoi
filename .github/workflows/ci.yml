@@ -1,0 +1,152 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  pr-title:
+    name: Conventional PR title
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate Conventional Commit title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if ! printf '%s' "$PR_TITLE" | grep -Eq '^(feat|fix|chore|docs|refactor|test|perf|ci|build|style|revert)(\([a-z0-9._/-]+\))?(!)?: .+'; then
+            echo "::error::Le titre de la PR doit suivre Conventional Commits (ex: feat(pages): ajouter l'éditeur). Titre actuel: $PR_TITLE"
+            exit 1
+          fi
+
+  quality:
+    name: Quality & Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck (Cloudflare Workers types + tsc)
+        run: bun run typecheck
+
+      - name: Lint (oxlint)
+        run: bun run lint
+
+      - name: Format check (prettier)
+        run: bun run format:check
+
+      - name: Architecture guardrails
+        run: bun run check:arch
+
+      - name: Build Worker
+        run: bun run build
+
+      - name: Security audit (high+)
+        run: bun audit --audit-level=high
+
+  preview:
+    name: Cloudflare Preview
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    needs: [quality]
+    runs-on: ubuntu-latest
+    environment:
+      name: preview
+      url: ${{ steps.deploy.outputs.url }}
+    permissions:
+      contents: read
+      pull-requests: write
+      deployments: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Deploy Worker Preview
+        id: deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::CLOUDFLARE_API_TOKEN ou CLOUDFLARE_ACCOUNT_ID absent : déploiement preview ignoré."
+            {
+              echo "### Preview Cloudflare non déployée"
+              echo "Ajoutez les secrets \`CLOUDFLARE_API_TOKEN\` et \`CLOUDFLARE_ACCOUNT_ID\` dans le dépôt (ou l'environnement \`preview\`) pour activer les previews automatiques par PR."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "skipped=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          OUTPUT=$(bunx vinext-cloudflare previews deploy --preview-name "pr-${PR_NUMBER}" --mode staging 2>&1 | tee /dev/stderr)
+          PREVIEW_URL=$(printf '%s\n' "$OUTPUT" | grep -Eo 'https://[a-zA-Z0-9._-]+\.workers\.dev' | head -n 1 || true)
+
+          if [ -z "$PREVIEW_URL" ]; then
+            echo "::warning::URL de preview non détectée dans la sortie de vinext-cloudflare."
+          else
+            echo "url=$PREVIEW_URL" >> "$GITHUB_OUTPUT"
+            echo "Preview déployée : $PREVIEW_URL" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Smoke test preview
+        if: steps.deploy.outputs.skipped != 'true' && steps.deploy.outputs.url != ''
+        env:
+          PREVIEW_URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if curl -fsS "$PREVIEW_URL/" > /dev/null && curl -fsS "$PREVIEW_URL/api/hello" | grep -q "Hello"; then
+              echo "Smoke test preview OK ($PREVIEW_URL)"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::Le smoke test sur $PREVIEW_URL a échoué."
+          exit 1
+
+      - name: Comment Preview URL on PR
+        if: steps.deploy.outputs.skipped != 'true' && steps.deploy.outputs.url != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PREVIEW_URL: ${{ steps.deploy.outputs.url }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          MARKER="<!-- tiekmoi-preview-url -->"
+          BODY=$(printf '%s\n### Preview Cloudflare\n- URL : %s\n- API : %s/api/hello\n- Commit : `%s`' "$MARKER" "$PREVIEW_URL" "$PREVIEW_URL" "${GITHUB_SHA::7}")
+          EXISTING_ID=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments" --jq ".[] | select(.body | contains(\"$MARKER\")) | .id" | head -n 1 || true)
+          if [ -n "$EXISTING_ID" ]; then
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${EXISTING_ID}" -f body="$BODY" > /dev/null
+          else
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments" -f body="$BODY" > /dev/null
+          fi

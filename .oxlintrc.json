@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "jsx-a11y", "import", "nextjs"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "rules": {
+    "typescript/no-explicit-any": "error",
+    "react/react-in-jsx-scope": "off",
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
+    "nextjs/no-html-link-for-pages": "off"
+  },
+  "ignorePatterns": [
+    ".claude/**",
+    ".cloudflare/**",
+    ".next/**",
+    ".vinext/**",
+    "dist/**",
+    "node_modules/**",
+    "next-env.d.ts"
+  ]
+}
