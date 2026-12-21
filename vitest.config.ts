@@ -12,7 +12,13 @@ export default defineConfig({
   test: {
     environment: "happy-dom",
     setupFiles: ["./tests/setup.ts"],
-    include: ["components/**/*.test.{ts,tsx}", "lib/**/*.test.ts", "tests/**/*.test.{ts,tsx}"],
+    include: [
+      "components/**/*.test.{ts,tsx}",
+      "features/**/*.test.{ts,tsx}",
+      "app/**/*.test.{ts,tsx}",
+      "lib/**/*.test.ts",
+      "tests/**/*.test.{ts,tsx}",
+    ],
     css: false,
     restoreMocks: true,
   },
