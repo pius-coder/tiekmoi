@@ -29,4 +29,5 @@
 ## Split Context & Auto-Skills
 - `app/AGENTS.md` — App Router, RSC, and Worker route rules (auto-loaded in `app/`).
 - `.agents/memory/decisions.md` — Durable cross-session decisions and "never forget" log.
+- `docs/architecture/` — Target architecture (routes, roles, MERISE, UML, KPIs, UI kit, CI/CD); read the relevant doc before any feature.
 - `.agents/skills/*/SKILL.md` — Task playbooks auto-invoked by description match; always use a matching skill instead of improvising.

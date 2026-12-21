@@ -1,0 +1,173 @@
+# 10 — SEO et AEO
+
+SEO : être trouvé sur Google et Bing. AEO (Answer Engine Optimization) : être cité par les
+moteurs de réponse (ChatGPT, Perplexity, Gemini, AI Overviews de Google).
+
+## 1. La méthode de référence (Melvynx) et ce qu'on en garde
+
+La vidéo de référence (Melvynx, outil **treg**, `treg.to`) défend une idée simple : **une IA
+n'améliore le SEO que si on lui donne des données réelles**. Sans données, elle invente.
+
+| Étape de la méthode | Ce qu'elle produit | Adaptation tiekmoi |
+|---|---|---|
+| 1. Brancher Search Console, récupérer 3 mois | `site.md` : pages, requêtes, impressions, CTR, positions | Identique dès que le site est indexé (pas de données avant le lancement) |
+| 2. Audit technique (Google et IA trouvent-ils le site ?) | Liste de problèmes : sitemap, titres, indexation | Les fondations de la section 4 sont en place **avant** le lancement |
+| 3. Recherche de mots-clés | `keywords.csv`, `serp/*.json` | Identique |
+| 4. Écart avec les concurrents | `gap.csv` | Identique, concurrents en section 3 |
+| 5. Visibilité IA : questions posées à ChatGPT, marque citée ou non | Rapport de visibilité | `ai-visibility.md`, mesuré chaque mois |
+| 6. Brief puis corrections et contenus fondés sur ces fichiers | Modifications de code et de contenu | Une PR par lot, jamais de push direct (09) |
+| 7. Garder la mémoire des runs, ne versionner que les résultats | Le « cerveau » SEO | Dossier `seo/` du dépôt (section 6) |
+| 8. Relancer automatiquement | Boucle quotidienne ou hebdomadaire | Hebdomadaire, par une tâche planifiée qui ouvre une PR |
+
+Les résultats chiffrés de la vidéo (par exemple de 100 à 800 clics en 3 mois) sont ceux de son
+auteur ; ils ne sont pas vérifiés ici et ne valent pas objectif.
+
+## 2. Deux surfaces SEO, deux stratégies
+
+| Surface | Qui elle doit faire venir | Requêtes visées | Levier principal |
+|---|---|---|---|
+| **Site tiekmoi** (`/`, outils, secteurs, guides) | Des commerçants qui cherchent une solution | « créer une page pour mon commerce », « QR code pour boutique », « alternative à Linktree », « carte de visite digitale » | Contenus et outils gratuits fondés sur les données de mots-clés |
+| **Pages des clients** (`/b/{slug}`) | Les clients de ces commerçants | Nom de l'établissement, « {catégorie} à {ville} », horaires, téléphone | SEO local : données structurées, qualité minimale, vitesse |
+
+Les deux partagent le domaine `tiekmoi.com`. Des milliers de pages clients pauvres en contenu
+nuiraient à la qualité perçue du domaine entier : d'où la règle d'indexation de la section 5.
+
+## 3. Site tiekmoi : contenus et intentions
+
+| Type de page | Exemples | Rôle | Quantité |
+|---|---|---|---|
+| Accueil, tarifs | `/`, `/tarifs` | Requêtes de marque et transactionnelles | 2 |
+| **Outils gratuits** | `/outils/generateur-qr-code`, `/outils/lien-whatsapp`, `/outils/carte-de-visite-qr` | Aimants à trafic, qui mènent à l'inscription (« suivez vos scans : créez votre page ») | 3 à 5 |
+| Secteurs | `/secteurs/restaurant`, `/secteurs/salon-de-coiffure`, `/secteurs/boutique` | Pages d'atterrissage par métier, avec de vraies pages clients en exemple (avec leur accord) | 10 à 20, choisies par les données |
+| Guides | `/guides/qr-code-menu-restaurant` | Réponses complètes à des questions réelles (Search Console, questions posées aux IA) | Selon le backlog |
+| Comparatifs | `/comparatifs/tiekmoi-vs-linktree` | Requêtes « alternative à » et « vs » | 3 à 5 |
+
+Concurrents à suivre dans `gap.csv` (à compléter selon le marché, Q8) : Linktree, Beacons,
+Google Business Profile, cartes de visite NFC/QR, constructeurs de mini-sites locaux.
+
+Règles de contenu :
+
+- **Pas de pages générées en masse.** Google sanctionne la production de contenu à grande
+  échelle sans valeur propre (politique « scaled content abuse »). Chaque page répond à une
+  intention mesurée et apporte quelque chose d'unique : outil, exemple réel, donnée.
+- **Réponse d'abord** : le premier paragraphe répond à la question ; tableaux et listes pour
+  les comparaisons (c'est ce que les moteurs de réponse citent).
+- **Date de mise à jour visible** et contenus rafraîchis quand les positions baissent.
+- Contenus en **MDX** dans `content/` (guides, secteurs, comparatifs), avec en tête le titre,
+  la description, la requête cible et la date. Un agent peut ainsi les écrire dans une PR.
+  vinext détecte MDX via `@mdx-js/rollup` (dépendance à approuver).
+
+## 4. Fondations techniques (dans l'architecture)
+
+| Élément | Implémentation | Statut |
+|---|---|---|
+| Métadonnées | Metadata API : `metadataBase` = `SITE_URL`, modèle de titre `%s · tiekmoi`, `alternates.canonical` sur chaque page, Open Graph, Twitter | Proposé |
+| Sitemap | `app/sitemap.ts` : index de sitemaps (statique + contenus MDX + pages clients indexables par lots) | Proposé, **à vérifier** : `generateSitemaps` dans vinext |
+| robots.txt | `app/robots.ts` : autorise `/`, `/b/` ; interdit `/app`, `/admin`, `/api`, `/s/` ; déclare le sitemap | Proposé |
+| Robots d'IA | Règles par robot dans `robots.ts` (Q9). **Cloudflare peut bloquer les robots d'IA au niveau de la zone**, réglage souvent actif par défaut sur les nouveaux domaines : à vérifier sur `tiekmoi.com`, sinon l'AEO est impossible | **À vérifier** |
+| `llms.txt` | `app/llms.txt/route.ts` : résumé du produit et liens vers les pages clés. Coût faible, effet non prouvé | Proposé |
+| Données structurées | `features/seo/JsonLd.tsx` (RSC) ; `Organization` et `SoftwareApplication` sur le site, `LocalBusiness` sur les pages clients | Proposé |
+| Images de partage | `opengraph-image.tsx` par page client et par contenu | Proposé, **à vérifier** sur Workers |
+| Redirections | `www` → apex (proxy), anciens slugs → 301, page supprimée → 410, pas de slash final | Proposé |
+| Vitesse | Pages publiques en cache (03 §3), images via le binding `IMAGES` avec dimensions, polices auto-hébergées. Cibles : LCP < 2,5 s, CLS < 0,1, INP < 200 ms | Proposé |
+| Indexation rapide | À la publication : `revalidateTag`, puis IndexNow (Bing, Yandex) via Crawler Hints de Cloudflare ou un appel direct | Proposé |
+| Search Console | Propriété de domaine validée par un enregistrement DNS TXT dans Cloudflare | Proposé |
+| Bing Webmaster Tools | Import depuis Search Console. Bing alimente plusieurs moteurs de réponse (Copilot ; ChatGPT s'appuie en partie sur son index) | Proposé |
+
+Code : `lib/seo/` contient les constructeurs de métadonnées et de schema.org, et le calcul du
+score de qualité des pages clients ; `features/seo/` les composants.
+
+## 5. Pages clients `/b/{slug}`
+
+**Règle d'indexation (RG-19)** : une page est indexable seulement si elle est publiée, que
+son propriétaire n'a pas coché « ne pas référencer », et qu'elle atteint le **seuil de
+qualité** : nom, catégorie, description d'au moins 150 caractères, adresse ou téléphone, au
+moins une image. Sinon : `<meta name="robots" content="noindex">` et absence du sitemap.
+L'éditeur affiche ce seuil comme une check-list (« votre page peut apparaître sur Google »).
+
+| Élément | Règle |
+|---|---|
+| Titre | `{Nom} · {Catégorie} à {Ville}` |
+| Description | Accroche, sinon début de la description |
+| JSON-LD | `LocalBusiness` ou son sous-type selon la catégorie (`Restaurant`, `HairSalon`, `Store`…) : `name`, `address`, `telephone`, `url`, `image`, `openingHoursSpecification` (depuis `page_hours`), `sameAs` (réseaux), `geo` si connu |
+| Canonical | `https://tiekmoi.com/b/{slug}` |
+| Badge « Créé avec tiekmoi » | Lien en `rel="nofollow"` : les liens répétés dans le gabarit de milliers de pages relèvent des liens artificiels selon Google. La valeur du badge est la notoriété, pas le PageRank. |
+| Liens entrants | L'onboarding propose de mettre le lien dans la fiche Google Business Profile et la bio Instagram : liens naturels vers chaque page |
+| Annuaires | Pas d'annuaire `{ville}/{catégorie}` au lancement. Seulement quand une ville a assez de pages indexables, avec une sélection éditoriale (décision à part) |
+
+Impact sur le schéma (05) : colonne `page.seo_noindex` et règle RG-19.
+
+## 6. Le « cerveau » SEO dans le dépôt
+
+```text
+seo/
+├── README.md            # comment lire et mettre à jour ces fichiers
+├── site.md              # dernier état : pages, requêtes, impressions, CTR, positions
+├── keywords.csv         # mot-clé, volume, difficulté, intention, page cible, statut
+├── serp/                # <mot-clé>.json : top 10 au moment du run
+├── gap.csv              # concurrent, mot-clé, sa position, la nôtre
+├── ai-visibility.md     # questions testées, moteur, tiekmoi cité ?, concurrents cités
+├── backlog.md           # actions classées par impact × effort, liées aux PR
+└── runs/
+    └── 2027-01-04.md    # ce qui a été fait, coût, hypothèse, mesure prévue à J+28
+```
+
+- On versionne des **résultats**, pas des exports bruts volumineux.
+- Chaque run note l'hypothèse et la date de mesure. Le run suivant vérifie si la
+  modification a aidé, puis la garde ou l'annule.
+- Une skill `.agents/skills/seo-loop/` décrit la procédure pour que n'importe quel agent
+  la rejoue de la même façon.
+
+## 7. Boucle hebdomadaire pilotée par IA
+
+```mermaid
+flowchart LR
+  T["Tâche planifiée<br/>chaque lundi"] --> C["Collecte<br/>Search Console, Bing,<br/>mots-clés, SERP, IA"]
+  C --> B["Mise à jour<br/>seo/*.md, *.csv"]
+  B --> M["Mesure des runs<br/>précédents (J+28)"]
+  M --> P["Backlog priorisé"]
+  P --> A["Agent : corrections<br/>et contenus MDX"]
+  A --> PR["PR seo/AAAA-MM-JJ<br/>+ preview + CI"]
+  PR --> H["Revue humaine<br/>merge"]
+  H --> D["Déploiement<br/>+ IndexNow"]
+  D -.-> T
+```
+
+- **Hebdomadaire** plutôt que quotidien : les positions bougent lentement, et un site neuf n'a
+  pas assez de données pour une boucle quotidienne.
+- L'agent ouvre une PR ; il ne pousse jamais sur `main` (09).
+- Budget plafonné par run (Q10), noté dans `runs/`.
+
+### Sources de données
+
+| Source | Coût | Données | Statut |
+|---|---|---|---|
+| Google Search Console (API) | Gratuit | Requêtes, pages, positions, CTR, indexation | Indispensable |
+| Bing Webmaster Tools (API) | Gratuit | Idem pour Bing | Indispensable |
+| Analytics tiekmoi (07) | Inclus | Inscriptions venant de la recherche, conversion par page d'atterrissage | Indispensable |
+| **treg** (outil de la vidéo) | Paiement à l'appel | Agrégateur : DataForSEO, Serpstat, SE Ranking, Perplexity, visibilité IA, Search Console ; skills comme REA-SEO | Option (Q10) ; création de compte par le propriétaire |
+| DataForSEO en direct | Paiement à l'appel | Volumes, SERP, backlinks, concurrents | Option (Q10) |
+| Connecteur ChatSEO (disponible dans cette session Claude) | Selon l'abonnement ChatSEO | Audit de page, opportunités et stratégie de mots-clés à partir de Search Console | Option, utile après l'indexation |
+| Tests manuels ChatGPT, Perplexity, Gemini | Gratuit | Visibilité IA sur 20 questions fixes | Mensuel |
+
+## 8. KPIs SEO
+
+| KPI | Source | Cible initiale |
+|---|---|---|
+| Impressions et clics organiques | Search Console | Tendance croissante mois après mois |
+| Position moyenne sur les requêtes cibles (`keywords.csv`) | Search Console | Top 10 sur 5 requêtes transactionnelles à 6 mois |
+| Pages indexées ÷ pages soumises | Search Console | > 90 % |
+| Inscriptions venant de la recherche | Événement `user_signed_up` + source de la première visite | Suivi dès le lancement |
+| Pages clients ayant au moins une impression | Search Console, filtre `/b/` | > 50 % des pages indexables |
+| Taux de citation IA | `ai-visibility.md` | tiekmoi cité sur au moins 3 des 20 questions à 6 mois |
+| Core Web Vitals (mobile) | Search Console, Lighthouse CI | 100 % des URLs en « bon » |
+
+## 9. Calendrier
+
+| Phase | Quand | Contenu |
+|---|---|---|
+| 0. Fondations | Avec le premier sprint | Section 4 entière, propriétés Search Console et Bing, réglage des robots d'IA sur Cloudflare |
+| 1. Recherche | Avant d'écrire le site vitrine | Mots-clés, SERP, écart concurrentiel → choix des outils, secteurs et guides |
+| 2. Lancement | Ouverture | Accueil, tarifs, 3 outils, 5 secteurs, 3 guides, 2 comparatifs ; pages clients indexables |
+| 3. Boucle | Après 4 à 8 semaines de données Search Console | Boucle hebdomadaire de la section 7 |
+| 4. Annuaires locaux | Quand la densité de pages le justifie | Décision séparée, selon les données |
