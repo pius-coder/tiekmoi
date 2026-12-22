@@ -20,9 +20,11 @@ import { cn } from "@/lib/utils";
  */
 
 export type NdopMotif = "roue" | "croix" | "losange" | "marches" | "spirale" | "dents" | "perles" | "points" | "etoile";
-type Tone = "accent" | "muted" | "gold" | "on-accent";
+type Tone = "decor" | "accent" | "muted" | "gold" | "on-accent";
 
+/* `decor` par défaut : l'accent est réservé à l'action et à l'état actif (D-038). */
 const tones: Record<Tone, string> = {
+  decor: "text-decor-strong",
   accent: "text-accent-text",
   muted: "text-text-tertiary",
   gold: "text-gold-solid",
@@ -233,7 +235,7 @@ export function NdopTexture({
   corner = "top-right",
   size = 260,
   seed = 7,
-  tone = "accent",
+  tone = "decor",
   strength = 1,
   className,
 }: {
@@ -387,7 +389,7 @@ const arrows = {
 /** Une flèche cousue. Le parent la place (absolute) ; elle ne capte aucun clic. */
 export function NdopArrow({
   variant = "curve",
-  tone = "accent",
+  tone = "decor",
   className,
 }: {
   variant?: keyof typeof arrows;
@@ -416,7 +418,7 @@ export function NdopArrow({
 /** Un cercle cousu autour d'un mot ou d'un chiffre, un peu de travers comme à la main. */
 export function NdopEncircle({
   children,
-  tone = "accent",
+  tone = "decor",
   className,
 }: {
   children: React.ReactNode;
@@ -491,7 +493,7 @@ export function NdopUnderline({
 /** Un motif seul, pâle et légèrement tourné, posé près d'un titre ou dans une marge. */
 export function NdopStamp({
   motif = "roue",
-  tone = "accent",
+  tone = "decor",
   className,
 }: {
   motif?: NdopMotif;

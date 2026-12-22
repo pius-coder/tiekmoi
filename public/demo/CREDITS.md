@@ -14,9 +14,6 @@ Vraies photos sous licence libre (D-037), recadrées et converties en WebP. Elle
 | `le-ndole-d-or/braise` | 140531 Forellen auf dem Grill.jpg | Ansgar Koreng | CC BY-SA 3.0 de | <https://commons.wikimedia.org/wiki/File:140531_Forellen_auf_dem_Grill.jpg> |
 | `atelier-coiffure-bastos/nattes` | A person head with neasty braided hear.jpg | Hauwasysy | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:A_person_head_with_neasty_braided_hear.jpg> |
 | `atelier-coiffure-bastos/tresses` | A braid display.jpg | Umshushima | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:A_braid_display.jpg> |
-| `douala/akwa-ciel` | Aerial View - Boulevard de la liberte' Douala Cameroon-2.jpg | Batenorie | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Aerial_View_-_Boulevard_de_la_liberte%27_Douala_Cameroon-2.jpg> |
-| `douala/liberte` | Aerial View - Boulevard de la liberte' Douala Cameroon.jpg | Batenorie | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Aerial_View_-_Boulevard_de_la_liberte%27_Douala_Cameroon.jpg> |
-| `douala/carrefour` | DansMes100Pas dans la ville de Douala. 16.jpg | ArnoBOUJIKA | CC0 | <https://commons.wikimedia.org/wiki/File:DansMes100Pas_dans_la_ville_de_Douala._16.jpg> |
 | `le-ndole-d-or/ndole` | Ndolè royal sawa au crabe.jpg | BACHELOR45 | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Ndol%C3%A8_royal_sawa_au_crabe.jpg> |
 | `le-ndole-d-or/crevettes` | Ndolè royal sawa au crabe 4.jpg | BACHELOR45 | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Ndol%C3%A8_royal_sawa_au_crabe_4.jpg> |
 | `le-ndole-d-or/braise-entier` | Poisson braisé de Tayap.jpg | AGRIPO | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Poisson_brais%C3%A9_de_Tayap.jpg> |

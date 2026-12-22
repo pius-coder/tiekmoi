@@ -9,6 +9,8 @@ const files = [
   "components/ui",
   "components/layout",
   "features/marketing",
+  "features/marketing/illustrations",
+  "features/marketing/showcase",
   "features/public-page",
   "features/public-page/components",
   "app/design",
@@ -39,6 +41,26 @@ describe("Règles du kit", () => {
       /\b(bg|text|border|ring|fill|stroke)-(red|blue|green|gray|slate|zinc|neutral|indigo|sky|yellow|amber)-\d{2,3}\b/;
     const offenders = classStrings.filter((c) => raw.test(c.value));
     expect(offenders).toEqual([]);
+  });
+
+  it("aucune couleur OKLCH écrite dans une classe, hors ombres et reflets en noir ou blanc (D-038)", () => {
+    const offenders = classStrings.filter((c) =>
+      [
+        ...c.value.matchAll(
+          /(?:^|\s|:)(?:bg|text|border|fill|stroke|from|to|via)-\[(?:light-dark\()?oklch\(([^)]*)\)/g,
+        ),
+      ].some((m) => !/^[01](?:_|\s)0(?:_|\s)0/.test(m[1])),
+    );
+    expect(offenders.filter((c) => !c.path.endsWith("chrome.tsx"))).toEqual([]);
+  });
+
+  it("les touches Ndop ne prennent pas la couleur de l'action (D-038)", () => {
+    const offenders = files.filter(({ source }) =>
+      /<Ndop(?:Texture|MotifGlyph|Stamp|Arrow|Encircle|Underline|Junction)[^>]*(?:tone="accent"|accent-(?:text|solid))/.test(
+        source,
+      ),
+    );
+    expect(offenders.map((f) => f.path).filter((path) => !path.startsWith("app/design"))).toEqual([]);
   });
 
   it("aucun Liquid Glass : pas de réfraction (feDisplacementMap) hors des bords de réserve Ndop", () => {

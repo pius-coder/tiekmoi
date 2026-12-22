@@ -75,8 +75,9 @@ export function CameroonMap({ className }: { className?: string }) {
               key={entry.id}
               d={entry.d}
               data-region={entry.id}
-              fill={entry.id === active ? "url(#ndop-map-weave)" : "var(--color-accent-subtle)"}
-              stroke="var(--color-accent-border)"
+              fill={entry.id === active ? "url(#ndop-map-weave)" : "var(--color-bg-fill)"}
+              stroke="var(--color-border-default)"
+              strokeOpacity="0.45"
               strokeWidth="1.1"
               strokeLinejoin="round"
               className={cn(
@@ -88,7 +89,7 @@ export function CameroonMap({ className }: { className?: string }) {
           <path
             d={cameroonOutline}
             fill="none"
-            stroke="var(--color-accent-solid)"
+            stroke="var(--color-decor-strong)"
             strokeWidth="1.8"
             strokeDasharray="5.5 3.2"
             strokeLinecap="round"
@@ -103,7 +104,7 @@ export function CameroonMap({ className }: { className?: string }) {
                   cx={city.x}
                   cy={city.y}
                   r="4"
-                  fill="var(--color-accent-solid)"
+                  fill={lit ? "var(--color-accent-solid)" : "var(--color-decor-strong)"}
                   className="origin-center animate-pulse-ring [transform-box:fill-box]"
                   style={{ animationDelay: `${index * 260}ms` }}
                 />
@@ -111,7 +112,7 @@ export function CameroonMap({ className }: { className?: string }) {
                   cx={city.x}
                   cy={city.y}
                   r={lit ? 5 : 3.4}
-                  fill={lit ? "var(--color-gold-solid)" : "var(--color-accent-solid)"}
+                  fill={lit ? "var(--color-accent-solid)" : "var(--color-decor-strong)"}
                   stroke="var(--color-bg-page)"
                   strokeWidth="1.6"
                   className="transition-[r] duration-300"

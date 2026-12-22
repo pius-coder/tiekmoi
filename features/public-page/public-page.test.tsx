@@ -20,6 +20,7 @@ import {
   safeMapEmbedUrl,
   safeTelUrl,
   safeWhatsappUrl,
+  yangoRideUrl,
 } from "./utils";
 
 function hexToRgb(hex: string): [number, number, number] {
@@ -67,6 +68,27 @@ describe("Sécurité des URLs et intégration carte (RG-12)", () => {
         city: "Douala",
       }),
     ).toContain("https://www.google.com/maps?q=");
+  });
+});
+
+describe("Trajet Yango (RG-24)", () => {
+  it("ouvre l'application sur la porte du commerce, avec la page de commande en repli", () => {
+    const url = new URL(yangoRideUrl({ lat: 4.0496, lon: 9.6971 }));
+    expect(url.origin + url.pathname).toBe("https://yango.go.link/route");
+    expect(url.searchParams.get("end-lat")).toBe("4.049600");
+    expect(url.searchParams.get("end-lon")).toBe("9.697100");
+    expect(url.searchParams.get("ref")).toBe("tiekmoi");
+    /* Le départ n'est jamais envoyé : Yango lit la position du client dans sa propre application. */
+    expect(url.searchParams.has("start-lat")).toBe(false);
+    const fallback = new URL(url.searchParams.get("adj_fallback") ?? "");
+    expect(fallback.hostname).toBe("yango.com");
+    expect(fallback.searchParams.get("gto")).toBe("9.697100,4.049600");
+  });
+
+  it("ne produit aucun lien sans position valable", () => {
+    expect(yangoRideUrl()).toBe("");
+    expect(yangoRideUrl({ lat: Number.NaN, lon: 9 })).toBe("");
+    expect(yangoRideUrl({ lat: 120, lon: 9 })).toBe("");
   });
 });
 
@@ -155,38 +177,42 @@ describe("Qualité SEO (RG-19), JSON-LD LocalBusiness et vCard", () => {
 });
 
 describe("Rendu et interactions de la page publique /b/[slug]", () => {
-  it("affiche tous les blocs de la fiche, ouvre la visionneuse galerie et la feuille QR code", async () => {
+  it("affiche la fiche, compose une commande, ouvre la visionneuse et la feuille QR code", async () => {
     const user = userEvent.setup();
     const page = getPublicPageBySlug("patisserie-saint-michel");
     expect(page).not.toBeNull();
     if (!page) return;
 
-    render(
+    const { container } = render(
       <UIProvider>
         <PublicPageView page={page} pageUrl={`${SITE_URL}/b/${page.slug}`} />
       </UIProvider>,
     );
 
     expect(screen.getByRole("heading", { level: 1, name: "Pâtisserie Saint-Michel" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "WhatsApp" })).toHaveAttribute("href", expect.stringContaining("wa.me"));
-    expect(screen.getByRole("link", { name: "Appeler" })).toHaveAttribute("href", "tel:+237699123456");
-    expect(screen.getByRole("link", { name: "Commander un gâteau sur WhatsApp" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Laisser un avis/ })).toBeInTheDocument();
+    const main = container.querySelector<HTMLAnchorElement>("[data-order-main]");
+    expect(main?.href).toContain("https://wa.me/237699123456");
 
-    /* Badge tiekMoi en rel="nofollow" (10-seo.md §5). */
+    /* Commande composée : le message WhatsApp suit chaque article (RG-22). */
+    await user.click(screen.getByRole("button", { name: "Ajouter Croissant au beurre" }));
+    await user.click(screen.getByRole("button", { name: "Ajouter Croissant au beurre" }));
+    const message = decodeURIComponent(main?.href ?? "");
+    expect(message).toContain("2 × Croissant au beurre");
+    expect(message.replace(/\s/g, " ")).toContain("Total : 1 000 FCFA");
+
+    /* Mention tiekMoi en rel="nofollow" (10-seo.md §5). */
     const brandingLink = screen.getByRole("link", { name: /Créé avec tiekMoi/ });
     expect(brandingLink).toHaveAttribute("rel", "nofollow");
     expect(brandingLink).toHaveAttribute("href", "/");
 
-    /* Ouverture de la visionneuse galerie et navigation vers la photo suivante. */
-    const firstPhotoBtn = screen.getByRole("button", { name: /Agrandir : Fournée du matin/ });
-    await user.click(firstPhotoBtn);
-    expect(await screen.findByText("Photo 1 / 3")).toBeVisible();
-    await user.click(screen.getByRole("button", { name: "Photo suivante" }));
-    expect(await screen.findByText("Photo 2 / 3")).toBeVisible();
+    /* Visionneuse plein écran, avec l'auteur de la photo. */
+    await user.click(screen.getAllByRole("button", { name: /Agrandir : La fournée/ })[0]);
+    const dialog = await screen.findByRole("dialog");
+    expect(dialog).toHaveTextContent(`1 sur ${page.gallery.length}`);
+    expect(dialog).toHaveTextContent(/Photo : .+CC/);
     await user.click(screen.getByRole("button", { name: "Fermer la photo" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 
-    /* Ouverture de la feuille QR code depuis le dock flottant. */
     await user.click(screen.getByRole("button", { name: "Afficher le QR code" }));
     expect(await screen.findByText("tiekmoi.com/b/patisserie-saint-michel")).toBeVisible();
     await waitFor(() => {
@@ -198,7 +224,7 @@ describe("Rendu et interactions de la page publique /b/[slug]", () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
     Object.defineProperty(navigator, "share", { value: undefined, configurable: true });
-    await user.click(screen.getByRole("button", { name: "Partager" }));
+    await user.click(screen.getByRole("button", { name: "Partager la page" }));
     expect(writeText).toHaveBeenCalledTimes(1);
   });
 

@@ -47,6 +47,7 @@ export function buildPublicPageJsonLd(page: PublicPage) {
           },
         }
       : {}),
+    ...(page.geo ? { geo: { "@type": "GeoCoordinates", latitude: page.geo.lat, longitude: page.geo.lon } } : {}),
     ...(openingHoursSpecification.length > 0 ? { openingHoursSpecification } : {}),
     ...(sameAs.length > 0 ? { sameAs } : {}),
   };

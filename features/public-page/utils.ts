@@ -100,6 +100,42 @@ export function mapsDirectionsUrl(page: Pick<PublicPage, "address" | "city" | "m
   }
 }
 
+/**
+ * Trajet Yango (RG-24) : ouvre l'application avec la porte du commerce comme destination, ou
+ * la page de commande de Yango si elle n'est pas installée. Lien publié par Yango pour ses
+ * partenaires (yango.com/en_int/partner-program/documentation), sans clé d'API. Le départ est
+ * laissé vide : Yango prend la position du client dans sa propre application.
+ */
+export function yangoRideUrl(geo?: PublicPage["geo"]): string {
+  if (!geo || !Number.isFinite(geo.lat) || !Number.isFinite(geo.lon)) return "";
+  if (Math.abs(geo.lat) > 90 || Math.abs(geo.lon) > 180) return "";
+  const lat = geo.lat.toFixed(6);
+  const lon = geo.lon.toFixed(6);
+  const fallback = new URL("https://yango.com/en_int/order/");
+  fallback.searchParams.set("gto", `${lon},${lat}`);
+  fallback.searchParams.set("ref", "tiekmoi");
+  const link = new URL("https://yango.go.link/route");
+  link.searchParams.set("end-lat", lat);
+  link.searchParams.set("end-lon", lon);
+  link.searchParams.set("ref", "tiekmoi");
+  link.searchParams.set("adj_t", "vokme8e_nd9s9z9");
+  link.searchParams.set("adj_deeplink_js", "1");
+  link.searchParams.set("adj_fallback", fallback.toString());
+  link.searchParams.set("lang", "fr");
+  return link.toString();
+}
+
+/** « 4 500 FCFA », avec des espaces insécables. */
+export const fcfa = (value: number) => `${value.toLocaleString("fr-FR").replace(/\s/g, "\u202f")}\u00a0FCFA`;
+
+/** « 40 min », « 1 h 30 ». */
+export function sayDuration(minutes: number): string {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  if (h === 0) return `${m}\u00a0min`;
+  return m === 0 ? `${h}\u00a0h` : `${h}\u00a0h\u00a0${String(m).padStart(2, "0")}`;
+}
+
 export function hostFromUrl(raw?: string): string {
   const safe = safeHttpUrl(raw);
   if (!safe) return "";

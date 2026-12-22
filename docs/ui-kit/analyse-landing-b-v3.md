@@ -124,3 +124,23 @@ Règles de lint qui nous concernent : `touch-action` sur tout élément tiré, `
 | **Moyens de paiement** (MTN MoMo, Orange Money, espèces) | Première question au comptoir |
 | **Visionneuse plein écran** avec retour de la photo à sa place | Le geste qu'on connaît sur iPhone |
 | **Mise en page ordinateur** à deux colonnes | Un lien partagé s'ouvre aussi au bureau |
+
+## 5. Le choix du propriétaire (2026-12-22)
+
+Trois directions ont été rendues (La rue, Le comptoir, Le quartier). Il a choisi de **garder la landing en ligne et de l'améliorer**, en y ajoutant ce qui lui plaisait dans chacune : l'enseigne « Ouvert », le reçu et le chevalet QR, les tuiles du comptoir, le haut du Ndolé d'Or, les rubriques Accès et À propos, la section « Du trottoir à votre porte ». Il a demandé les logos MoMo et Orange Money, le trajet Yango, et une meilleure gestion des couleurs.
+
+### Couleurs : écarts mesurés et corrections
+
+| Règle (better-colors) | Avant | Maintenant |
+|---|---|---|
+| Une couleur, un sens | Indigo pour les boutons, les motifs, la carte, les barres, les numéros | Indigo pour l'action et l'actif ; motifs en `decor` |
+| Une teinte par rampe de neutres | 263 en clair, 268 en sombre | 263 partout, chroma ≤ 0,012 |
+| Une seule action pleine par vue | Six tuiles d'icônes pleines en cinq teintes | Tuiles neutres cerclées |
+| Statuts à plus de 15° les uns des autres | Ambre à 65–75°, or à 78–85° | Ambre à 45–60°, or à 87° |
+| Accent moins vif en sombre | Chroma 0,17 dans les deux thèmes | 0,145 en sombre, texte à 0,09 |
+| Aplats | Accent vif sur tout un bloc | `panel`, indigo profond (contraste ≥ 7) |
+| Un jeton par rôle | Couleurs en dur (papier, bulle, téléphone) | `paper`, `chat-out`, `decor`, vérifiés par test |
+
+### Trajet Yango
+
+Yango publie pour ses partenaires un lien `https://yango.go.link/route` qui ouvre l'application avec la destination, ou sa page de commande si elle n'est pas installée ([documentation](https://yango.com/en_int/partner-program/documentation/)). Aucune clé n'est nécessaire et la position du client reste dans l'application Yango. Afficher le prix de la course sur la page demanderait une clé d'API donnée par Yango.

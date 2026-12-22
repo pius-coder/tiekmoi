@@ -1,18 +1,24 @@
 import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { UIProvider } from "@/components/ui/provider";
 import { SITE_URL } from "@/features/marketing/content";
+import { numzer0 } from "@/features/marketing/showcase/pages";
+import { fromThumb } from "./components/lightbox";
+import { readLiveState } from "./components/live";
+import { orderMessage } from "./components/order";
 import { PublicPageView } from "./components/public-page-view";
 import { DEMO_PUBLIC_PAGES, getPublicPageBySlug } from "./demo-pages";
 import { buildPageModel, PAGE_STYLES } from "./model";
 import type { PublicPage } from "./types";
+import { fcfa, sayDuration } from "./utils";
 
-/* Les trois styles de page (D-033) : un par page de démonstration, mêmes liens, mêmes règles. */
+/* Les trois styles de page (RG-21, D-039) : mêmes données, mêmes liens, trois compositions. */
 
-function renderPage(page: PublicPage) {
+function renderPage(page: PublicPage, embedded = false) {
   return render(
     <UIProvider>
-      <PublicPageView page={page} pageUrl={`${SITE_URL}/b/${page.slug}`} />
+      <PublicPageView page={page} pageUrl={`${SITE_URL}/b/${page.slug}`} embedded={embedded} />
     </UIProvider>,
   );
 }
@@ -23,85 +29,148 @@ const demo = (slug: string) => {
   return page;
 };
 
-describe("Styles de page publique", () => {
+const selected = () => screen.getByRole("tab", { selected: true });
+
+describe("Styles de la page commerce", () => {
   it("donne à chaque page de démonstration un style différent", () => {
-    expect(DEMO_PUBLIC_PAGES.map((page) => page.style)).toEqual(["profil", "vitrine", "carte"]);
-    expect(new Set(DEMO_PUBLIC_PAGES.map((page) => page.style)).size).toBe(PAGE_STYLES.length);
-    expect(buildPageModel({ ...demo("patisserie-saint-michel"), style: undefined }).style).toBe("profil");
+    expect(new Set(DEMO_PUBLIC_PAGES.map((page) => page.style))).toEqual(new Set(PAGE_STYLES));
+    expect(buildPageModel({ ...demo("patisserie-saint-michel"), style: undefined }).style).toBe("devanture");
   });
 
-  it("Profil : grand nom, trois faits tirés des données, WhatsApp plein, raccourcis vers les blocs", () => {
-    const page = demo("patisserie-saint-michel");
-    const { container } = renderPage(page);
-    expect(container.querySelector("main")).toHaveAttribute("data-style", "profil");
-    expect(screen.getByRole("heading", { level: 1, name: page.name })).toBeInTheDocument();
-    expect(screen.getByText("7j/7")).toBeInTheDocument();
-    expect(screen.getByText(String(page.gallery.length))).toBeInTheDocument();
-
-    const actions = screen.getByRole("navigation", { name: "Actions rapides" });
-    expect(within(actions).getByRole("link", { name: /WhatsApp/ })).toHaveAttribute(
-      "href",
-      expect.stringMatching(/^https:\/\/wa\.me\/237699123456/),
-    );
-    expect(within(actions).getByRole("link", { name: "Appeler" })).toHaveAttribute(
-      "href",
-      expect.stringMatching(/^tel:/),
-    );
-    expect(within(actions).getByRole("link", { name: "Itinéraire" })).toHaveAttribute("target", "_blank");
-
-    /* Chaque raccourci pointe vers une ancre qui existe dans la page. */
-    const shortcuts = within(screen.getByRole("navigation", { name: "Raccourcis" })).getAllByRole("link");
-    expect(shortcuts.length).toBeGreaterThanOrEqual(4);
-    for (const link of shortcuts) {
-      const target = link.getAttribute("href")?.slice(1) ?? "";
-      expect(container.querySelector(`[id="${target}"]`), `#${target}`).not.toBeNull();
-    }
-    /* Grille bord à bord, une seule galerie. */
-    expect(container.querySelectorAll("#photos")).toHaveLength(1);
-    expect(container.querySelector("#photos .grid-cols-3.gap-px")).not.toBeNull();
-  });
-
-  it("Vitrine : nom sur la photo, mosaïque, et WhatsApp collé en bas dans le dock", () => {
-    const page = demo("le-ndole-d-or");
-    const { container } = renderPage(page);
-    expect(container.querySelector("main")).toHaveAttribute("data-style", "vitrine");
-    expect(container.querySelector("#photos .columns-2")).not.toBeNull();
-
-    const dock = screen.getByRole("navigation", { name: "Actions de la page" });
-    expect(within(dock).getByRole("link", { name: "WhatsApp" })).toHaveAttribute(
-      "href",
-      expect.stringMatching(/^https:\/\/wa\.me\//),
-    );
-    /* Les trois autres actions restent nommées pour les lecteurs d'écran. */
-    expect(within(dock).getByRole("button", { name: /Ajouter au contact/ })).toBeInTheDocument();
-    expect(within(dock).getByRole("button", { name: "Afficher le QR code" })).toBeInTheDocument();
-    expect(within(dock).getByRole("button", { name: /Partager/ })).toBeInTheDocument();
-  });
-
-  it("Carte : identité au centre, quatre actions rondes, onglets vers les blocs, sans photo", () => {
-    const page = demo("atelier-coiffure-bastos");
-    const { container } = renderPage(page);
-    expect(container.querySelector("main")).toHaveAttribute("data-style", "carte");
-    const actions = within(screen.getByRole("navigation", { name: "Actions rapides" })).getAllByRole("link");
-    expect(actions.map((link) => link.textContent)).toEqual(["WhatsApp", "Appeler", "Itinéraire", "Email"]);
-    expect(actions[3]).toHaveAttribute("href", "mailto:bonjour@atelier-bastos.cm");
-
-    const tabs = within(screen.getByRole("navigation", { name: "Sections" })).getAllByRole("link");
-    expect(tabs.map((tab) => tab.textContent)).toEqual(["Horaires", "Infos"]);
-    expect(container.querySelector("#horaires")).not.toBeNull();
-    expect(container.querySelector("#photos")).toBeNull();
-    /* Le dock garde son action principale « Partager » (pas d'action collée hors Vitrine). */
-    const dock = screen.getByRole("navigation", { name: "Actions de la page" });
-    expect(within(dock).queryByRole("link", { name: "WhatsApp" })).toBeNull();
-  });
-
-  it("garde un seul H1 et aucun identifiant de section en double dans chaque style", () => {
+  it("garde un seul H1 et aucun identifiant en double dans chaque style", () => {
     for (const page of DEMO_PUBLIC_PAGES) {
       const { container, unmount } = renderPage(page);
+      expect(container.querySelector("[data-page]")).toHaveAttribute("data-page", page.style);
       expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-      const ids = [...container.querySelectorAll("main [id]")].map((node) => node.id);
+      const ids = [...container.querySelectorAll("[role=tab][id], [role=tabpanel][id]")].map((node) => node.id);
       expect(new Set(ids).size, page.slug).toBe(ids.length);
       unmount();
     }
+  });
+
+  it("n'a plus rien de TikTok : ni identifiant @, ni compteur de photos en tête", () => {
+    for (const page of DEMO_PUBLIC_PAGES) {
+      const { container, unmount } = renderPage(page);
+      expect(container.textContent).not.toContain(`@${page.slug}`);
+      unmount();
+    }
+  });
+
+  it("dans un téléphone, n'ajoute aucun titre au document et n'écrit pas l'URL", () => {
+    const { container } = renderPage(demo("le-ndole-d-or"), true);
+    expect(container.querySelectorAll("h1, h2, h3")).toHaveLength(0);
+    expect(container.querySelector("#images")).toBeNull();
+    expect(container.querySelector("#tel-le-ndole-d-or-images")).not.toBeNull();
+  });
+
+  it("n'affiche que les rubriques qu'un commerce peut remplir", () => {
+    const { container } = renderPage(numzer0);
+    expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual(["Images", "À propos"]);
+    /* Sans WhatsApp, l'action principale est le lien choisi par le commerce. */
+    expect(container.querySelector("[data-order-main]")).toHaveTextContent("Recevoir un code");
+    expect(container.textContent).not.toMatch(/Fermé|Ouvert/);
+  });
+});
+
+describe("Onglets", () => {
+  it("relie chaque onglet à son panneau et rend inertes les panneaux cachés", () => {
+    const { container } = renderPage(demo("le-ndole-d-or"));
+    const tabs = screen.getAllByRole("tab");
+    expect(tabs.map((tab) => tab.textContent)).toEqual(["Carte", "Images", "Horaires", "Accès", "À propos"]);
+    expect(selected()).toHaveTextContent("Carte");
+    for (const [index, tab] of tabs.entries()) {
+      const panel = container.querySelector(`#${tab.getAttribute("aria-controls")}`);
+      expect(panel).toHaveAttribute("role", "tabpanel");
+      expect(panel?.hasAttribute("inert")).toBe(index !== 0);
+    }
+  });
+
+  it("montre l'accès : Yango dans le même onglet, Google Maps à côté, repères et chemin", () => {
+    const page = demo("le-ndole-d-or");
+    const { container } = renderPage(page);
+    const access = container.querySelector<HTMLElement>("#acces");
+    expect(access).not.toBeNull();
+    if (!access) return;
+    const ride = access.querySelector<HTMLAnchorElement>('a[href^="https://yango.go.link/"]');
+    expect(ride).toHaveTextContent("Y aller en Yango");
+    expect(ride).not.toHaveAttribute("target");
+    expect(access.querySelector('a[href^="https://www.google.com/maps/"]')).toHaveAttribute("target", "_blank");
+    for (const line of page.directions ?? []) expect(access).toHaveTextContent(line);
+    for (const spot of page.landmarks ?? []) expect(access).toHaveTextContent(spot.name);
+  });
+
+  it("montre les moyens de paiement par leur logo, avec un nom pour les lecteurs d'écran", () => {
+    const { container } = renderPage(demo("atelier-coiffure-bastos"));
+    const about = container.querySelector<HTMLElement>("#a-propos");
+    if (!about) throw new Error("rubrique À propos absente");
+    const panel = within(about);
+    expect(panel.getByAltText("MTN MoMo")).toHaveAttribute("src", "/payments/mtn-momo.webp");
+    expect(panel.getByAltText("Orange Money")).toHaveAttribute("src", "/payments/orange-money.webp");
+    expect(panel.getByText("Espèces")).toBeInTheDocument();
+    /* Les avis de démonstration sont toujours marqués. */
+    expect(panel.getByText("Exemple")).toBeInTheDocument();
+  });
+});
+
+describe("Commande composée (RG-22)", () => {
+  const page = demo("le-ndole-d-or");
+
+  it("écrit une ligne par article, le total, et l'intention du commerce", () => {
+    const text = orderMessage(page, { ndole: 2, jus: 1 }).replace(/\s/g, " ");
+    expect(text).toContain("je voudrais réserver");
+    expect(text).toContain("2 × Ndolé aux crevettes (9 000 FCFA)");
+    expect(text).toContain("Total : 10 000 FCFA");
+    expect(orderMessage(page, {})).toBe(page.whatsappMessage);
+  });
+
+  it("ajoute, retire et ne descend jamais sous zéro", async () => {
+    const user = userEvent.setup();
+    const { container } = renderPage(page);
+    const main = container.querySelector<HTMLAnchorElement>("[data-order-main]");
+    await user.click(screen.getByRole("button", { name: "Ajouter Ndolé aux crevettes" }));
+    expect(main).toHaveTextContent(/Réserver/);
+    await user.click(screen.getByRole("button", { name: "Retirer un Ndolé aux crevettes" }));
+    expect(main).toHaveTextContent("WhatsApp");
+  });
+
+  it("dit les montants et les durées comme on les lit", () => {
+    expect(fcfa(15000).replace(/\s/g, " ")).toBe("15 000 FCFA");
+    expect(sayDuration(40).replace(/\s/g, " ")).toBe("40 min");
+    expect(sayDuration(90).replace(/\s/g, " ")).toBe("1 h 30");
+    expect(sayDuration(240).replace(/\s/g, " ")).toBe("4 h");
+  });
+});
+
+describe("Statut vivant", () => {
+  const { hours, timezone } = demo("le-ndole-d-or");
+  const at = (iso: string) => readLiveState(hours, timezone, new Date(iso));
+
+  it("dit ouvert, ferme bientôt, ou la prochaine ouverture, à l'heure de Douala", () => {
+    const open = at("2026-12-22T11:30:00Z");
+    expect(open.word).toBe("Ouvert");
+    expect(open.rest.replace(/\s/g, " ")).toBe("jusqu'à 15 h");
+    expect(open.progress).toBeGreaterThan(0);
+    expect(open.progress).toBeLessThan(1);
+
+    const soon = at("2026-12-22T13:30:00Z");
+    expect(soon.word).toBe("Ferme bientôt");
+    expect(soon.rest).toBe("dans 30 min");
+
+    const closed = at("2026-12-21T11:00:00Z");
+    expect(closed.word).toBe("Fermé");
+    expect(closed.rest.replace(/\s/g, " ")).toBe("ouvre demain à 11 h 30");
+  });
+});
+
+describe("Visionneuse : la photo part exactement de sa vignette", () => {
+  const rect = (left: number, top: number, width: number, height: number) =>
+    ({ left, top, width, height, right: left + width, bottom: top + height }) as DOMRect;
+
+  it("calcule l'échelle, le déplacement et le recadrage", () => {
+    /* Photo 400 × 200 centrée en (200, 300), vignette carrée de 100 centrée en (60, 60). */
+    const frame = fromThumb(rect(0, 200, 400, 200), rect(10, 10, 100, 100), 20);
+    expect(frame.transform).toBe("translate(-140px, -240px) scale(0.5)");
+    /* À l'échelle 0,5, 200 px de la photo remplissent la vignette : 100 px coupés de chaque côté. */
+    expect(frame.clipPath).toBe("inset(0px 100px round 40px)");
   });
 });

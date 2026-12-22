@@ -9,18 +9,19 @@ import { cn } from "@/lib/utils";
 
 const SIZE = 25;
 
+/** Un seul tracé pour tous les modules : « M3 4h0 », un point à bout rond (bien plus léger qu'un rect chacun). */
 function modules(seed: number) {
   const rand = mulberry32(seed);
-  const cells: [number, number][] = [];
+  let d = "";
   const inFinder = (x: number, y: number) => (x < 8 && y < 8) || (x >= SIZE - 8 && y < 8) || (x < 8 && y >= SIZE - 8);
   for (let y = 0; y < SIZE; y++) {
     for (let x = 0; x < SIZE; x++) {
       if (inFinder(x, y)) continue;
       const timing = (x === 6 || y === 6) && (x + y) % 2 === 0;
-      if (timing || rand() > 0.54) cells.push([x, y]);
+      if (timing || rand() > 0.54) d += `M${x} ${y}h0`;
     }
   }
-  return cells;
+  return d;
 }
 
 function Finder({ x, y }: { x: number; y: number }) {
@@ -43,9 +44,14 @@ export function QrGlyph({ seed = 7, className }: { seed?: number; className?: st
       <Finder x={0} y={0} />
       <Finder x={SIZE - 7} y={0} />
       <Finder x={0} y={SIZE - 7} />
-      {modules(seed).map(([x, y]) => (
-        <rect key={`${x}-${y}`} x={x + 0.08} y={y + 0.08} width="0.84" height="0.84" rx="0.26" fill="currentColor" />
-      ))}
+      <path
+        d={modules(seed)}
+        transform="translate(.5 .5)"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth=".88"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }

@@ -13,13 +13,13 @@ export function PricingTicket({ className }: { className?: string }) {
         className,
       )}
     >
-      <div className="relative flex flex-col justify-between gap-6 overflow-hidden bg-accent-solid p-6 text-text-on-accent sm:p-8">
+      <div className="relative flex flex-col justify-between gap-6 overflow-hidden bg-panel p-6 text-text-on-panel sm:p-8">
         <NdopTexture corner="top-right" size={200} seed={9} tone="on-accent" strength={0.8} />
-        <span className="relative font-mono text-[11px] font-medium tracking-[0.16em] uppercase opacity-80">
+        <span className="relative font-mono text-[11px] font-medium tracking-[0.16em] text-text-on-panel-muted uppercase">
           Plan gratuit
         </span>
         <span className="relative flex flex-col">
-          <span className="text-[4.5rem] leading-none font-semibold tracking-[-0.04em]">0</span>
+          <span className="text-[4.5rem] leading-none font-[560] tracking-[-0.05em]">0</span>
           <span className="text-headline">FCFA par mois</span>
         </span>
         <NdopStamp motif="etoile" tone="on-accent" className="absolute right-5 bottom-5 size-12 opacity-60" />
@@ -40,7 +40,7 @@ export function PricingTicket({ className }: { className?: string }) {
         <ul className="flex flex-col gap-3">
           {freePlan.map((item) => (
             <li key={item} className="flex items-center gap-3 text-body">
-              <CheckCircleIcon className="size-5 shrink-0 text-accent-text" aria-hidden="true" />
+              <CheckCircleIcon className="size-5 shrink-0 text-decor-strong" aria-hidden="true" />
               {item}
             </li>
           ))}
