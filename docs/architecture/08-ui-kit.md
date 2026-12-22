@@ -101,7 +101,7 @@ Chaque composant interactif enveloppe une primitive Base UI et applique les toke
 | `accordion.tsx` | `Accordion` | Base UI `Accordion` |
 | `island.tsx` | `Island` (notifications flottantes) | Base UI / client |
 | `list.tsx`, `shell.tsx`, `display.tsx`, `spinner.tsx` | `ListGroup`, `ListRow`, `Shell`, `Cell`, `Badge`, `Avatar`, `Progress`, `Meter`, `Spinner` (`<output>`) | HTML + Tailwind / Base UI `Avatar`, `Progress`, `Meter` |
-| `chrome.tsx` | `NavBar`, `TabBar` | HTML + Tailwind + `material-*` |
+| `chrome.tsx` | `NavBar`, `TabBar`, `PhoneFrame` (iPhone 16 Pro à l'échelle ; `viewport={393}` compose l'écran à la taille iOS puis le réduit, largeur par `--phone-w` ; `island`, `statusBarClassName`), `PhoneLens` | HTML + Tailwind + `material-*` |
 | `ndop.tsx` | `NdopTexture`, `NdopJunction`, `NdopArrow`, `NdopEncircle`, `NdopUnderline`, `NdopStamp`, `NdopMotifGlyph` | SVG pur (RSC-safe, mat) |
 | `provider.tsx`, `use-long-press.ts` | `UIProvider` (`useSyncExternalStore` + `tiekmoi:theme`/`tiekmoi:haptics`), `useLongPress` | React 19 + `lib/haptics.ts` |
 
@@ -112,9 +112,9 @@ Chaque composant interactif enveloppe une primitive Base UI et applique les toke
 | Composant | Rendu | Statut | Utilisé par |
 |---|---|---|---|
 | `MarketingShell` (`marketing-shell.tsx`) | RSC | **En place** | `(marketing)/layout.tsx` |
-| `AuthCard` | RSC | Proposé | `(auth)/layout.tsx` |
+| `AuthCard` | RSC | Proposé (aujourd'hui `ComingSoonPage`, `features/waitlist`) | `(auth)/layout.tsx` |
 | `PublicShell` | RSC | Proposé | `b/[slug]/layout.tsx` |
-| `MobileDock` | client | Proposé | Page publique |
+| `MobileDock` (`features/public-page`) | client | **En place** (`primary` : action collée du style Vitrine) | Page publique |
 | `AppShell` (`Sidebar`, `Topbar`) | RSC + îlots client | Proposé | `(dashboard)/app/layout.tsx` |
 | `WorkspaceSwitcher`, `UserMenu` | client | Proposé | `Topbar` |
 | `OpsShell` | RSC | Proposé | `(ops)/admin/layout.tsx` |
@@ -133,6 +133,19 @@ Chaque composant interactif enveloppe une primitive Base UI et applique les toke
 | Espaces | `MemberTable`, `InviteDialog`, `RoleSelect`, `TransferDialog`, `PlanUsage` |
 | Compte | `SessionList` (révocation), `PasswordForm`, `TwoFactorSetup` |
 | Modération | `ReportQueue`, `ReportDetail`, `SuspendDialog`, `AuditTable`, `FlagToggle` |
+
+### 3.4 Déjà construits dans `features/` (à réutiliser)
+
+| Dossier | Ce qu'on y trouve |
+|---|---|
+| `features/public-page/` | `buildPageModel` (liens filtrés RG-12, thème, faits), `PageInfo`, trois styles, `OpenNow`, `StatusRing`, `HoursList`, `GalleryGrid` (4 dispositions et visionneuse), `QrSheet`, vCard, JSON-LD, seuil d'indexation |
+| `features/marketing/` | Landing, illustrations animées, carte du Cameroun, `DeviceCarousel`, `LiveIsland`, `PricingTicket` |
+| `features/seo/` | `ArticlePage` (gabarit de contenu), `HubPage`, `Rich` (**gras** et liens) |
+| `features/tools/` | Outils gratuits, `QrOutput` (QR en PNG et SVG), `payloads.ts` (wa.me, Wi-Fi, vCard) |
+| `features/waitlist/` | `WaitlistForm`, `ComingSoon`, `ComingSoonPage` : tout ce qui n'est pas prêt passe par là |
+
+**Animation** : `InView` pose `data-inview`, les classes `.iv-*` et `.reveal` de `app/globals.css` ne jouent qu'à
+l'écran et s'arrêtent avec `prefers-reduced-motion`.
 
 ## 4. Règles
 

@@ -40,18 +40,18 @@ app/
 ├── (marketing)/                   # site vitrine — 'use cache' (Cached Routes)
 │   ├── layout.tsx                 # en-tête + pied de page vitrine
 │   ├── page.tsx                   # /
-│   ├── tarifs/page.tsx
+│   ├── tarifs/page.tsx                    # EN PLACE : plan gratuit (D-015), Pro en liste d'attente
 │   ├── exemples/page.tsx
-│   ├── outils/[outil]/page.tsx    # générateurs gratuits : QR, lien WhatsApp, carte QR (10)
-│   ├── secteurs/[secteur]/page.tsx  # contenu MDX dans content/secteurs (10)
-│   ├── guides/[slug]/page.tsx     # contenu MDX dans content/guides (10)
-│   ├── comparatifs/[slug]/page.tsx
-│   └── legal/[doc]/page.tsx       # cgu, confidentialite, mentions
+│   ├── outils/{page,[outil]/page}.tsx     # EN PLACE : QR, lien WhatsApp, carte QR (10)
+│   ├── secteurs/{page,[secteur]/page}.tsx # EN PLACE : contenu dans content/secteurs.ts (D-035)
+│   ├── guides/{page,[slug]/page}.tsx      # EN PLACE : contenu dans content/guides.ts
+│   ├── comparatifs/{page,[slug]/page}.tsx # EN PLACE : contenu dans content/comparatifs.ts
+│   └── legal/[doc]/page.tsx               # EN PLACE : confidentialite, mentions, conditions (noindex)
 │
 ├── (auth)/                        # carte centrée, aucune navigation
 │   ├── layout.tsx                 # redirige vers /app si une session existe
-│   ├── connexion/page.tsx
-│   ├── inscription/page.tsx       # Turnstile
+│   ├── connexion/page.tsx         # PROVISOIRE : liste d'attente, puis T-002
+│   ├── inscription/page.tsx       # PROVISOIRE : liste d'attente, puis T-002 (Turnstile)
 │   ├── mot-de-passe-oublie/page.tsx
 │   ├── reinitialiser/page.tsx     # ?token=
 │   ├── verifier-email/page.tsx
@@ -119,6 +119,7 @@ app/
 │   └── audit/page.tsx
 │
 └── api/                           # uniquement ce qui ne peut pas être une Server Action
+    ├── waitlist/route.ts          # EN PLACE : POST, liste d'attente du lancement (RG-20)
     ├── auth/[...all]/route.ts     # handler Better Auth
     ├── e/route.ts                 # beacon d'événements publics (sendBeacon)
     ├── media/route.ts             # upload multipart → contrôle → R2

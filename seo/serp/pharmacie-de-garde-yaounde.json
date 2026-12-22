@@ -1,0 +1,84 @@
+{
+ "keyword": "pharmacie de garde yaoundé",
+ "date": "2026-12-21",
+ "country": "CM",
+ "language": "fr",
+ "device": "desktop",
+ "source": "treg crawl4ai.google.serp.organic (page Google « gg »)",
+ "treg_call_id": "01a2966db49179868be0456fd1ba78aa",
+ "cost_usd": 0.00048,
+ "blocks": [
+  "people_also_ask",
+  "organic",
+  "images",
+  "related_searches"
+ ],
+ "organic": [
+  {
+   "position": 1,
+   "domain": "facebook.com",
+   "url": "https://www.facebook.com/p/Pharmacies-de-Garde-Yaound%C3%A9-100064718764897/?locale=fr_FR",
+   "title": "Pharmacies de Garde (Yaoundé)"
+  },
+  {
+   "position": 2,
+   "domain": "mboapharma.cm",
+   "url": "https://mboapharma.cm/pharmacie-de-garde-2/region-du-centre/",
+   "title": "Pharmacie de Garde Yaoundé Ce Soir – 13 Zones Mfoundi"
+  },
+  {
+   "position": 3,
+   "domain": "e-same.fr",
+   "url": "https://e-same.fr/Home/PharmaciesDeGarde",
+   "title": "Les Pharmacies de garde yaounde"
+  },
+  {
+   "position": 4,
+   "domain": "annuaire-medical.cm",
+   "url": "https://www.annuaire-medical.cm/fr/pharmacies-de-garde",
+   "title": "Pharmacies de garde - Web Server's Default Page"
+  },
+  {
+   "position": 5,
+   "domain": "mboapharma.cm",
+   "url": "https://mboapharma.cm/pharmacie-de-garde-2/region-du-centre/yaounde/",
+   "title": "Yaoundé"
+  },
+  {
+   "position": 6,
+   "domain": "allopharma.online",
+   "url": "https://allopharma.online/pharmacies.html",
+   "title": "Pharmacies de garde à Douala et Yaoundé - AllôPharma"
+  },
+  {
+   "position": 7,
+   "domain": "facebook.com",
+   "url": "https://www.facebook.com/MINSANTE.PageOfficielle/posts/pharmacies-de-garde-yaound%C3%A9-pharmacies-de-garde-du-samedi-342021-8h00-au-dimanch/4484682934880483/",
+   "title": "PHARMACIES DE GARDE YAOUNDÉ ..."
+  },
+  {
+   "position": 8,
+   "domain": "guidesante.cm",
+   "url": "https://guidesante.cm/pharmacies-de-garde/yaounde",
+   "title": "Pharmacies de garde à Yaoundé aujourd'hui - GuideSante.cm"
+  }
+ ],
+ "local_pack": [],
+ "people_also_ask": [
+  "Quelles sont les pharmacies de garde aujourd'hui ?",
+  "Comment trouver la pharmacie de garde proche de chez soi ouverte actuellement ?",
+  "Quel est le salaire moyen d'un pharmacien au Cameroun ?",
+  "Où puis-je trouver une pharmacie de garde à Bafoussam ?"
+ ],
+ "related_searches": [
+  "Pharmacie de Garde Yaoundé BIYEM ASSI ouvert actuellement",
+  "PHARMACIE de Garde (Yaoundé ODZA aujourd hui)",
+  "Pharmacie de garde Yaoundé dimanche",
+  "PHARMACIE de garde Yaoundé SAMEDI ouvert actuellement",
+  "PHARMACIE de Garde Yaoundé ouvert actuellement dans un rayon de 1 6 km",
+  "PHARMACIE de garde Yaoundé 1",
+  "PHARMACIE de garde Yaoundé 4",
+  "Pharmacie de garde yaoundé omnisport"
+ ],
+ "tiekmoi_position": null
+}

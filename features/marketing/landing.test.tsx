@@ -28,9 +28,20 @@ describe("Coquille marketing", () => {
     expect(screen.getByRole("link", { name: "Créer ma page" })).toHaveAttribute("href", "/inscription");
     expect(screen.getByRole("link", { name: "Confidentialité" })).toHaveAttribute("href", "/legal/confidentialite");
     expect(screen.getByRole("link", { name: "Mentions légales" })).toHaveAttribute("href", "/legal/mentions");
-    for (const label of ["Fonctionnement", "Secteurs", "Tarifs", "Questions"]) {
-      expect(screen.getAllByRole("link", { name: label }).length).toBeGreaterThanOrEqual(2);
+    /* En-tête et pied de page : des chemins absolus, valables depuis n'importe quelle page. */
+    for (const [label, href] of [
+      ["Fonctionnement", "/#fonctionnement"],
+      ["Secteurs", "/secteurs"],
+      ["Outils", "/outils"],
+      ["Guides", "/guides"],
+      ["Tarifs", "/tarifs"],
+    ]) {
+      const links = screen.getAllByRole("link", { name: label });
+      expect(links.length).toBeGreaterThanOrEqual(2);
+      for (const link of links) expect(link).toHaveAttribute("href", href);
     }
+    expect(screen.getByRole("link", { name: "Comparatifs" })).toHaveAttribute("href", "/comparatifs");
+    expect(screen.getByRole("link", { name: "Questions" })).toHaveAttribute("href", "/#questions");
   });
 });
 
