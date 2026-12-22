@@ -51,7 +51,7 @@ D-018 dans `.agents/memory/decisions.md`. Lire `seo/README.md` avant de toucher 
    mois les 20 questions de `ai-visibility.md`. Commandes et prix : `./references/treg-calls.md`.
 5. **Mise à jour du cerveau** : `keywords.csv` (colonnes et statuts du README), `serp/`,
    `gap.csv`, `ai-visibility.md`, puis `backlog.md` trié par impact × effort.
-6. **Actions** : appliquer au plus un lot du backlog (corrections de métadonnées, contenus MDX
+6. **Actions** : appliquer au plus un lot du backlog (corrections de métadonnées, contenus `content/*.ts`
    dans `content/`) en suivant `vinext-feature` pour le code. Pas de pages générées en masse
    (10-seo §3).
 7. **Journal** : `seo/runs/AAAA-MM-JJ.md` selon `./references/run-template.md` (appels, coûts,

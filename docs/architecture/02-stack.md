@@ -32,7 +32,7 @@ propriétaire (règle « Ask First » de `AGENTS.md`).
 |---|---|---|---|
 | `ASSETS` | assets | Fichiers statiques | Oui |
 | `IMAGES` | images | Redimensionnement à la volée | Oui |
-| `DB` | d1 | Données métier | Non |
+| `DB` | d1 | Données métier ; aujourd'hui la seule table `waitlist_entry` (D-034) | **Oui** (`tiekmoi-dev-db`, `tiekmoi-db`) |
 | `MEDIA` | r2 | Images envoyées par les clients | Non |
 | `VINEXT_KV_CACHE` | kv | Cache `"use cache"` | Non |
 | `EVENTS` | analyticsEngineDataset | Événements de visite | Non |

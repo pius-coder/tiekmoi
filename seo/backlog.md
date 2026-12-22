@@ -40,9 +40,9 @@ Effort : travail de produit et de contenu. La colonne PR reste vide tant que rie
 
 | Rang | Page | Requête cible | Volume | Difficulté | Requêtes du groupe (volume cumulé) | SERP observée | Impact | Effort | Source | PR |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | `/outils/carte-de-visite-qr` | carte de visite | 720 | 38 | carte de visite professionnelle 260 (KD 37), modèle carte de visite 210 (KD 29), business card 140 (KD 41), carte de visite design 110 → ≈ 1 450 | Faible : Pinterest, Facebook, TikTok, Instagram, Etsy ; aucun outil local | Fort | Moyen | dfs, sst, SERP | |
-| 2 | `/outils/generateur-qr-code` | qr code generator · qr code | 720 · 880 | 50 · n/d | qr code gratuit 110, générateur qr code gratuit 50, créer un qr code 40, générateur qr code 30 → ≈ 1 830 | Forte : QRCode Monkey, Canva, Adobe, QR Code Generator. Titre bilingue (« Générateur de QR code gratuit · QR code generator ») ; angle unique : **QR code suivi** (scans comptés via lien court) | Fort | Moyen | dfs, sst, SERP | |
-| 3 | `/outils/lien-whatsapp` | lien whatsapp | 140 | 14 | whatsapp link 260 (KD 29), qr code whatsapp 40, créer un lien whatsapp 20 → ≈ 460 | Moyenne : FAQ WhatsApp + outils étrangers (respond.io, wassenger, spurnow) ; aucun acteur camerounais. ChatGPT explique `wa.me/237…` sans outil (IA, question 3) | Moyen | Faible | dfs, sst, SERP, IA | |
+| 1 | `/outils/carte-de-visite-qr` | carte de visite | 720 | 38 | carte de visite professionnelle 260 (KD 37), modèle carte de visite 210 (KD 29), business card 140 (KD 41), carte de visite design 110 → ≈ 1 450 | Faible : Pinterest, Facebook, TikTok, Instagram, Etsy ; aucun outil local | Fort | Moyen | dfs, sst, SERP | Livré le 2026-12-22 |
+| 2 | `/outils/generateur-qr-code` | qr code generator · qr code | 720 · 880 | 50 · n/d | qr code gratuit 110, générateur qr code gratuit 50, créer un qr code 40, générateur qr code 30 → ≈ 1 830 | Forte : QRCode Monkey, Canva, Adobe, QR Code Generator. Titre bilingue (« Générateur de QR code gratuit · QR code generator ») ; angle unique : **QR code suivi** (scans comptés via lien court) | Fort | Moyen | dfs, sst, SERP | Livré le 2026-12-22 |
+| 3 | `/outils/lien-whatsapp` | lien whatsapp | 140 | 14 | whatsapp link 260 (KD 29), qr code whatsapp 40, créer un lien whatsapp 20 → ≈ 460 | Moyenne : FAQ WhatsApp + outils étrangers (respond.io, wassenger, spurnow) ; aucun acteur camerounais. ChatGPT explique `wa.me/237…` sans outil (IA, question 3) | Moyen | Faible | dfs, sst, SERP, IA | Livré le 2026-12-22 |
 | opt. | Option du générateur : QR code « avis Google » | qr code avis google | 0 | n/d | qr code pour avis google 0, qr code google maps 10 | — | Faible | Faible | dfs | |
 | opt. | Option du générateur : QR code Wi-Fi | qr code wifi | 10 | n/d | — | — | Faible | Faible | dfs | |
 
@@ -81,7 +81,7 @@ surtout à **convertir** et à être citée par les IA. Ses arguments viennent d
 | 19 | Imprimerie → `/secteurs/imprimerie` | imprimerie | 110 | n/d | 40 (Douala) | Les imprimeurs vendent aussi des cartes de visite : relais pour l'outil n° 1 | dfs, sst |
 | 20 | Pressing → `/secteurs/pressing` | pressing douala | 50 | n/d | 50 | | dfs |
 
-**Pour le lancement (5 secteurs, 10-seo §9)** : restaurant, hôtel, salon de coiffure, salle
+**Livrés le 2026-12-22 (5 secteurs du lancement, 10-seo §9)** : restaurant, hôtel, salon de coiffure, salle
 de sport, institut de beauté. La pharmacie est écartée du lancement : sa demande vise les
 listes de garde, pas les pages de pharmacie (voir le rang 3).
 
@@ -89,10 +89,10 @@ listes de garde, pas les pages de pharmacie (voir le rang 3).
 
 | Rang | Page | Requête cible | Volume | Difficulté | Autres requêtes | Pourquoi | Impact | Effort | Source | PR |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | `/guides/fiche-google-business-profile` | google my business | 22 200 | 37 | google business profile 8 100, google business 1 300 (KD 32), mettre mon entreprise sur google maps 10 | SERP navigationnelle (business.google.com ×4) : viser les questions (« Comment créer Google My Business ? ») et l'AEO (questions 6 et 15). Lien naturel vers l'onboarding : mettre le lien tiekmoi dans la fiche | Fort | Faible | dfs, sst, SERP, IA | |
-| 2 | `/guides/whatsapp-business` | différence entre whatsapp et whatsapp business | n/d | n/d | whatsapp business 33 100 (KD 69, téléchargement), catalogue whatsapp business 10 | Question posée dans la SERP ; la requête principale est un téléchargement (Play Store) que l'on ne vise pas. AEO : questions 11 et 14 | Moyen | Faible | dfs, sst, SERP | |
+| 1 | `/guides/fiche-google-business-profile` | google my business | 22 200 | 37 | google business profile 8 100, google business 1 300 (KD 32), mettre mon entreprise sur google maps 10 | SERP navigationnelle (business.google.com ×4) : viser les questions (« Comment créer Google My Business ? ») et l'AEO (questions 6 et 15). Lien naturel vers l'onboarding : mettre le lien tiekmoi dans la fiche | Fort | Faible | dfs, sst, SERP, IA | Livré le 2026-12-22 |
+| 2 | `/guides/whatsapp-business` | différence entre whatsapp et whatsapp business | n/d | n/d | whatsapp business 33 100 (KD 69, téléchargement), catalogue whatsapp business 10 | Question posée dans la SERP ; la requête principale est un téléchargement (Play Store) que l'on ne vise pas. AEO : questions 11 et 14 | Moyen | Faible | dfs, sst, SERP | Livré le 2026-12-22 |
 | 3 | `/guides/creer-site-web-gratuit-cameroun` | créer un site web gratuit | 110 | n/d | créer un site web 70 (KD 55), site web gratuit 90 (KD 68), site vitrine 40 | La SERP pose la question « Comment puis-je créer un site web au Cameroun ? » ; les constructeurs mondiaux (Wix, SiteW) dominent la requête générale. AEO : questions 9 et 17 | Moyen | Moyen | dfs, sst, SERP | |
-| 4 | `/guides/qr-code-menu-restaurant` | qr code menu restaurant | 10 | n/d | menu digital 10, qr code restaurant 10 | Faible volume, mais soutient le secteur n° 1 et l'AEO (question 8 : ChatGPT cite MenuQreator, Daily Menu, Zeat) | Moyen | Faible | dfs, IA | |
+| 4 | `/guides/qr-code-menu-restaurant` | qr code menu restaurant | 10 | n/d | menu digital 10, qr code restaurant 10 | Faible volume, mais soutient le secteur n° 1 et l'AEO (question 8 : ChatGPT cite MenuQreator, Daily Menu, Zeat) | Moyen | Faible | dfs, IA | Livré le 2026-12-22 |
 | 5 | `/guides/inscrire-son-entreprise-annuaires` | annuaire entreprise cameroun | 10 | 3 | pages jaunes cameroun 70 (KD 3), annuaire cameroun 10 | AEO : question 10 (ChatGPT liste 10 annuaires, pas tiekmoi) | Faible | Faible | dfs, sst, IA | |
 | 6 | `/guides/faire-connaitre-son-commerce` | comment attirer des clients | 20 | n/d | … dans un restaurant 10, … dans sa boutique 10 | AEO : questions 7 et 12 | Faible | Moyen | dfs, IA | |
 | 7 | `/guides/vendre-en-ligne-cameroun` | vendre en ligne au cameroun | n/d | n/d | vente en ligne cameroun 210 (KD 21), boutique en ligne cameroun 50 | La SERP de « vente en ligne cameroun » sert des **acheteurs** (Glotelho, Iziway) : intention commerçant non mesurée | Faible | Moyen | dfs, sst, SERP | |
@@ -103,8 +103,8 @@ Pour le lancement (3 guides) : rangs 1, 2 et 4.
 
 | Rang | Page | Requête cible | Volume | Difficulté | Autres requêtes | Pourquoi | Source | PR |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `/comparatifs/tiekmoi-vs-linktree` | linktree | 880 | n/d | linktree gratuit 10, linktree c'est quoi 10 | Requête surtout de marque, mais les questions affichées (« Linktree est-il gratuit ? », « C'est quoi un Linktree ? ») et l'AEO (question 13) sont accessibles | dfs, SERP | |
-| 2 | `/comparatifs/alternatives-linktree` | alternative linktree | 10 | n/d | beacons ai 110, lien en bio 10, taplink n/d | AEO : question 4 (ChatGPT cite Taplink, Beacons, Selar, Flutterwave ; source citée : un comparatif camerounais sur econuma.com) | dfs, IA | |
+| 1 | `/comparatifs/tiekmoi-vs-linktree` | linktree | 880 | n/d | linktree gratuit 10, linktree c'est quoi 10 | Requête surtout de marque, mais les questions affichées (« Linktree est-il gratuit ? », « C'est quoi un Linktree ? ») et l'AEO (question 13) sont accessibles | dfs, SERP | Livré le 2026-12-22 |
+| 2 | `/comparatifs/alternatives-linktree` | alternative linktree | 10 | n/d | beacons ai 110, lien en bio 10, taplink n/d | AEO : question 4 (ChatGPT cite Taplink, Beacons, Selar, Flutterwave ; source citée : un comparatif camerounais sur econuma.com) | dfs, IA | Livré le 2026-12-22 |
 | 3 | `/comparatifs/carte-nfc-ou-page-tiekmoi` | carte de visite nfc | 10 | n/d | taaply 20 | AEO : question 5 (Taaply cité). Complète l'outil n° 1 | dfs, IA | |
 | opt. | `/comparatifs/fiche-google-et-page-tiekmoi` | — | n/d | n/d | — | Montrer la complémentarité (fiche Google + lien vers la page) ; à mesurer | — | |
 | opt. | `/comparatifs/tiekmoi-ou-annuaire` | — | n/d | n/d | — | Maligah et Go Africa Online captent les requêtes de nom d'entreprise ; à mesurer | gap | |

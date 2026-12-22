@@ -82,20 +82,22 @@ Règles de contenu :
 - **Réponse d'abord** : le premier paragraphe répond à la question ; tableaux et listes pour
   les comparaisons (c'est ce que les moteurs de réponse citent).
 - **Date de mise à jour visible** et contenus rafraîchis quand les positions baissent.
-- Contenus en **MDX** dans `content/` (guides, secteurs, comparatifs), avec en tête le titre,
-  la description, la requête cible et la date. Un agent peut ainsi les écrire dans une PR.
-  vinext détecte MDX via `@mdx-js/rollup` (dépendance à approuver).
+- Contenus en **modules TypeScript typés** dans `content/` (D-035) : titre, description, requête visée,
+  date, réponse, sections, FAQ, liens. Un agent les écrit dans une PR ; la route, le sitemap, `llms.txt`
+  et le JSON-LD suivent. MDX reste possible plus tard (dépendance `@mdx-js/rollup` à approuver).
+- **Chaque chiffre est vérifiable** : un test compare les volumes affichés à `seo/keywords.csv`. Un fait sur un
+  autre produit porte sa date de relevé et n'est écrit qu'après consultation de la source.
 
 ## 4. Fondations techniques (dans l'architecture)
 
 | Élément | Implémentation | Statut |
 |---|---|---|
 | Métadonnées | Metadata API (`app/layout.tsx`, `app/(marketing)/page.tsx`) : `metadataBase` = `SITE_URL`, modèle de titre `%s · tiekMoi`, `alternates.canonical`, Open Graph, Twitter, `app/icon.svg` | **En place (accueil)** |
-| Sitemap | `app/sitemap.ts` (statique pour `/`) ; à étendre en index de sitemaps (contenus MDX + pages clients indexables par lots) | **En place (base)** / **À vérifier** (`generateSitemaps` dans vinext) |
+| Sitemap | `app/sitemap.ts` : accueil, tarifs, index et 13 pages de contenu, depuis `content/index.ts` ; les pages `/b/` indexables s'ajouteront depuis D1 (T-016) | **En place** / À faire (`/b/`) |
 | robots.txt | `app/robots.ts` : autorise `/`, `/b/` ; interdit `/app`, `/admin`, `/api`, `/s/`, `/design` ; déclare le sitemap | **En place** |
 | Robots d'IA | **Tous autorisés** (Q9, D-017), recherche et entraînement, sur tout le site public. `robots.ts` ne les interdit pas. Zone `tiekmoi.com` vérifiée le 2026-12-21 : aucun robot bloqué dans AI Crawl Control > Security, et « Bot Preference Sync » désactivé (aucun ajout Cloudflare en tête du robots.txt, Content Signals non définis) | **Décidé, en place** |
-| `llms.txt` | `app/llms.txt/route.ts` : résumé du produit et liens vers les pages clés. Coût faible, effet non prouvé | Proposé |
-| Données structurées | `features/marketing/json-ld.tsx` (RSC, `<` échappé en `\u003c`) : `Organization`, `WebSite`, `SoftwareApplication` et `FAQPage` (même source `content.ts` que la FAQ affichée, D-030) ; `LocalBusiness` sur `/b/{slug}` à venir | **En place (accueil)** / Proposé (`/b/*`) |
+| `llms.txt` | `app/llms.txt/route.ts` : résumé et liens, tirés des mêmes contenus. Effet non prouvé | **En place** |
+| Données structurées | `features/marketing/json-ld.tsx` (accueil), `lib/seo/structured-data.ts` (`BreadcrumbList`, `Article`, `FAQPage`, plus `WebApplication` pour les outils et `ItemList` pour les index), `features/public-page/json-ld.tsx` (`LocalBusiness`) ; `<` échappé | **En place** |
 | Images de partage | `opengraph-image.tsx` par page client et par contenu | Proposé, **à vérifier** sur Workers |
 | Redirections | `www` → apex (`proxy.ts`), anciens slugs → 301, page supprimée → 410, pas de slash final | Proposé |
 | Vitesse | Polices auto-hébergées (Mona Sans), coquille marketing RSC sans JS ; cache pages publiques (03 §3) et `IMAGES` à activer sur `/b/*`. Cibles : LCP < 2,5 s, CLS < 0,1, INP < 200 ms | **Partiel** |
@@ -156,7 +158,7 @@ flowchart LR
   C --> B["Mise à jour<br/>seo/*.md, *.csv"]
   B --> M["Mesure des runs<br/>précédents (J+28)"]
   M --> P["Backlog priorisé"]
-  P --> A["Agent : corrections<br/>et contenus MDX"]
+  P --> A["Agent : corrections<br/>et contenus"]
   A --> PR["PR seo/AAAA-MM-JJ<br/>+ preview + CI"]
   PR --> H["Revue humaine<br/>merge"]
   H --> D["Déploiement<br/>+ IndexNow"]
@@ -218,6 +220,6 @@ flowchart LR
 |---|---|---|
 | 0. Fondations | Avec le premier sprint | Section 4 entière, propriétés Search Console et Bing, réglage des robots d'IA sur Cloudflare |
 | 1. Recherche | Avant d'écrire le site vitrine | Mots-clés, SERP, écart concurrentiel → choix des outils, secteurs et guides |
-| 2. Lancement | Ouverture | Accueil, tarifs, 3 outils, 5 secteurs, 3 guides, 2 comparatifs ; pages clients indexables |
+| 2. Lancement | Ouverture | Accueil, tarifs, 3 outils, 5 secteurs, 3 guides, 2 comparatifs : **construits le 2026-12-22**, en ligne sur dev ; reste : pages clients indexables (T-016) et mise en production |
 | 3. Boucle | Après 4 à 8 semaines de données Search Console | Boucle hebdomadaire de la section 7 |
 | 4. Annuaires locaux | Quand la densité de pages le justifie | Décision séparée, selon les données |

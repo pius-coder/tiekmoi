@@ -31,3 +31,8 @@ const twMerge = extendTailwindMerge({
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
+
+/** 2900 → « 2 900 » : espace insécable pleine, l'espace fine disparaît en chiffres tabulaires. */
+export function formatCount(value: number) {
+  return value.toLocaleString("fr-FR").replace(/[\u202f\s]/g, "\u00a0");
+}

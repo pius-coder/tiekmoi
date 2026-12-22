@@ -1,5 +1,8 @@
-import { SEARCH_SOURCE, UPDATED } from "./sources";
+import { SEARCH_SOURCE } from "./sources";
 import type { Article } from "./types";
+
+/* Offres des autres outils revérifiées ce jour. */
+const UPDATED = "2026-12-22";
 
 /* Comparatifs du lancement (seo/backlog.md §4 : rangs 1 et 2). Comparaison loyale : on ne
    décrit les autres outils que par ce qui est public et vérifiable, avec la date du relevé. */
@@ -25,14 +28,17 @@ export const comparatifs: Article[] = [
             head: ["", "tiekMoi", "Linktree"],
             rows: [
               ["Pensé pour", "Commerces et services locaux", "Créateurs et marques sur les réseaux"],
-              ["Horaires et « ouvert maintenant »", "Oui, à l'heure de Douala", "Pas de fonction horaires"],
+              ["Horaires et « ouvert maintenant »", "Oui, à l'heure de Douala", "Pas dans la liste de ses offres"],
               ["WhatsApp avec message prêt", "Oui, bouton principal", "Possible par un lien ajouté"],
               ["Itinéraire et carte", "Oui", "Possible par un lien ajouté"],
               ["QR code", "Oui, pour la vitrine et les flyers ; suivi des scans (bientôt)", "Oui, QR code de la page"],
-              ["Prix", "Plan gratuit ; offres à venir en FCFA", "Plan gratuit et offres payantes en dollars"],
-              ["Langue", "Français d'abord", "Interface anglaise d'abord"],
+              [
+                "Prix",
+                "Plan gratuit ; offres à venir en FCFA",
+                "Plan gratuit, puis 7 $, 14 $ ou 30 $ par mois (paiement annuel)",
+              ],
             ],
-            note: "Linktree d'après son site public au 21 décembre 2026 ; vérifiez ses offres sur linktr.ee.",
+            note: "Linktree : page d'offres linktr.ee/s/pricing consultée le 22 décembre 2026. Les prix peuvent changer.",
           },
           {
             type: "demand",
@@ -61,9 +67,20 @@ export const comparatifs: Article[] = [
       },
     ],
     faq: [
-      { question: "C'est quoi un Linktree ?", answer: "Une page qui regroupe plusieurs liens, faite pour être mise dans la bio Instagram ou TikTok." },
-      { question: "Linktree est-il gratuit ?", answer: "Linktree propose un plan gratuit et des offres payantes, facturées en dollars." },
-      { question: "tiekMoi est-il gratuit ?", answer: "Oui : le plan gratuit comprend 3 pages, 250 Mo de photos, 25 liens courts et QR codes et 90 jours de statistiques." },
+      {
+        question: "C'est quoi un Linktree ?",
+        answer: "Une page qui regroupe plusieurs liens, faite pour être mise dans la bio Instagram ou TikTok.",
+      },
+      {
+        question: "Linktree est-il gratuit ?",
+        answer:
+          "Oui, il a un plan gratuit avec des liens simples illimités. Ses offres payantes vont de 7 à 30 dollars par mois en paiement annuel (relevé du 22 décembre 2026).",
+      },
+      {
+        question: "tiekMoi est-il gratuit ?",
+        answer:
+          "Oui : le plan gratuit comprend 3 pages, 250 Mo de photos, 25 liens courts et QR codes et 90 jours de statistiques.",
+      },
     ],
     related: [
       { href: "/comparatifs/alternatives-linktree", label: "Les alternatives à Linktree" },
@@ -90,14 +107,26 @@ export const comparatifs: Article[] = [
             type: "table",
             head: ["Outil", "Ce qu'il fait le mieux", "À savoir"],
             rows: [
-              ["tiekMoi", "La page d'un commerce : horaires, statut ouvert, WhatsApp, itinéraire, QR de vitrine", "Gratuit, en français ; ouverture prochaine"],
-              ["Linktree", "La liste de liens d'une bio", "Plan gratuit, offres en dollars ([comparaison](/comparatifs/tiekmoi-vs-linktree))"],
-              ["Beacons", "Les créateurs : liens, boutique, outils de monétisation", "Orienté créateurs de contenu"],
+              [
+                "tiekMoi",
+                "La page d'un commerce : horaires, statut ouvert, WhatsApp, itinéraire, QR de vitrine",
+                "Gratuit, en français ; ouverture prochaine",
+              ],
+              [
+                "Linktree",
+                "La liste de liens d'une bio",
+                "Plan gratuit, offres en dollars ([comparaison](/comparatifs/tiekmoi-vs-linktree))",
+              ],
+              ["Beacons", "Les créateurs : liens, boutique, emails, kit média", "Orienté créateurs de contenu"],
               ["Carrd", "Un mini-site d'une page, très personnalisable", "Demande plus de mise en page"],
               ["Liens de la bio Instagram", "Plusieurs liens directement dans le profil", "Seulement sur Instagram"],
-              ["Fiche Google Business Profile", "Apparaître dans Google Maps", "Complète une page, ne la remplace pas ([guide](/guides/fiche-google-business-profile))"],
+              [
+                "Fiche Google Business Profile",
+                "Apparaître dans Google Maps",
+                "Complète une page, ne la remplace pas ([guide](/guides/fiche-google-business-profile))",
+              ],
             ],
-            note: "Descriptions d'après les sites publics des outils au 21 décembre 2026.",
+            note: "Vérifié en décembre 2026 sur les pages publiques de ces outils et des comparatifs récents.",
           },
           {
             type: "demand",
@@ -126,8 +155,16 @@ export const comparatifs: Article[] = [
       },
     ],
     faq: [
-      { question: "Existe-t-il une alternative gratuite à Linktree ?", answer: "Oui : tiekMoi aura un plan gratuit, Linktree et Beacons ont aussi le leur, et Instagram permet plusieurs liens dans la bio." },
-      { question: "Quelle alternative pour un restaurant ?", answer: "Une page avec menu en photos, horaires, WhatsApp et itinéraire, plus une fiche Google : voir la [page restaurant](/secteurs/restaurant)." },
+      {
+        question: "Existe-t-il une alternative gratuite à Linktree ?",
+        answer:
+          "Oui : tiekMoi aura un plan gratuit, Linktree et Beacons ont aussi le leur, et Instagram permet plusieurs liens dans la bio.",
+      },
+      {
+        question: "Quelle alternative pour un restaurant ?",
+        answer:
+          "Une page avec menu en photos, horaires, WhatsApp et itinéraire, plus une fiche Google : voir la [page restaurant](/secteurs/restaurant).",
+      },
     ],
     related: [
       { href: "/comparatifs/tiekmoi-vs-linktree", label: "tiekMoi ou Linktree ?" },

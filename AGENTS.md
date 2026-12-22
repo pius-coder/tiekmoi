@@ -35,5 +35,7 @@
 - `app/AGENTS.md` — App Router, RSC, SEO routes, and Worker route rules.
 - `components/ui/AGENTS.md` — UI Kit (Base UI, Ndop, iOS shapes, React 19/oxlint, Vitest) rules.
 - `.agents/memory/decisions.md` — Durable cross-session decisions and bug-prevention log.
+- `docs/tasks/` — Ordered SaaS todo (`README.md`, one `T-NNN.md` per PR) and the SaaS agent brief; update a sheet's status in the PR that ships it.
+- `content/` — Typed SEO/legal content modules; every search volume must match `seo/keywords.csv` (tested), every fact about another product is dated and checked at its source.
 - `docs/architecture/` — Target architecture (routes, roles, MERISE, UML, KPIs, UI kit, CI/CD, SEO); read the relevant doc before any feature.
 - `.agents/skills/*/SKILL.md` — Task playbooks auto-invoked by description match; always use a matching skill instead of improvising.

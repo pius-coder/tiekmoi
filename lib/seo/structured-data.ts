@@ -44,7 +44,7 @@ export function faqJsonLd(faq: { question: string; answer: string }[]) {
     mainEntity: faq.map((item) => ({
       "@type": "Question",
       name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer.replace(/\*\*|\[|\]\([^)]*\)/g, "") },
+      acceptedAnswer: { "@type": "Answer", text: plainText(item.answer) },
     })),
   };
 }

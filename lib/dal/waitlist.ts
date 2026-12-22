@@ -22,12 +22,14 @@ export interface WaitlistEntryInput {
 export type WaitlistParseError = "format" | "email" | "consent" | "source";
 
 export type WaitlistParseResult =
-  | { ok: true; bot: boolean; value: WaitlistEntryInput }
-  | { ok: false; error: WaitlistParseError };
+  { ok: true; bot: boolean; value: WaitlistEntryInput } | { ok: false; error: WaitlistParseError };
 
 function cleanText(raw: unknown, max: number): string | undefined {
   if (typeof raw !== "string") return undefined;
-  const text = raw.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim();
+  const text = raw
+    .replace(/\p{Cc}/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
   return text ? text.slice(0, max) : undefined;
 }
 

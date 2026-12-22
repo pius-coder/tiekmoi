@@ -37,4 +37,5 @@ bun run start        # aperçu local du Worker
 Lire [`AGENTS.md`](AGENTS.md), les règles locales ([`app/AGENTS.md`](app/AGENTS.md),
 [`components/ui/AGENTS.md`](components/ui/AGENTS.md)), puis
 [`.agents/memory/decisions.md`](.agents/memory/decisions.md), et enfin le document de
-`docs/architecture/` qui concerne la tâche.
+`docs/architecture/` qui concerne la tâche. La todo et le brief de l'agent SaaS sont dans
+[`docs/tasks/`](docs/tasks/README.md).

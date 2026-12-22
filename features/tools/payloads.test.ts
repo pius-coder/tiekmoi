@@ -14,7 +14,9 @@ describe("Outils gratuits : ce qui est encodé", () => {
   });
 
   it("encode un réseau Wi-Fi au format WIFI: en échappant les caractères spéciaux", () => {
-    expect(wifiPayload({ ssid: "Maquis; Chez Awa", password: 'p:ss"1' })).toBe('WIFI:T:WPA;S:Maquis\\; Chez Awa;P:p\\:ss\\"1;;');
+    expect(wifiPayload({ ssid: "Maquis; Chez Awa", password: 'p:ss"1' })).toBe(
+      'WIFI:T:WPA;S:Maquis\\; Chez Awa;P:p\\:ss\\"1;;',
+    );
     expect(wifiPayload({ ssid: "Ouvert" })).toBe("WIFI:T:nopass;S:Ouvert;;");
     expect(wifiPayload({ ssid: " " })).toBe("");
   });

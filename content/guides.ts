@@ -1,5 +1,8 @@
-import { SEARCH_SOURCE, UPDATED } from "./sources";
+import { SEARCH_SOURCE } from "./sources";
 import type { Article } from "./types";
+
+/* Faits (validation Google, fonctions WhatsApp Business) revérifiés ce jour. */
+const UPDATED = "2026-12-22";
 
 /* Guides du lancement (seo/backlog.md §3 : rangs 1, 2 et 4). */
 
@@ -41,13 +44,34 @@ export const guides: Article[] = [
           {
             type: "steps",
             items: [
-              { title: "Ouvrir Google Business Profile", text: "Allez sur [google.com/business](https://www.google.com/business/) et connectez-vous avec un compte Google (créez-en un si besoin)." },
-              { title: "Nommer le commerce", text: "Saisissez le **nom exact**, celui de votre enseigne, sans ajouter de ville ni de mots-clés." },
-              { title: "Choisir la catégorie principale", text: "La plus précise possible : « Restaurant camerounais » plutôt que « Restaurant »." },
-              { title: "Indiquer l'adresse ou la zone", text: "Placez le repère sur la carte au bon endroit. Si vous vous déplacez chez les clients, choisissez une **zone desservie** : l'adresse peut alors rester masquée." },
-              { title: "Ajouter téléphone et site", text: "Votre numéro, et en site web le lien de votre page tiekMoi ou votre [lien WhatsApp](/outils/lien-whatsapp)." },
-              { title: "Valider la fiche", text: "Google propose une méthode selon le cas : appel ou SMS, email, vidéo du lieu, parfois courrier. La validation peut prendre de quelques minutes à plusieurs jours." },
-              { title: "Compléter", text: "Horaires (y compris jours fériés), photos de la façade et de l'intérieur, description, puis répondez aux avis." },
+              {
+                title: "Ouvrir Google Business Profile",
+                text: "Allez sur [google.com/business](https://www.google.com/business/) et connectez-vous avec un compte Google (créez-en un si besoin).",
+              },
+              {
+                title: "Nommer le commerce",
+                text: "Saisissez le **nom exact**, celui de votre enseigne, sans ajouter de ville ni de mots-clés.",
+              },
+              {
+                title: "Choisir la catégorie principale",
+                text: "La plus précise possible : « Restaurant camerounais » plutôt que « Restaurant ».",
+              },
+              {
+                title: "Indiquer l'adresse ou la zone",
+                text: "Placez le repère sur la carte au bon endroit. Si vous vous déplacez chez les clients, choisissez une **zone desservie** : l'adresse peut alors rester masquée.",
+              },
+              {
+                title: "Ajouter téléphone et site",
+                text: "Votre numéro, et en site web le lien de votre page tiekMoi ou votre [lien WhatsApp](/outils/lien-whatsapp).",
+              },
+              {
+                title: "Valider la fiche",
+                text: "Google choisit la méthode : appel ou SMS, email, vidéo du lieu, appel vidéo ou courrier. Comptez de quelques minutes (appel, email) à une ou deux semaines (vidéo examinée, courrier). Pour la vidéo, filmez au moins 30 secondes : l'enseigne, la rue, l'intérieur.",
+              },
+              {
+                title: "Compléter",
+                text: "Horaires (y compris jours fériés), photos de la façade et de l'intérieur, description, puis répondez aux avis.",
+              },
             ],
           },
         ],
@@ -79,7 +103,10 @@ export const guides: Article[] = [
       },
     ],
     faq: [
-      { question: "La fiche Google Business Profile est-elle gratuite ?", answer: "Oui, la création et la gestion de la fiche sont gratuites." },
+      {
+        question: "La fiche Google Business Profile est-elle gratuite ?",
+        answer: "Oui, la création et la gestion de la fiche sont gratuites.",
+      },
       {
         question: "Google My Business et Google Business Profile, c'est pareil ?",
         answer: "Oui. Google a renommé Google My Business en Google Business Profile en 2021 ; le produit est le même.",
@@ -90,7 +117,8 @@ export const guides: Article[] = [
       },
       {
         question: "Combien de temps prend la validation ?",
-        answer: "Selon la méthode proposée par Google, de quelques minutes (appel, SMS, email) à plusieurs jours (vidéo examinée, courrier).",
+        answer:
+          "Selon la méthode choisie par Google : de quelques minutes (appel, SMS, email) à une ou deux semaines (vidéo examinée, courrier).",
       },
     ],
     related: [
@@ -126,7 +154,7 @@ export const guides: Article[] = [
               ["Étiquettes de clients", "Non", "Oui"],
               ["Lien wa.me et QR code", "Oui", "Oui"],
             ],
-            note: "Fonctions de l'application WhatsApp Business relevées le 21 décembre 2026 ; Meta les fait évoluer.",
+            note: "Vérifié en décembre 2026. Meta fait évoluer ses applications.",
           },
           {
             type: "demand",
@@ -145,10 +173,22 @@ export const guides: Article[] = [
           {
             type: "steps",
             items: [
-              { title: "Sauvegardez", text: "Dans WhatsApp, faites une sauvegarde des discussions (Réglages, Discussions, Sauvegarde)." },
-              { title: "Installez WhatsApp Business", text: "Depuis le Play Store ou l'App Store, puis indiquez le même numéro." },
-              { title: "Acceptez le transfert", text: "L'appli propose de reprendre le numéro et l'historique. Un même numéro ne peut pas être actif sur les deux applis en même temps." },
-              { title: "Remplissez le profil", text: "Adresse, horaires, catégorie, description et lien de votre page." },
+              {
+                title: "Sauvegardez",
+                text: "Dans WhatsApp, faites une sauvegarde des discussions (Réglages, Discussions, Sauvegarde).",
+              },
+              {
+                title: "Installez WhatsApp Business",
+                text: "Depuis le Play Store ou l'App Store, puis indiquez le même numéro.",
+              },
+              {
+                title: "Acceptez le transfert",
+                text: "L'appli propose de reprendre le numéro et l'historique. Un même numéro ne peut pas être actif sur les deux applis en même temps.",
+              },
+              {
+                title: "Remplissez le profil",
+                text: "Adresse, horaires, catégorie, description et lien de votre page.",
+              },
             ],
           },
         ],
@@ -175,10 +215,14 @@ export const guides: Article[] = [
       },
     ],
     faq: [
-      { question: "WhatsApp Business est-il payant ?", answer: "Non, l'application est gratuite. Seule la plateforme (API) pour les grandes intégrations est payante." },
+      {
+        question: "WhatsApp Business est-il payant ?",
+        answer: "Non, l'application est gratuite. Seule la plateforme (API) pour les grandes intégrations est payante.",
+      },
       {
         question: "Puis-je garder mon numéro ?",
-        answer: "Oui, WhatsApp Business reprend votre numéro et vos discussions. Il n'est plus actif dans WhatsApp ensuite.",
+        answer:
+          "Oui, WhatsApp Business reprend votre numéro et vos discussions. Il n'est plus actif dans WhatsApp ensuite.",
       },
       {
         question: "Peut-on utiliser WhatsApp Business sur ordinateur ?",
@@ -209,10 +253,22 @@ export const guides: Article[] = [
           {
             type: "steps",
             items: [
-              { title: "Mettre le menu en ligne", text: "Photos nettes des plats et des prix, ou un PDF de moins de 1 Mo : vos clients sont souvent en 3G." },
-              { title: "Choisir une adresse stable", text: "Votre page tiekMoi ou votre site. Évitez un lien temporaire de stockage qui peut changer." },
-              { title: "Créer le QR code", text: "Avec un [générateur sans expiration](/outils/generateur-qr-code) : il écrit l'adresse dans le QR, sans service intermédiaire." },
-              { title: "Imprimer et tester", text: "3 cm minimum sur un chevalet, sombre sur fond clair, marge blanche. Testez avec un Android et un iPhone." },
+              {
+                title: "Mettre le menu en ligne",
+                text: "Photos nettes des plats et des prix, ou un PDF de moins de 1 Mo : vos clients sont souvent en 3G.",
+              },
+              {
+                title: "Choisir une adresse stable",
+                text: "Votre page tiekMoi ou votre site. Évitez un lien temporaire de stockage qui peut changer.",
+              },
+              {
+                title: "Créer le QR code",
+                text: "Avec un [générateur sans expiration](/outils/generateur-qr-code) : il écrit l'adresse dans le QR, sans service intermédiaire.",
+              },
+              {
+                title: "Imprimer et tester",
+                text: "3 cm minimum sur un chevalet, sombre sur fond clair, marge blanche. Testez avec un Android et un iPhone.",
+              },
               { title: "Le poser partout", text: "Tables, comptoir, vitrine, sacs et cartes de livraison." },
             ],
           },
@@ -254,8 +310,15 @@ export const guides: Article[] = [
       },
     ],
     faq: [
-      { question: "Un QR code de menu est-il payant ?", answer: "Non. Un QR code statique est gratuit et ne périme pas ; seul l'hébergement du menu peut coûter, et une page tiekMoi sera gratuite." },
-      { question: "Faut-il une appli pour scanner ?", answer: "Non. L'appareil photo des téléphones Android et iPhone récents lit les QR codes." },
+      {
+        question: "Un QR code de menu est-il payant ?",
+        answer:
+          "Non. Un QR code statique est gratuit et ne périme pas ; seul l'hébergement du menu peut coûter, et une page tiekMoi sera gratuite.",
+      },
+      {
+        question: "Faut-il une appli pour scanner ?",
+        answer: "Non. L'appareil photo des téléphones Android et iPhone récents lit les QR codes.",
+      },
     ],
     related: [
       { href: "/outils/generateur-qr-code", label: "Générateur de QR code" },

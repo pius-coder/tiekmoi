@@ -14,9 +14,18 @@ const qrSteps: Section = {
     {
       type: "steps",
       items: [
-        { title: "Créez la page depuis votre téléphone", text: "Nom, photos, horaires, numéro WhatsApp et adresse : quelques minutes." },
-        { title: "Imprimez le QR code", text: "En PNG ou en SVG, pour la vitrine, le comptoir, les flyers et les cartes." },
-        { title: "Mettez le lien partout", text: "Fiche Google, bio Instagram et TikTok, statuts WhatsApp : la même page, partout." },
+        {
+          title: "Créez la page depuis votre téléphone",
+          text: "Nom, photos, horaires, numéro WhatsApp et adresse : quelques minutes.",
+        },
+        {
+          title: "Imprimez le QR code",
+          text: "En PNG ou en SVG, pour la vitrine, le comptoir, les flyers et les cartes.",
+        },
+        {
+          title: "Mettez le lien partout",
+          text: "Fiche Google, bio Instagram et TikTok, statuts WhatsApp : la même page, partout.",
+        },
       ],
     },
   ],
@@ -94,7 +103,8 @@ export const secteurs: Article[] = [
     faq: [
       {
         question: "Puis-je mettre mon menu sur la page ?",
-        answer: "Oui, en photos dans la galerie, et par un lien vers votre menu s'il est déjà en ligne. Un menu avec prix, saisi plat par plat, n'est pas encore disponible.",
+        answer:
+          "Oui, en photos dans la galerie, et par un lien vers votre menu s'il est déjà en ligne. Un menu avec prix, saisi plat par plat, n'est pas encore disponible.",
       },
       {
         question: "Les clients peuvent-ils réserver ?",
@@ -102,7 +112,8 @@ export const secteurs: Article[] = [
       },
       {
         question: "Faut-il un QR code par table ?",
-        answer: "Un seul QR code suffit pour toutes les tables. Pour savoir ce qui attire, utilisez un QR différent pour la vitrine et les flyers.",
+        answer:
+          "Un seul QR code suffit pour toutes les tables. Pour savoir ce qui attire, utilisez un QR différent pour la vitrine et les flyers.",
       },
     ],
     related: [
@@ -169,7 +180,8 @@ export const secteurs: Article[] = [
     faq: [
       {
         question: "Les clients peuvent-ils réserver en ligne ?",
-        answer: "La page envoie la demande sur WhatsApp, avec un message prêt. Si vous avez déjà un moteur de réservation, mettez son lien en bouton principal.",
+        answer:
+          "La page envoie la demande sur WhatsApp, avec un message prêt. Si vous avez déjà un moteur de réservation, mettez son lien en bouton principal.",
       },
       {
         question: "Puis-je afficher mes tarifs ?",
@@ -246,7 +258,8 @@ export const secteurs: Article[] = [
       },
       {
         question: "Faut-il quitter Instagram ?",
-        answer: "Non. La page relie vos réseaux ; mettez son lien dans votre bio pour donner aux clientes les horaires et le rendez-vous.",
+        answer:
+          "Non. La page relie vos réseaux ; mettez son lien dans votre bio pour donner aux clientes les horaires et le rendez-vous.",
       },
     ],
     related: [
@@ -361,7 +374,8 @@ export const secteurs: Article[] = [
     faq: [
       {
         question: "Puis-je mettre ma carte de fidélité avec le QR code ?",
-        answer: "Oui : imprimez le QR code de votre page au dos, la cliente retrouve vos horaires et vous écrit en un scan.",
+        answer:
+          "Oui : imprimez le QR code de votre page au dos, la cliente retrouve vos horaires et vous écrit en un scan.",
       },
     ],
     related: [

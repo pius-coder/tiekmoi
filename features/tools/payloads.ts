@@ -58,7 +58,12 @@ export function vcardPayload(card: BusinessCard): string {
   if (!name) return "";
   const parts = name.split(/\s+/);
   const family = parts.length > 1 ? parts.slice(1).join(" ") : "";
-  const lines = ["BEGIN:VCARD", "VERSION:3.0", `N:${escapeVCard(family)};${escapeVCard(parts[0])};;;`, `FN:${escapeVCard(name)}`];
+  const lines = [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    `N:${escapeVCard(family)};${escapeVCard(parts[0])};;;`,
+    `FN:${escapeVCard(name)}`,
+  ];
   if (card.company?.trim()) lines.push(`ORG:${escapeVCard(card.company.trim())}`);
   if (card.title?.trim()) lines.push(`TITLE:${escapeVCard(card.title.trim())}`);
   const phone = card.phone ? normalizePhone(card.phone) : "";

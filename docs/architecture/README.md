@@ -1,9 +1,10 @@
 # Dossier d'architecture tiekMoi
 
-- Version : **v0.3**, 2026-12-21 (CI/CD `dev` → `main`, UI Kit Ndop + tests, page d'accueil et fondations SEO en ligne)
+- Version : **v0.4**, 2026-12-22 (landing v2, trois styles de page publique, pages SEO, outils gratuits, liste d'attente D1)
 - Avancement réel :
-  - **En production** (`dev.tiekmoi.com` et `tiekmoi.com`) : pipeline CI/CD GitHub Actions + Cloudflare Workers, UI Kit Ndop (Base UI, tokens OKLCH mesurés, 65 tests Vitest, catalogue `/design`), page d'accueil vitrine (`/`), `robots.txt`, `sitemap.xml`, JSON-LD et `icon.svg`.
-  - **Architecture cible restante** : base D1 + Drizzle, Better Auth, stockage R2, espace client `(dashboard)/app`, pages clients `/b/{slug}`, liens courts `/s/{code}`, analytics et console `(ops)/admin`.
+  - **En place** : CI/CD GitHub Actions et Cloudflare Workers ; UI Kit Ndop et catalogue `/design` ; landing ; `/b/{slug}` en trois styles **sur données de démonstration** ; 3 outils gratuits, 5 pages secteur, 3 guides, 2 comparatifs, tarifs et pages légales ; `robots.txt`, `sitemap.xml`, `llms.txt`, JSON-LD ; première table D1 (`waitlist_entry`) et `POST /api/waitlist`.
+  - **Provisoire** : `/inscription` et `/connexion` affichent « Disponible bientôt » et la liste d'attente.
+  - **Reste à construire** : la logique métier (Drizzle, Better Auth, DAL, espace client, R2, liens courts, analytics) et la console admin. La todo est dans [`../tasks/README.md`](../tasks/README.md).
 - Base de départ : l'audit de Sociolink (`pius-coder/sociolink`), dont tiekMoi reprend le
   produit et corrige les défauts.
 - Référence de conventions : le playground App Router de vinext
@@ -36,6 +37,7 @@ Chaque choix porte l'un de ces statuts :
 | 10 | [10-seo.md](10-seo.md) | SEO et AEO : surfaces, fondations techniques, boucle IA fondée sur les données |
 
 Ordre de lecture pour un agent : 01 → 02 → 03 → 04, puis le document du chantier en cours.
+Les tâches et leur ordre : [`../tasks/README.md`](../tasks/README.md).
 
 ## Questions tranchées (2026-12-21)
 
@@ -54,7 +56,8 @@ Ordre de lecture pour un agent : 01 → 02 → 03 → 04, puis le document du ch
 
 ## Questions ouvertes
 
-Aucune au 2026-12-21.
+Aucune au 2026-12-22. Deux éléments attendent le propriétaire avant la production : l'identité de
+l'éditeur (mentions légales) et la boîte `contact@tiekmoi.com` (D-036).
 
 ## Glossaire
 

@@ -19,7 +19,7 @@ import { QrOutput } from "./qr-output";
  * visite QR. Tout se calcule dans le navigateur ; rien n'est envoyé ni enregistré.
  */
 
-const panel = "flex flex-col gap-4 rounded-[24px] bg-bg-surface p-5 shadow-(--shadow-border) sm:p-6";
+const panel = "flex min-w-0 flex-col gap-4 rounded-[24px] bg-bg-surface p-5 shadow-(--shadow-border) sm:p-6";
 
 function CopyButton({ value, label = "Copier le lien" }: { value: string; label?: string }) {
   const [copied, setCopied] = React.useState(false);
@@ -45,15 +45,7 @@ function CopyButton({ value, label = "Copier le lien" }: { value: string; label?
   );
 }
 
-function Labeled({
-  label,
-  hint,
-  children,
-}: {
-  label: string;
-  hint?: string;
-  children: React.ReactNode;
-}) {
+function Labeled({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
     <Field className="flex flex-col gap-1.5">
       <FieldLabel>{label}</FieldLabel>
@@ -72,9 +64,9 @@ export function WhatsappLinkTool() {
   const link = whatsappLink(phone, message, country);
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
       <div className={panel}>
-        <div className="grid grid-cols-[6.5rem_1fr] gap-3">
+        <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3">
           <Labeled label="Indicatif">
             <TextField
               value={country}
@@ -96,7 +88,10 @@ export function WhatsappLinkTool() {
             />
           </Labeled>
         </div>
-        <Labeled label="Message prêt (facultatif)" hint="Il s'affiche déjà écrit quand le client ouvre la conversation.">
+        <Labeled
+          label="Message prêt (facultatif)"
+          hint="Il s'affiche déjà écrit quand le client ouvre la conversation."
+        >
           <TextArea value={message} onChange={(event) => setMessage(event.target.value)} minRows={2} maxRows={5} />
         </Labeled>
         <output
@@ -156,7 +151,7 @@ export function QrCodeTool() {
           : whatsappLink(phone);
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
       <div className={panel}>
         <Segmented<QrKind>
           aria-label="Type de QR code"
@@ -171,7 +166,13 @@ export function QrCodeTool() {
         />
         {kind === "lien" ? (
           <Labeled label="Adresse du lien" hint="Votre page, votre menu, votre fiche Google…">
-            <TextField value={url} onValueChange={setUrl} type="url" inputMode="url" placeholder="tiekmoi.com/b/votre-commerce" />
+            <TextField
+              value={url}
+              onValueChange={setUrl}
+              type="url"
+              inputMode="url"
+              placeholder="tiekmoi.com/b/votre-commerce"
+            />
           </Labeled>
         ) : null}
         {kind === "texte" ? (
@@ -186,7 +187,7 @@ export function QrCodeTool() {
           </Labeled>
         ) : null}
         {kind === "wifi" ? (
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Labeled label="Nom du réseau">
               <TextField value={ssid} onValueChange={setSsid} placeholder="Maquis-Chez-Awa" autoComplete="off" />
             </Labeled>
@@ -266,32 +267,71 @@ export function BusinessCardTool() {
   };
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
       <div className={panel}>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Labeled label="Nom et prénom">
             <TextField value={card.name} onValueChange={set("name")} autoComplete="name" placeholder="Awa Ndongo" />
           </Labeled>
           <Labeled label="Fonction">
-            <TextField value={card.title} onValueChange={set("title")} autoComplete="organization-title" placeholder="Gérante" />
+            <TextField
+              value={card.title}
+              onValueChange={set("title")}
+              autoComplete="organization-title"
+              placeholder="Gérante"
+            />
           </Labeled>
           <Labeled label="Entreprise">
-            <TextField value={card.company} onValueChange={set("company")} autoComplete="organization" placeholder="Pâtisserie Saint-Michel" />
+            <TextField
+              value={card.company}
+              onValueChange={set("company")}
+              autoComplete="organization"
+              placeholder="Pâtisserie Saint-Michel"
+            />
           </Labeled>
           <Labeled label="Ville">
-            <TextField value={card.city} onValueChange={set("city")} autoComplete="address-level2" placeholder="Douala" />
+            <TextField
+              value={card.city}
+              onValueChange={set("city")}
+              autoComplete="address-level2"
+              placeholder="Douala"
+            />
           </Labeled>
           <Labeled label="Téléphone">
-            <TextField value={card.phone} onValueChange={set("phone")} type="tel" inputMode="tel" placeholder="6 99 12 34 56" />
+            <TextField
+              value={card.phone}
+              onValueChange={set("phone")}
+              type="tel"
+              inputMode="tel"
+              placeholder="6 99 12 34 56"
+            />
           </Labeled>
           <Labeled label="WhatsApp">
-            <TextField value={card.whatsapp} onValueChange={set("whatsapp")} type="tel" inputMode="tel" placeholder="Le même ou un autre" />
+            <TextField
+              value={card.whatsapp}
+              onValueChange={set("whatsapp")}
+              type="tel"
+              inputMode="tel"
+              placeholder="Le même ou un autre"
+            />
           </Labeled>
           <Labeled label="Email">
-            <TextField value={card.email} onValueChange={set("email")} type="email" inputMode="email" autoComplete="email" />
+            <TextField
+              value={card.email}
+              onValueChange={set("email")}
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+            />
           </Labeled>
           <Labeled label="Site ou page">
-            <TextField value={card.website} onValueChange={set("website")} type="url" inputMode="url" placeholder="tiekmoi.com/b/…" />
+            <TextField
+              value={card.website}
+              onValueChange={set("website")}
+              type="url"
+              inputMode="url"
+              placeholder="tiekmoi.com/b/…"
+            />
           </Labeled>
         </div>
         <Button variant="surface" size="lg" disabled={!vcard} onClick={downloadVcf}>
@@ -314,7 +354,11 @@ export function BusinessCardTool() {
             </div>
           </div>
         </div>
-        <QrOutput value={vcard} fileName="carte-de-visite-qr" emptyLabel="Saisissez au moins votre nom : le QR code apparaît ici." />
+        <QrOutput
+          value={vcard}
+          fileName="carte-de-visite-qr"
+          emptyLabel="Saisissez au moins votre nom : le QR code apparaît ici."
+        />
       </div>
     </div>
   );

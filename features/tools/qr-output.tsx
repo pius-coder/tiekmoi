@@ -63,7 +63,9 @@ export function QrOutput({
   const download = (kind: "png" | "svg") => {
     if (!output) return;
     const href =
-      kind === "png" ? output.png : URL.createObjectURL(new Blob([output.svg], { type: "image/svg+xml;charset=utf-8" }));
+      kind === "png"
+        ? output.png
+        : URL.createObjectURL(new Blob([output.svg], { type: "image/svg+xml;charset=utf-8" }));
     const link = document.createElement("a");
     link.href = href;
     link.download = `${fileName}.${kind}`;

@@ -6,7 +6,7 @@ import { SITE_URL } from "@/features/marketing/content";
 import { JsonLd } from "@/features/marketing/json-ld";
 import { WaitlistForm } from "@/features/waitlist/waitlist-form";
 import { articleJsonLd, breadcrumbJsonLd, type Crumb, faqJsonLd, plainText } from "@/lib/seo/structured-data";
-import { cn } from "@/lib/utils";
+import { cn, formatCount } from "@/lib/utils";
 
 /*
  * Gabarit des pages de contenu (secteurs, guides, comparatifs, outils, légal). Règles de
@@ -144,7 +144,7 @@ function BlockView({ block }: { block: Block }) {
                   <span className="relative font-mono text-[11px] text-text-tertiary">KD {row.difficulty}</span>
                 ) : null}
                 <span className="relative min-w-14 text-end text-headline tabular">
-                  {row.volume.toLocaleString("fr-FR")}
+                  {formatCount(row.volume)}
                 </span>
               </li>
             ))}
@@ -161,10 +161,13 @@ export function ArticlePage({
   crumbs,
   motif = "losange",
   tool,
+  extraGraph = [],
 }: {
   article: Article;
   crumbs: Crumb[];
   motif?: NdopMotif;
+  /** Nœuds schema.org en plus (WebApplication pour un outil). */
+  extraGraph?: object[];
   /** Outil interactif placé juste après la réponse (pages /outils). */
   tool?: React.ReactNode;
 }) {
@@ -173,12 +176,13 @@ export function ArticlePage({
     breadcrumbJsonLd(SITE_URL, crumbs),
     articleJsonLd(SITE_URL, { title: article.title, description: article.description, path, updated: article.updated }),
     ...(article.faq?.length ? [faqJsonLd(article.faq.map((item) => ({ ...item, answer: plainText(item.answer) })))] : []),
+    ...extraGraph,
   ];
   return (
     <main className="relative isolate overflow-x-clip">
       <JsonLd data={{ "@context": "https://schema.org", "@graph": graph }} />
-      <NdopTexture corner="top-right" size={420} seed={article.slug.length + 3} strength={0.6} className="-z-10" />
-      <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 pt-8 pb-20 sm:px-6 lg:grid-cols-[minmax(0,1fr)_15rem] lg:pt-12">
+      <NdopTexture corner="top-right" size={300} seed={article.slug.length + 3} strength={0.45} className="-z-10" />
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 px-4 pt-8 pb-20 sm:px-6 lg:grid-cols-[minmax(0,1fr)_15rem] lg:pt-12">
         <article className="flex min-w-0 flex-col gap-10">
           <header className="flex max-w-3xl flex-col gap-4">
             <nav aria-label="Fil d'Ariane">
@@ -236,6 +240,21 @@ export function ArticlePage({
               </Accordion>
             </section>
           ) : null}
+          {article.related?.length ? (
+            <nav aria-label="À lire aussi" className="flex flex-col gap-2 lg:hidden">
+              <h2 className="text-title-3">À lire aussi</h2>
+              <ul className="flex flex-col overflow-hidden rounded-[20px] bg-bg-surface shadow-(--shadow-border)">
+                {article.related.map((link) => (
+                  <li key={link.href} className="border-b border-border-separator last:border-b-0">
+                    <a href={link.href} className="flex min-h-12 items-center justify-between gap-3 px-4 text-callout">
+                      {link.label}
+                      <AltArrowRightIcon aria-hidden="true" className="size-4 text-text-tertiary" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : null}
           {article.cta !== "none" ? (
             <section aria-labelledby="attente-titre" className="flex max-w-3xl flex-col gap-4">
               <div className="flex flex-col gap-2">
@@ -267,7 +286,7 @@ export function ArticlePage({
               ) : null}
             </nav>
             {article.related?.length ? (
-              <nav aria-label="À lire aussi" className="flex flex-col gap-2">
+              <nav aria-label="Pages liées" className="flex flex-col gap-2">
                 <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-text-tertiary uppercase">
                   À lire aussi
                 </p>

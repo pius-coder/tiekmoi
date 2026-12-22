@@ -40,9 +40,18 @@ export const outils: Article[] = [
           {
             type: "steps",
             items: [
-              { title: "Saisissez vos coordonnées", text: "Nom, fonction, entreprise, téléphone, WhatsApp, email, site ou page tiekMoi. Seul le nom est obligatoire." },
-              { title: "Téléchargez le QR code", text: "En **SVG** pour l'imprimeur (net à toutes les tailles) ou en **PNG** pour un fichier rapide. Le contact .vcf peut aussi s'envoyer par WhatsApp." },
-              { title: "Faites-le imprimer", text: "Au moins **2,5 cm de côté** sur la carte, en sombre sur fond clair, avec une marge blanche autour. Testez avec deux téléphones avant de lancer l'impression." },
+              {
+                title: "Saisissez vos coordonnées",
+                text: "Nom, fonction, entreprise, téléphone, WhatsApp, email, site ou page tiekMoi. Seul le nom est obligatoire.",
+              },
+              {
+                title: "Téléchargez le QR code",
+                text: "En **SVG** pour l'imprimeur (net à toutes les tailles) ou en **PNG** pour un fichier rapide. Le contact .vcf peut aussi s'envoyer par WhatsApp.",
+              },
+              {
+                title: "Faites-le imprimer",
+                text: "Au moins **2,5 cm de côté** sur la carte, en sombre sur fond clair, avec une marge blanche autour. Testez avec deux téléphones avant de lancer l'impression.",
+              },
             ],
           },
         ],
@@ -55,7 +64,11 @@ export const outils: Article[] = [
             type: "table",
             head: ["", "QR de contact (vCard)", "QR vers votre page"],
             rows: [
-              ["Ce que voit le client", "« Ajouter aux contacts »", "Votre page : photos, horaires, WhatsApp, itinéraire"],
+              [
+                "Ce que voit le client",
+                "« Ajouter aux contacts »",
+                "Votre page : photos, horaires, WhatsApp, itinéraire",
+              ],
               ["Modifiable après impression", "Non : il faut réimprimer", "Oui : la page change, le QR reste"],
               ["Fonctionne sans Internet", "Oui", "Non"],
               ["Scans comptés", "Non", "Oui, avec un lien court tiekMoi (bientôt)"],
@@ -71,7 +84,8 @@ export const outils: Article[] = [
     faq: [
       {
         question: "La carte de visite QR est-elle gratuite ?",
-        answer: "Oui. L'outil est gratuit, sans inscription, et le QR code ne périme pas : il contient directement vos coordonnées.",
+        answer:
+          "Oui. L'outil est gratuit, sans inscription, et le QR code ne périme pas : il contient directement vos coordonnées.",
       },
       {
         question: "Mes informations sont-elles enregistrées ?",
@@ -79,7 +93,8 @@ export const outils: Article[] = [
       },
       {
         question: "Quelle taille pour le QR code sur une carte ?",
-        answer: "Au moins 2,5 cm de côté pour une carte au format 85 × 55 mm, avec une marge blanche d'au moins 2 mm tout autour.",
+        answer:
+          "Au moins 2,5 cm de côté pour une carte au format 85 × 55 mm, avec une marge blanche d'au moins 2 mm tout autour.",
       },
     ],
     related: [
@@ -156,15 +171,18 @@ export const outils: Article[] = [
     faq: [
       {
         question: "Ce QR code est-il vraiment gratuit et sans limite ?",
-        answer: "Oui. Il est calculé dans votre navigateur et ne dépend d'aucun abonnement : il fonctionnera tant que le lien qu'il contient existe.",
+        answer:
+          "Oui. Il est calculé dans votre navigateur et ne dépend d'aucun abonnement : il fonctionnera tant que le lien qu'il contient existe.",
       },
       {
         question: "PNG ou SVG ?",
-        answer: "SVG pour l'impression (il s'agrandit sans flou), PNG pour l'envoyer par WhatsApp ou le mettre dans un document.",
+        answer:
+          "SVG pour l'impression (il s'agrandit sans flou), PNG pour l'envoyer par WhatsApp ou le mettre dans un document.",
       },
       {
         question: "Comment faire un QR code pour mon Wi-Fi ?",
-        answer: "Choisissez « Wi-Fi », saisissez le nom du réseau et le mot de passe. Les téléphones Android et iPhone récents proposent de se connecter dès le scan.",
+        answer:
+          "Choisissez « Wi-Fi », saisissez le nom du réseau et le mot de passe. Les téléphones Android et iPhone récents proposent de se connecter dès le scan.",
       },
     ],
     related: [
@@ -229,11 +247,13 @@ export const outils: Article[] = [
     faq: [
       {
         question: "Faut-il WhatsApp Business pour avoir un lien wa.me ?",
-        answer: "Non. Le lien marche avec WhatsApp comme avec WhatsApp Business. La différence entre les deux applis est expliquée dans [ce guide](/guides/whatsapp-business).",
+        answer:
+          "Non. Le lien marche avec WhatsApp comme avec WhatsApp Business. La différence entre les deux applis est expliquée dans [ce guide](/guides/whatsapp-business).",
       },
       {
         question: "Mon numéro est-il visible ?",
-        answer: "Oui : le lien contient votre numéro, comme une carte de visite. Utilisez un numéro professionnel si vous préférez.",
+        answer:
+          "Oui : le lien contient votre numéro, comme une carte de visite. Utilisez un numéro professionnel si vous préférez.",
       },
       {
         question: "Le lien expire-t-il ?",

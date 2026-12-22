@@ -107,10 +107,7 @@ export function WaitlistForm({
     <form
       onSubmit={submit}
       noValidate
-      className={cn(
-        "flex flex-col gap-4 rounded-[24px] bg-bg-surface p-5 shadow-(--shadow-border) sm:p-6",
-        className,
-      )}
+      className={cn("flex flex-col gap-4 rounded-[24px] bg-bg-surface p-5 shadow-(--shadow-border) sm:p-6", className)}
     >
       <Field className="flex flex-col gap-1.5" invalid={emailError}>
         <FieldLabel>Votre email</FieldLabel>
@@ -126,7 +123,7 @@ export function WaitlistForm({
         />
       </Field>
       {withSector ? (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field className="flex flex-col gap-1.5">
             <FieldLabel>Votre activité (facultatif)</FieldLabel>
             <TextField name="sector" autoComplete="organization-title" placeholder="Restaurant, salon…" />
@@ -166,14 +163,7 @@ export function WaitlistForm({
           {state.message}
         </p>
       ) : null}
-      <Button
-        type="submit"
-        variant="filled"
-        size="xl"
-        block
-        loading={state.kind === "sending"}
-        loadingLabel="Envoi…"
-      >
+      <Button type="submit" variant="filled" size="xl" block loading={state.kind === "sending"} loadingLabel="Envoi…">
         Rejoindre la liste d&apos;attente
       </Button>
     </form>
