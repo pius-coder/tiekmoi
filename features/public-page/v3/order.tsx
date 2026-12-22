@@ -92,7 +92,13 @@ export function Rolling({ value, className }: { value: string; className?: strin
 }
 
 /** Le bouton d'un article : « + », puis un compteur qui s'ouvre vers la gauche. */
-export function OrderStepper({ service }: { service: Service }) {
+export function OrderStepper({
+  service,
+  floating = false,
+}: {
+  service: Service;
+  /** Posé sur une photo. */ floating?: boolean;
+}) {
   const { basket, add } = useOrder();
   const n = basket[service.id] ?? 0;
   const button =
@@ -102,7 +108,8 @@ export function OrderStepper({ service }: { service: Service }) {
       <span
         aria-hidden="true"
         className={cn(
-          "absolute inset-0 origin-right rounded-full bg-(--page-accent-subtle) transition-[clip-path,opacity] duration-400 ease-spring",
+          "absolute inset-0 origin-right rounded-full transition-[clip-path,opacity] duration-400 ease-spring",
+          floating ? "bg-bg-surface" : "bg-(--page-accent-subtle)",
           n > 0 ? "opacity-100 [clip-path:inset(0_round_18px)]" : "opacity-0 [clip-path:inset(0_0_0_68px_round_18px)]",
         )}
       />
@@ -130,7 +137,11 @@ export function OrderStepper({ service }: { service: Service }) {
         onClick={() => add(service.id, 1)}
         className={cn(
           button,
-          n > 0 ? "text-(--page-accent-text)" : "bg-bg-fill text-text-primary hover:bg-bg-fill-strong",
+          n > 0
+            ? "text-(--page-accent-text)"
+            : floating
+              ? "bg-bg-surface text-text-primary shadow-[0_2px_8px_oklch(0_0_0/0.28)]"
+              : "bg-bg-fill text-text-primary hover:bg-bg-fill-strong",
         )}
       >
         <AddIcon />
@@ -153,10 +164,13 @@ export function OrderButton({
   page,
   className,
   idleLabel = "Écrire sur WhatsApp",
+  main = false,
 }: {
   page: PageV3;
   className?: string;
   idleLabel?: string;
+  /** Le bouton du haut de page : la barre du bas attend qu'il sorte de l'écran. */
+  main?: boolean;
 }) {
   const { basket, count, total, minutes } = useOrder();
   const href = safeWhatsappUrl(page.whatsapp || page.phone, orderMessage(page, basket));
@@ -166,6 +180,7 @@ export function OrderButton({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
+      data-order-main={main || undefined}
       className={cn(
         "btn-solid flex min-w-0 items-center justify-center gap-2.5 rounded-full font-[550] whitespace-nowrap select-none",
         "[--btn-color:var(--color-whatsapp-solid)] [--btn-color-hover:color-mix(in_oklab,var(--color-whatsapp-solid),black_6%)]",
@@ -189,5 +204,44 @@ export function OrderButton({
         </span>
       )}
     </a>
+  );
+}
+
+/**
+ * La commande suit le client : dès qu'un article est choisi et que le bouton du haut n'est
+ * plus à l'écran, la même action remonte du bas. Jamais deux boutons pleins à la fois.
+ */
+export function OrderDock({ page }: { page: PageV3 }) {
+  const { count } = useOrder();
+  const root = React.useRef<HTMLDivElement>(null);
+  const [away, setAway] = React.useState(false);
+
+  React.useEffect(() => {
+    const main = root.current?.closest("[data-page-v3]")?.querySelector("[data-order-main]");
+    if (!main || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => setAway(!entry.isIntersecting), {
+      rootMargin: "-64px 0px 0px 0px",
+    });
+    observer.observe(main);
+    return () => observer.disconnect();
+  }, []);
+
+  const shown = count > 0 && away;
+  return (
+    <div ref={root} className="pointer-events-none sticky bottom-0 z-30 h-0">
+      <div
+        inert={!shown}
+        className={cn(
+          "absolute inset-x-0 bottom-0 flex justify-center bg-linear-to-t from-bg-page from-35% to-transparent px-4 pt-10 pb-[max(1rem,env(safe-area-inset-bottom))]",
+          "transition-[translate,opacity] duration-450 ease-sheet",
+          shown ? "opacity-100" : "translate-y-full opacity-0",
+        )}
+      >
+        <OrderButton
+          page={page}
+          className="pointer-events-auto h-[54px] w-full max-w-[26rem] px-5 text-[16.5px] shadow-[0_12px_28px_-8px_oklch(0_0_0/0.45)]"
+        />
+      </div>
+    </div>
   );
 }

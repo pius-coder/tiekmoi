@@ -111,7 +111,9 @@ export function LiveLine({ hours, timezone, className }: HoursProps & { classNam
     <span className={cn("inline-flex items-center gap-2 whitespace-nowrap", !state.ready && "opacity-0", className)}>
       <LiveDot state={state} />
       <span className="tabular">
-        <span className={cn("font-[550]", tone)}>{state.word}</span> {state.rest}
+        <span className={cn("font-[550]", tone)}>{state.word}</span>
+        {state.open ? " " : ", "}
+        {state.rest}
       </span>
     </span>
   );

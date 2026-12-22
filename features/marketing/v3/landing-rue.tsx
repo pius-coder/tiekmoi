@@ -2,7 +2,7 @@ import { NdopUnderline } from "@/components/ui/ndop";
 import { hero } from "@/features/marketing/content";
 import { RotatingWord } from "@/features/marketing/rotating-word";
 import { cn } from "@/lib/utils";
-import { display, HeroButtons, lead, SectionHead, ShopScreen, shopData, shops } from "./shared";
+import { display, HeroButtons, heroLead, lead, SectionHead, ShopScreen, shopData, shops } from "./shared";
 import { Storefront } from "./storefront";
 import { OrderScene } from "./order-scene";
 import { PhoneStage } from "./phone-stage";
@@ -33,7 +33,7 @@ export function LandingRue() {
               </span>{" "}
               <span className="block">{hero.title.after.slice(2)}</span>
             </h1>
-            <p className={cn(lead, "v3-enter mt-6 max-w-[33rem] [--i:1]")}>{hero.lead}</p>
+            <p className={cn(lead, "v3-enter mt-6 max-w-[33rem] [--i:1]")}>{heroLead}</p>
             <HeroButtons className="v3-enter mt-8 [--i:2]" />
           </div>
         </div>

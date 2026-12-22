@@ -56,15 +56,14 @@
     .v3-gather {
       animation: v3-gather linear both;
       animation-timeline: scroll(root);
-      animation-range: 40px 620px;
+      animation-range: 240px 820px;
     }
 
     /* Le quartier : le trajet avance avec le défilement. */
     .v3-route {
-      stroke-dasharray: 1 1;
-      animation: v3-draw linear both;
+      animation: v3-route linear both;
       animation-timeline: view();
-      animation-range: entry 40% exit 10%;
+      animation-range: entry 55% exit 25%;
     }
 
     .v3-rise {
@@ -75,6 +74,11 @@
   }
 }
 
+@keyframes v3-route {
+  from {
+    scale: 1 0;
+  }
+}
 @keyframes v3-gather {
   60% {
     opacity: 1;

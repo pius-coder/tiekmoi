@@ -10,7 +10,7 @@ import { DialTile, FlipCard } from "@/features/public-page/v3/widgets";
 import { cn } from "@/lib/utils";
 import { PhoneStage } from "./phone-stage";
 import { ReceiptPrinter } from "./receipt";
-import { display, HeroButtons, lead, SectionHead, ShopScreen, shopData } from "./shared";
+import { display, HeroButtons, heroLead, lead, SectionHead, ShopScreen, shopData } from "./shared";
 import "./landing-v3.css";
 
 /*
@@ -69,19 +69,19 @@ export function LandingComptoir() {
             <span className="whitespace-nowrap">
               <span
                 aria-hidden="true"
-                className="me-[0.14em] inline-grid size-[0.86em] -rotate-6 place-items-center rounded-[0.22em] bg-accent-solid align-[-0.1em] text-text-on-accent shadow-raised"
+                className="me-[0.12em] inline-grid size-[0.82em] -translate-y-[0.02em] -rotate-6 place-items-center rounded-[0.21em] bg-accent-solid align-middle text-text-on-accent shadow-raised"
               >
-                <QrCodeIcon className="size-[0.56em]" />
+                <QrCodeIcon style={{ width: "0.54em", height: "0.54em" }} />
               </span>
               QR code.
             </span>
           </h1>
-          <p className={cn(lead, "v3-enter mx-auto mt-6 max-w-[35rem] [--i:1]")}>{hero.lead}</p>
+          <p className={cn(lead, "v3-enter mx-auto mt-6 max-w-[35rem] [--i:1]")}>{heroLead}</p>
           <HeroButtons className="v3-enter mt-8 justify-center [--i:2]" />
         </div>
 
         {/* Le comptoir. */}
-        <div id="exemple" className="relative mx-auto mt-14 h-[690px] max-w-[74rem] scroll-mt-20 lg:mt-16 lg:h-[720px]">
+        <div id="exemple" className="relative mx-auto mt-14 h-[646px] max-w-[74rem] scroll-mt-20 lg:mt-16 lg:h-[720px]">
           <span
             aria-hidden="true"
             className="absolute inset-x-0 top-[310px] bottom-0 -z-10 mx-[calc(50%-50vw)] border-t border-border-separator bg-[linear-gradient(180deg,light-dark(oklch(0.985_0.003_263),oklch(0.2_0.014_268)),var(--color-bg-page)_78%)]"

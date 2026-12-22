@@ -37,7 +37,12 @@ export function DesignComptoir({
   const fan = page.extra.photos.slice(0, 3);
   return (
     <>
-      <TopBar page={page} pageUrl={pageUrl} mark={<ShopMark page={page} />} />
+      <TopBar
+        page={page}
+        pageUrl={pageUrl}
+        mark={<ShopMark page={page} />}
+        className="@3xl/page:[--page-width:64rem]"
+      />
       <div className="relative h-[290px] overflow-hidden @3xl/page:h-[340px]">
         <div className="v3-cover absolute inset-0 mask-[linear-gradient(180deg,#000_30%,transparent_96%)]">
           <CoverPhoto page={page} />
@@ -64,6 +69,7 @@ export function DesignComptoir({
 
           <div className="v3-enter mt-5 grid grid-cols-2 gap-2.5 [--i:3]">
             <OrderButton
+              main
               page={page}
               className="col-span-2 h-[52px] px-5 text-[16.5px]"
               idleLabel="Écrire sur WhatsApp"

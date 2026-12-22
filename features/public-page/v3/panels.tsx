@@ -62,18 +62,22 @@ export function ServicesPanel({ page, look }: { page: PageV3; look: Look }) {
                 key={service.id}
                 className="flex flex-col overflow-hidden rounded-[22px] bg-bg-surface p-1.5 shadow-(--shadow-border)"
               >
-                {index >= 0 ? (
-                  <PhotoThumb index={index} primary={false} className="aspect-[5/4] w-full rounded-[16.5px]" />
-                ) : null}
+                <div className="relative">
+                  {index >= 0 ? (
+                    <PhotoThumb index={index} primary={false} className="aspect-[5/4] w-full rounded-[16.5px]" />
+                  ) : (
+                    <span className="grid aspect-[5/4] w-full place-items-center rounded-[16.5px] bg-(--page-accent-subtle) text-(--page-accent-text)">
+                      <ShopMark page={page} className="size-14 opacity-50" />
+                    </span>
+                  )}
+                  <span className="absolute right-1.5 bottom-1.5">
+                    <OrderStepper service={service} floating />
+                  </span>
+                </div>
                 <div className="flex flex-1 flex-col gap-0.5 px-2 pt-2.5 pb-1.5">
                   <h3 className="text-[15.5px] leading-snug font-[540] text-balance">{service.name}</h3>
                   <p className="text-[13px] leading-snug text-text-secondary">{service.detail}</p>
-                  <div className="mt-auto flex items-center justify-between gap-1 pt-2.5">
-                    <span className="text-[14.5px] font-[540] whitespace-nowrap tabular">{fcfa(service.price)}</span>
-                    <span className="-me-1 [&>span]:w-9 [&>span:has([aria-live]:not(.opacity-0))]:w-[104px]">
-                      <OrderStepper service={service} />
-                    </span>
-                  </div>
+                  <p className="mt-auto pt-1.5 text-[14.5px] font-[540] tabular">{fcfa(service.price)}</p>
                 </div>
               </li>
             );
@@ -84,17 +88,17 @@ export function ServicesPanel({ page, look }: { page: PageV3; look: Look }) {
           {services.map((service) => {
             const index = photoIndex(service.photo);
             return (
-              <li key={service.id} className="flex items-center gap-3.5 py-3">
+              <li key={service.id} className="flex items-center gap-3 py-3">
                 {look === "rue" && index >= 0 ? (
                   <PhotoThumb
                     index={index}
                     primary={false}
                     sizes="72px"
-                    className="size-[68px] shrink-0 rounded-[16px] squircle"
+                    className="size-[62px] shrink-0 rounded-[15px] squircle"
                   />
                 ) : null}
                 <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <h3 className="text-[16.5px] leading-snug font-[530]">{service.name}</h3>
+                  <h3 className="text-[16px] leading-snug font-[530] tracking-[-0.01em]">{service.name}</h3>
                   <p className="text-[14px] leading-snug text-text-secondary">{service.detail}</p>
                   <p className="text-[14.5px] text-text-primary tabular">
                     {fcfa(service.price)}

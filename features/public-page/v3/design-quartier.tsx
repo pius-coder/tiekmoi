@@ -37,6 +37,7 @@ export function DesignQuartier({
     <div className="@3xl/page:grid @3xl/page:min-h-dvh @3xl/page:grid-cols-[minmax(0,1fr)_minmax(27rem,34rem)]">
       <div className="relative h-[352px] @3xl/page:sticky @3xl/page:top-0 @3xl/page:h-dvh">
         <LandmarkPlan
+          spacious
           extra={page.extra}
           name={page.name}
           mark={<ShopMark page={page} />}
@@ -74,7 +75,12 @@ export function DesignQuartier({
           </p>
 
           <div className="v3-enter mt-5 grid grid-cols-2 gap-2 [--i:3]">
-            <OrderButton page={page} className="col-span-2 h-[50px] px-5 text-[16px]" idleLabel="Écrire sur WhatsApp" />
+            <OrderButton
+              main
+              page={page}
+              className="col-span-2 h-[50px] px-5 text-[16px]"
+              idleLabel="Écrire sur WhatsApp"
+            />
             {[
               model.mapsHref ? { href: model.mapsHref, label: "Y aller", icon: <RouteIcon />, out: true } : null,
               model.telHref ? { href: model.telHref, label: "Appeler", icon: <PhoneIcon />, out: false } : null,

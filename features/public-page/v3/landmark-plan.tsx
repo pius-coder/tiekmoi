@@ -50,6 +50,7 @@ export function LandmarkPlan({
   className,
   animated = true,
   labels = true,
+  spacious = false,
 }: {
   extra: Pick<PageExtra, "street" | "crossStreet" | "landmarks">;
   name: string;
@@ -58,17 +59,20 @@ export function LandmarkPlan({
   className?: string;
   animated?: boolean;
   labels?: boolean;
+  /** Plan affiché en grand sur ordinateur : traits et noms de rue plus fins. */
+  spacious?: boolean;
 }) {
   const spoken = extra.landmarks.map((spot) => `${spot.say} : ${spot.name}`).join(", ");
   return (
     <figure
-      aria-label={`Plan des repères de ${name}, ${extra.street}. ${spoken}.`}
-      role="img"
       className={cn(
         "relative isolate overflow-hidden [--block:color-mix(in_oklab,var(--color-bg-fill)_62%,var(--color-bg-surface))] [--road:light-dark(var(--color-bg-surface),color-mix(in_oklab,var(--color-bg-fill-strong)_80%,var(--color-text-tertiary)_8%))] bg-(--block)",
         className,
       )}
     >
+      <figcaption className="sr-only">
+        Plan des repères de {name}, {extra.street}. {spoken}.
+      </figcaption>
       <svg
         viewBox="0 0 400 300"
         preserveAspectRatio="xMidYMid slice"
@@ -104,10 +108,20 @@ export function LandmarkPlan({
           strokeWidth="5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className={cn("stroke-(--page-accent-text)", animated && "v3-draw")}
+          className={cn(
+            "stroke-(--page-accent-text)",
+            animated && "v3-draw",
+            spacious && "@3xl/page:[stroke-width:2.6]",
+          )}
         />
-        <circle cx="160" cy="292" r="5.5" className="fill-bg-surface stroke-(--page-accent-text)" strokeWidth="3.5" />
-        <g className="fill-text-tertiary text-[9.5px] font-medium">
+        <circle
+          cx="160"
+          cy="292"
+          r={spacious ? 3.6 : 5.5}
+          className="fill-bg-surface stroke-(--page-accent-text)"
+          strokeWidth={spacious ? 2.4 : 3.5}
+        />
+        <g className={cn("fill-text-tertiary text-[9.5px] font-medium", spacious && "@3xl/page:text-[5.4px]")}>
           <text transform="translate(268 143) rotate(-14.8)">{extra.street}</text>
           <text transform="translate(127 22) rotate(80.6)">{extra.crossStreet}</text>
         </g>
@@ -116,6 +130,7 @@ export function LandmarkPlan({
       {extra.landmarks.map((spot, index) => (
         <span
           key={spot.name}
+          aria-hidden="true"
           className={cn(
             "absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1",
             animated && "v3-enter",
@@ -140,6 +155,7 @@ export function LandmarkPlan({
       ))}
 
       <span
+        aria-hidden="true"
         className={cn("absolute -translate-x-1/2 -translate-y-full", animated && "v3-enter")}
         style={{ left: `${HOME.x}%`, top: `${HOME.y + 5}%`, "--i": 3 } as React.CSSProperties}
       >

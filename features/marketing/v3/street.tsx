@@ -19,18 +19,48 @@ export interface Shop {
   phone: React.ReactNode;
 }
 
+function center(list: HTMLElement | null, index: number, smooth: boolean) {
+  const item = list?.children[index] as HTMLElement | undefined;
+  if (!list || !item) return;
+  list.scrollTo({
+    left: item.offsetLeft - (list.clientWidth - item.offsetWidth) / 2,
+    behavior: smooth && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto",
+  });
+}
+
 export function Street({ shops, start = 0 }: { shops: readonly Shop[]; start?: number }) {
   const [active, setActive] = React.useState(start);
   const row = React.useRef<HTMLUListElement>(null);
-  const pick = (index: number, node?: HTMLElement) => {
+  const pick = (index: number) => {
     if (index !== active) haptic("selection");
     setActive(index);
-    node?.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      inline: "center",
-      block: "nearest",
-    });
+    center(row.current, index, true);
   };
+
+  /* Sur téléphone, la rue se balaie : la devanture qui s'arrête au centre ouvre sa page. */
+  React.useEffect(() => {
+    const list = row.current;
+    if (!list) return;
+    center(list, start, false);
+    let timer = 0;
+    const onScroll = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (list.scrollWidth <= list.clientWidth + 4) return;
+        const middle = list.scrollLeft + list.clientWidth / 2;
+        const index = [...list.children].findIndex((node) => {
+          const item = node as HTMLElement;
+          return middle >= item.offsetLeft && middle <= item.offsetLeft + item.offsetWidth;
+        });
+        if (index >= 0) setActive(index);
+      }, 140);
+    };
+    list.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      list.removeEventListener("scroll", onScroll);
+    };
+  }, [start]);
   return (
     <div className="relative">
       <ul
@@ -44,7 +74,7 @@ export function Street({ shops, start = 0 }: { shops: readonly Shop[]; start?: n
               type="button"
               aria-pressed={index === active}
               aria-label={`Voir la page de ${shop.name}`}
-              onClick={(event) => pick(index, event.currentTarget)}
+              onClick={() => pick(index)}
               className={cn(
                 "group relative block w-full origin-bottom text-start transition-[translate,filter] duration-500 ease-spring pressed:translate-y-px",
                 index === active

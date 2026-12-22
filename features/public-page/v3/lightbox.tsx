@@ -53,6 +53,26 @@ export function fromThumb(full: DOMRect, thumb: DOMRect, radius: number): Keyfra
   };
 }
 
+const pictureOf = (track: HTMLElement | null, i: number) =>
+  track?.children[i]?.querySelector<HTMLElement>("[data-picture]") ?? null;
+
+function fadeOut(stage: HTMLElement | null) {
+  for (const node of stage?.querySelectorAll<HTMLElement>("[data-fade]") ?? []) {
+    node.animate([{ opacity: getComputedStyle(node).opacity }, { opacity: 0 }], {
+      duration: 260,
+      easing: "ease-out",
+      fill: "forwards",
+    });
+  }
+}
+
+/** Cadre de la vignette, si elle est encore à l'écran. */
+function frameOf(node: HTMLElement | undefined) {
+  const rect = node?.getBoundingClientRect();
+  if (!node || !rect || rect.width === 0 || rect.bottom < 0 || rect.top > window.innerHeight) return null;
+  return { rect, radius: Number.parseFloat(getComputedStyle(node).borderTopLeftRadius) || 0 };
+}
+
 export function LightboxProvider({
   photos,
   slug,
@@ -84,24 +104,6 @@ export function LightboxProvider({
     setIndex(i);
   }, []);
 
-  const picture = (i: number) => track.current?.children[i]?.querySelector<HTMLElement>("[data-picture]") ?? null;
-
-  const fade = (to: number, duration: number) =>
-    stage.current?.querySelectorAll<HTMLElement>("[data-fade]").forEach((node) => {
-      node.animate([{ opacity: getComputedStyle(node).opacity }, { opacity: to }], {
-        duration,
-        easing: "ease-out",
-        fill: "forwards",
-      });
-    });
-
-  const thumbRect = (i: number) => {
-    const node = thumbs.current.get(i);
-    const rect = node?.getBoundingClientRect();
-    if (!node || !rect || rect.width === 0 || rect.bottom < 0 || rect.top > window.innerHeight) return null;
-    return { rect, radius: Number.parseFloat(getComputedStyle(node).borderTopLeftRadius) || 0 };
-  };
-
   /* Entrée : l'image déjà posée à sa place part du cadre de la vignette. */
   const enter = React.useCallback((node: HTMLDivElement | null) => {
     track.current = node;
@@ -125,7 +127,7 @@ export function LightboxProvider({
     if (closing.current) return;
     closing.current = true;
     const i = track.current ? Math.round(track.current.scrollLeft / track.current.clientWidth) : 0;
-    const image = picture(i);
+    const image = pictureOf(track.current, i);
     const done = () => {
       setIndex(null);
       closing.current = false;
@@ -133,11 +135,11 @@ export function LightboxProvider({
     if (!image?.animate || reducedMotion()) return done();
     const from = getComputedStyle(image).transform;
     image.style.transform = "none";
-    const target = thumbRect(i);
+    const target = frameOf(thumbs.current.get(i));
     const end: Keyframe = target
       ? fromThumb(image.getBoundingClientRect(), target.rect, target.radius)
       : { transform: "translateY(40px) scale(0.92)", clipPath: "inset(0px 0px round 0px)", opacity: 0 };
-    fade(0, 260);
+    fadeOut(stage.current);
     const animation = image.animate(
       [{ transform: from === "none" ? "none" : from, clipPath: "inset(0px 0px round 0px)" }, end],
       { duration: target ? 360 : 220, easing: SHEET, fill: "forwards" },
@@ -167,7 +169,7 @@ export function LightboxProvider({
       stage.current?.setPointerCapture(event.pointerId);
     }
     state.dy = dy;
-    const image = picture(visible);
+    const image = pictureOf(track.current, visible);
     const progress = Math.min(1, Math.abs(dy) / 420);
     if (image) image.style.transform = `translate(${dx * 0.7}px, ${dy}px) scale(${1 - progress * 0.24})`;
     stage.current?.style.setProperty("--dim", String(1 - progress * 0.85));
@@ -182,7 +184,7 @@ export function LightboxProvider({
       close();
       return;
     }
-    const image = picture(visible);
+    const image = pictureOf(track.current, visible);
     if (!image) return;
     const from = image.style.transform;
     image.style.transform = "";

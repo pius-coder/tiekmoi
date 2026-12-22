@@ -5,7 +5,7 @@ import { DesignComptoir } from "./design-comptoir";
 import { DesignQuartier } from "./design-quartier";
 import { DesignRue } from "./design-rue";
 import { LightboxProvider } from "./lightbox";
-import { OrderProvider } from "./order";
+import { OrderDock, OrderProvider } from "./order";
 import "./page-v3.css";
 
 export type DesignKey = "rue" | "comptoir" | "quartier";
@@ -33,7 +33,7 @@ export function PageV3View({
   return (
     <div
       data-page-v3={design}
-      className="@container/page relative min-h-full bg-bg-page text-text-primary"
+      className="@container/page relative min-h-full bg-bg-page text-start text-text-primary"
       style={
         {
           ...model.themeVars,
@@ -45,6 +45,7 @@ export function PageV3View({
       <OrderProvider services={page.extra.services}>
         <LightboxProvider photos={page.extra.photos} slug={page.slug} name={page.name}>
           <Design page={page} model={model} pageUrl={pageUrl} embedded={embedded} />
+          <OrderDock page={page} />
         </LightboxProvider>
       </OrderProvider>
     </div>

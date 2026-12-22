@@ -25,6 +25,9 @@ export function ShopScreen({ slug, design }: { slug: string; design: DesignKey }
   return <PageV3View page={page} design={design} pageUrl={url} embedded />;
 }
 
+/** Pas de deux-points en début de ligne. */
+export const heroLead = hero.lead.replace(/ :/g, "\u00a0:");
+
 export const display = "text-[clamp(2.65rem,1.75rem+3.7vw,4.7rem)] leading-[1.02] font-[570] tracking-[-0.048em]";
 export const sectionTitle =
   "text-[clamp(1.85rem,1.4rem+1.7vw,2.75rem)] leading-[1.08] font-[560] tracking-[-0.038em] text-balance";

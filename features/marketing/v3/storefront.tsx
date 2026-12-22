@@ -45,7 +45,7 @@ export function Storefront({
           door === "left" && "flex-row-reverse",
         )}
       >
-        <Awning stripe={24} height={22} className="z-20 h-12 [--safe-top:0px] -mx-2" />
+        <Awning stripe={24} height={22} className="z-20 h-12 [--safe-top:0px] !inset-x-0" />
         <span className="relative mb-7 flex-1 overflow-hidden rounded-[4px] ring-[5px] ring-[light-dark(oklch(0.99_0.002_263),oklch(0.32_0.02_268))]">
           <CoverPhoto page={page} />
           {/* Reflet de la vitre et lumière du soir. */}

@@ -38,6 +38,9 @@ function scrollerOf(node: HTMLElement): HTMLElement {
   return document.scrollingElement as HTMLElement;
 }
 
+const heightOf = (track: HTMLElement | null, index: number) =>
+  (track?.children[index]?.firstElementChild as HTMLElement | null)?.offsetHeight ?? 0;
+
 export function PageTabs({
   tabs,
   look = "pill",
@@ -92,9 +95,6 @@ export function PageTabs({
     list.style.setProperty("--r", `${total - right}px`);
   }, [count]);
 
-  const panelHeight = (index: number) =>
-    (track.current?.children[index]?.firstElementChild as HTMLElement | null)?.offsetHeight ?? 0;
-
   /* Une seule mise en page, puis la suite rejoint sa place par transform. */
   const setHeight = React.useCallback((next: number) => {
     const root = track.current;
@@ -113,7 +113,7 @@ export function PageTabs({
     const root = track.current;
     if (!root || root.clientWidth === 0) return;
     const index = Math.round(root.scrollLeft / root.clientWidth);
-    setHeight(panelHeight(index));
+    setHeight(heightOf(track.current, index));
     if (index === current.current) return;
     current.current = index;
     setActive(index);
@@ -140,7 +140,7 @@ export function PageTabs({
       cancelAnimationFrame(glide.current);
       const from = root.scrollLeft;
       const to = index * root.clientWidth;
-      setHeight(Math.max(height.current, panelHeight(index)));
+      setHeight(Math.max(height.current, heightOf(track.current, index)));
 
       /* Barre collée en haut : le nouveau panneau commence à son début. */
       const list = bar.current;
@@ -181,7 +181,7 @@ export function PageTabs({
       /* Pendant le geste, la piste prend la hauteur du plus grand des deux panneaux. */
       const p = root.scrollLeft / Math.max(1, root.clientWidth);
       if (Math.abs(p - Math.round(p)) > 0.02) {
-        const tallest = Math.max(panelHeight(Math.floor(p)), panelHeight(Math.ceil(p)));
+        const tallest = Math.max(heightOf(track.current, Math.floor(p)), heightOf(track.current, Math.ceil(p)));
         if (tallest > height.current) {
           height.current = tallest;
           root.style.height = `${tallest}px`;
@@ -231,7 +231,7 @@ export function PageTabs({
               width = root.clientWidth;
               root.scrollLeft = current.current * width;
             }
-            const next = panelHeight(current.current);
+            const next = heightOf(track.current, current.current);
             if (next > 0) {
               height.current = next;
               root.style.height = `${next}px`;
@@ -240,6 +240,7 @@ export function PageTabs({
           });
     observer?.observe(root);
     for (const panel of root.children) if (panel.firstElementChild) observer?.observe(panel.firstElementChild);
+    if (height.current === 0) setHeight(heightOf(track.current, current.current));
     paint();
     return () => {
       window.clearTimeout(timer);
@@ -250,16 +251,17 @@ export function PageTabs({
       page?.removeEventListener("click", onLink);
       observer?.disconnect();
     };
-  }, [go, paint, settle, syncUrl, tabs]);
+  }, [go, paint, setHeight, settle, syncUrl, tabs]);
 
   const cell = cn(
     "flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap select-none [&_svg]:shrink-0",
-    look === "pill" && "h-9 flex-1 gap-1.5 rounded-full px-3 text-[14.5px] [&_svg]:size-[17px]",
+    look === "pill" &&
+      "h-9 flex-1 rounded-full px-2 text-[14px] tracking-[-0.01em] [&_svg]:hidden @md/page:px-3 @md/page:text-[14.5px]",
     look === "line" && "h-12 px-0.5 text-[15.5px] [&_svg]:hidden",
     look === "tile" &&
       "h-[58px] flex-1 flex-col gap-[5px] rounded-[15px] px-1 text-[11.5px] leading-none [&_svg]:size-[21px]",
   );
-  const row = cn("flex", look === "line" ? "gap-6" : "gap-0.5");
+  const row = cn("flex", look === "line" ? "gap-6" : look === "tile" ? "gap-0.5" : "");
 
   return (
     <Tabs.Root

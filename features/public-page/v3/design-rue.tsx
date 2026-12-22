@@ -46,7 +46,7 @@ export function DesignRue({
         page={page}
         pageUrl={pageUrl}
         mark={<ShopMark page={page} />}
-        className="[&_button]:mt-11 data-[collapsed=true]:[&_button]:mt-0"
+        className="[&_button]:mt-[3.75rem] data-[collapsed=true]:[&_button]:mt-0 @3xl/page:[--page-width:60rem]"
       />
       <div className="relative h-[372px] overflow-hidden @3xl/page:h-[460px]">
         <div className="v3-cover absolute inset-0 mask-[linear-gradient(180deg,#000_46%,transparent_97%)]">
@@ -92,7 +92,7 @@ export function DesignRue({
           </dl>
 
           <div className="v3-enter mt-5 flex gap-2 [--i:3]">
-            <OrderButton page={page} className="h-[50px] flex-1 px-5 text-[16px]" idleLabel="WhatsApp" />
+            <OrderButton main page={page} className="h-[50px] flex-1 px-5 text-[16px]" idleLabel="WhatsApp" />
             {[
               model.telHref ? { href: model.telHref, label: "Appeler", icon: <PhoneIcon /> } : null,
               model.mapsHref ? { href: model.mapsHref, label: "Itinéraire", icon: <RouteIcon /> } : null,

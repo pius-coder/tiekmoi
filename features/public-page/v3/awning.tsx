@@ -18,19 +18,24 @@ export function Awning({
 }) {
   const id = `auvent-${React.useId().replace(/[^\w-]/g, "")}`;
   const r = stripe / 2;
-  const lip = (x: number) => `M${x} -400H${x + stripe}V${height}a${r} ${r * 0.8} 0 0 1 -${stripe} 0Z`;
+  const lip = (x: number) => `M${x} 0H${x + stripe}V${height}a${r} ${r * 0.8} 0 0 1 -${stripe} 0Z`;
   return (
     <div aria-hidden="true" className={cn("absolute inset-x-0 top-0 h-[calc(var(--safe-top,0px)+60px)]", className)}>
-      <span className="block h-(--safe-top,0px) w-full" />
+      {/* Prolongée sous la barre d'état du téléphone. */}
+      <span
+        className="block h-(--safe-top,0px) w-full"
+        style={{
+          backgroundImage: `linear-gradient(oklch(0 0 0 / 0.34), oklch(0 0 0 / 0.3)), repeating-linear-gradient(90deg, var(--page-accent) 0 ${stripe}px, oklch(0.975 0.006 263) ${stripe}px ${stripe * 2}px)`,
+        }}
+      />
       <svg width="100%" height="60" className="block overflow-visible drop-shadow-[0_5px_6px_oklch(0_0_0/0.28)]">
         <defs>
           <pattern
             id={id}
             width={stripe * 2}
-            height="460"
-            y="-400"
+            height="60"
             patternUnits="userSpaceOnUse"
-            viewBox={`0 -400 ${stripe * 2} 460`}
+            viewBox={`0 0 ${stripe * 2} 60`}
           >
             <path d={lip(0)} className="fill-(--page-accent)" />
             <path d={lip(stripe)} className="fill-[oklch(0.975_0.006_263)]" />
@@ -42,21 +47,14 @@ export function Awning({
             <stop offset="1" stopColor="#000" stopOpacity="0.16" />
           </linearGradient>
           <mask id={`${id}-forme`}>
-            <rect y="-400" width="100%" height="460" fill={`url(#${id}-m)`} />
+            <rect width="100%" height="60" fill={`url(#${id}-m)`} />
           </mask>
-          <pattern
-            id={`${id}-m`}
-            width={stripe}
-            height="460"
-            y="-400"
-            patternUnits="userSpaceOnUse"
-            viewBox={`0 -400 ${stripe} 460`}
-          >
+          <pattern id={`${id}-m`} width={stripe} height="60" patternUnits="userSpaceOnUse" viewBox={`0 0 ${stripe} 60`}>
             <path d={lip(0)} fill="#fff" />
           </pattern>
         </defs>
-        <rect y="-400" width="100%" height="460" fill={`url(#${id})`} />
-        <rect y="-60" width="100%" height="120" fill={`url(#${id}-ombre)`} mask={`url(#${id}-forme)`} />
+        <rect width="100%" height="60" fill={`url(#${id})`} />
+        <rect width="100%" height="60" fill={`url(#${id}-ombre)`} mask={`url(#${id}-forme)`} />
       </svg>
     </div>
   );

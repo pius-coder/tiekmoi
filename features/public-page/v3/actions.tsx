@@ -128,15 +128,15 @@ export function TopBar({
             collapsed ? "opacity-100" : "opacity-0",
           )}
         />
-        <div className="relative mx-auto flex h-14 w-full max-w-(--page-width,34rem) items-center gap-2 px-3 [margin-top:var(--safe-top,0px)]">
+        <div className="relative mx-auto box-content flex h-14 max-w-(--page-width,34rem) items-center gap-2 px-3 pt-(--safe-top,0px)">
           <a
             href="#haut"
             tabIndex={collapsed ? undefined : -1}
             aria-hidden={!collapsed}
             onClick={(event) => {
               event.preventDefault();
-              const page = root.current?.closest("[data-page-v3]");
-              page?.scrollIntoView({
+              const top = root.current?.closest("[data-page-v3]");
+              top?.scrollIntoView({
                 behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
               });
             }}
