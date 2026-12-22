@@ -6,16 +6,18 @@ La page entreprise qui tient dans un QR code, en SaaS, pour les commerces du Cam
 - Intégration (`dev`) : <https://dev.tiekmoi.com>
 
 Stack : vinext (App Router Next.js 16 sur Vite 8, React 19), Cloudflare Workers (`cf`),
-Tailwind CSS v4, Base UI, Mona Sans, Solar Icons, Vitest, oxlint + Prettier.
+D1 + Drizzle, Tailwind CSS v4, Base UI, Mona Sans, Solar Icons, Vitest, oxlint + Prettier.
 L'architecture cible est décrite dans [`docs/architecture/`](docs/architecture/README.md).
 
 ## Commandes
 
 ```bash
 bun install
+bun run db:seed      # base D1 locale : migrations + trois commerces de démonstration
 bun run dev          # serveur de développement
 bun run check        # suite complète (types, lint, format, arch, tests, tokens, build)
-bun run test         # tests Vitest (composants, règles du kit, landing)
+bun run test         # tests Vitest (interface, puis base D1 locale)
+bun run db:generate  # écrire la migration après un changement de lib/db/schema.ts
 bun run tokens       # régénérer app/styles/tokens.css depuis design/colors.json
 bun run lint         # oxlint (--deny-warnings)
 bun run format       # prettier --write .

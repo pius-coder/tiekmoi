@@ -5,7 +5,7 @@
  * - parseWaitlistInput valide et nettoie la saisie, et repère les robots (champ piège
  *   « website » rempli, ou formulaire envoyé moins de 1,5 s après son affichage).
  * - joinWaitlist enregistre l'email une seule fois (insensible à la casse) dans D1. La table
- *   est créée si elle manque, la migration 0001 restant la référence du schéma.
+ *   vient de la migration 0001, appliquée avant chaque déploiement.
  */
 
 export const WAITLIST_SOURCES_RE = /^[a-z0-9][a-z0-9/-]{0,63}$/;
@@ -55,21 +55,10 @@ export function parseWaitlistInput(raw: unknown): WaitlistParseResult {
   };
 }
 
-const CREATE_TABLE = `CREATE TABLE IF NOT EXISTS waitlist_entry (
-  id TEXT PRIMARY KEY,
-  email TEXT NOT NULL UNIQUE COLLATE NOCASE,
-  source TEXT NOT NULL,
-  sector TEXT,
-  city TEXT,
-  consent_at TEXT NOT NULL,
-  created_at TEXT NOT NULL
-)`;
-
 /** Le sous-ensemble de D1 dont on a besoin : facile à simuler dans les tests. */
 export interface WaitlistDatabase {
   prepare(query: string): {
     bind(...values: unknown[]): { run(): Promise<{ meta: { changes?: number } }> };
-    run(): Promise<unknown>;
   };
 }
 
@@ -78,7 +67,6 @@ export async function joinWaitlist(
   input: WaitlistEntryInput,
   now: Date = new Date(),
 ): Promise<"created" | "exists"> {
-  await db.prepare(CREATE_TABLE).run();
   const at = now.toISOString();
   const result = await db
     .prepare(

@@ -76,7 +76,10 @@ jobs:
       - name: Architecture guardrails
         run: bun run check:arch
 
-      - name: Tests des composants
+      - name: Migrations D1 (schéma et SQL identiques)
+        run: bun run db:check
+
+      - name: Tests (interface et D1 locale)
         run: bun run test
 
       - name: Couleurs mesurées (contraste WCAG)
@@ -114,6 +117,15 @@ jobs:
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
+
+      # Lecture seule : montre ce que la fusion appliquera, et vérifie l'accès à la base.
+      - name: Pending D1 migrations (dev)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then exit 0; fi
+          bun scripts/db.ts status dev | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Deploy Worker Preview
         id: deploy

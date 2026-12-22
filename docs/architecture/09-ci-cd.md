@@ -7,10 +7,10 @@ la production sans passer les mêmes contrôles automatiques et une approbation 
 
 | Environnement | URL | Base D1 | Déclencheur | Données |
 |---|---|---|---|---|
-| Local | `localhost:5173` (`bun run dev`) | D1 locale (Miniflare) | Développeur ou agent | Jeu de seed |
-| Preview | URL de preview Workers par PR (`tiekmoi-dev`) | `tiekmoi-preview` (partagée, réinitialisable) | Chaque push sur une PR vers `dev` | Seed |
-| Dev | `dev.tiekmoi.com` | `tiekmoi-dev` | Merge de PR sur `dev` | Seed + données de test |
-| Production | `tiekmoi.com` / `www.tiekmoi.com` | `tiekmoi-prod` | Merge de PR `dev` → `main` | Réelles |
+| Local | `localhost:5173` (`bun run dev`) | D1 locale (Miniflare) | Développeur ou agent | `bun run db:seed` |
+| Preview | URL de preview Workers par PR (`tiekmoi-dev`) | `tiekmoi-dev-db` aujourd'hui ; `tiekmoi-preview` prévue (§4) | Chaque push sur une PR vers `dev` | Seed |
+| Dev | `dev.tiekmoi.com` | `tiekmoi-dev-db` | Merge de PR sur `dev` | Seed + données de test |
+| Production | `tiekmoi.com` / `www.tiekmoi.com` | `tiekmoi-db` | Merge de PR `dev` → `main` | Réelles |
 
 Chaque environnement a ses propres bindings (D1, R2, KV, Analytics Engine) et secrets. Aucune
 donnée de production ne sort de la production.
@@ -60,7 +60,7 @@ flowchart LR
 | Tests d'architecture (`bun run check:arch`) | Voir §5 | **En place** (socle) |
 | Tests unitaires (`bun run test`) | 100 % verts (65 tests `happy-dom` UI/kit/landing) ; couverture ≥ 90 % sur `lib/dal` et `lib/security` dès leur création | **En place (UI)** / Prévu (DAL) |
 | Contrastes WCAG (`bun run tokens --check`) | 100 % des couleurs dans sRGB et paires au-dessus du seuil WCAG | **En place** |
-| Migrations | `drizzle-kit check` sans écart ; migration rétrocompatible (§4) | Prévu (avec D1) |
+| Migrations (`bun run db:check`) | Schéma et migrations identiques ; migration rétrocompatible (§4) | **En place** |
 | Build (`bun run build`) | Réussi ; budget JS page publique ≤ 60 Ko gzip hors React à contrôler sur `/b/*` | **En place** (build) |
 | Sécurité (`bun audit --audit-level=high`) | 0 vulnérabilité high+ ; revue sécurité IA sur `lib/auth`, `lib/dal`, `lib/security`, `api/` | **En place** (audit) |
 | Smoke preview / dev / prod | `/` et `/api/hello` `200 OK` ; E2E parcours complets dès le backend | **En place** (smoke HTTP) |
@@ -69,17 +69,27 @@ flowchart LR
 Le script `bun run check` lance localement `typecheck`, `lint`, `format:check`, `check:arch`,
 `test`, `tokens --check` et `build`, pour qu'un agent vérifie tout son travail avant d'ouvrir la PR.
 
-## 4. Migrations de base
+## 4. Migrations de base (en place, T-001)
 
 1. Le schéma change d'abord dans `05-merise.md`, puis dans `lib/db/schema.ts`.
-2. `drizzle-kit generate` produit le SQL dans `migrations/`, versionné et relu.
+2. `bun run db:generate` (`drizzle-kit generate`) produit le SQL dans `migrations/`, versionné et
+   **relu**. `bun run db:check` échoue si le schéma et les migrations ne disent plus la même chose.
 3. Règle **expand / contract** : une migration n'enlève ni ne renomme une colonne encore lue
    par la version en production. On ajoute, on déploie, on migre les données, puis on retire
-   dans une release suivante.
+   dans une release suivante. SQLite recrée la table pour modifier un `CHECK` : relire deux fois
+   une migration qui contient `DROP TABLE`, et ne jamais en accepter une sur `waitlist_entry`.
 4. La CI applique les migrations avant le déploiement du code, environnement par
-   environnement. **À vérifier** : la commande avec `cf` (sinon `wrangler d1 migrations apply`).
-5. Avant chaque migration de production : export D1 (Time Travel de D1 permet aussi de
-   revenir à un instant donné).
+   environnement, avec `bun scripts/db.ts migrate <dev|production>`. Ce script retrouve
+   l'identifiant de la base par son nom (`cf d1 migrations apply` refuse un nom), la crée au premier
+   déploiement, applique, puis redemande à la base ce qui manque et échoue s'il reste une migration.
+5. En production, le script note d'abord un point de retour Time Travel dans le journal ; pour
+   revenir en arrière : `bunx cf d1 time-travel restore <id> --bookmark <point>`.
+6. En local : `bun run db:migrate`, ou `bun run db:seed` pour y ajouter les trois commerces de
+   démonstration. Arrêter `bun run dev` avant.
+
+Chaque PR vers `dev` affiche les migrations que sa fusion appliquera (étape « Pending D1
+migrations »). **Limite connue** : les previews de PR utilisent la base de dev, pas encore migrée.
+Une base de preview séparée est à ajouter avant la première PR dont l'écran lit une nouvelle table.
 
 ## 5. Qualité pilotée par IA
 
@@ -107,6 +117,7 @@ hebdomadaire, voir 10 §7).
 - aucune dépendance Radix (`@radix-ui/*`, `vaul`, `cmdk`), aucun binaire natif (`sharp`, `resvg`, `@napi-rs/*`), aucune version `latest` ou `*` dans `package.json` ;
 - frontières d'imports : `components/ui/` n'importe ni `features/`, ni `lib/dal`, `lib/db`, `lib/auth` ; `app/` et `features/` n'importent jamais `lib/db` ; aucun fichier `"use client"` n'importe `lib/dal`, `lib/db` ou `lib/auth` ;
 - contrastes WCAG et génération des tokens à jour (`scripts/tokens.ts --check`) ;
+- les tables et colonnes de `lib/db/schema.ts` correspondent au MLD (05 §4) et à une vraie D1 migrée (`lib/db/schema.d1.test.ts`) ;
 - règles UI Kit source (`tests/kit-rules.test.ts`) : pas de `squircle` sur `rounded-full`, pas de `transition-all`, pas de couleurs Tailwind brutes, pas de Liquid Glass hors `ndop.tsx`, pas de Radix.
 
 **À ajouter dès l'arrivée du backend (D1, Better Auth, routes client/ops)** :
@@ -115,7 +126,6 @@ hebdomadaire, voir 10 §7).
 - chaque route de `(dashboard)` et `(ops)` a un `loading.tsx` et un `error.tsx` dans sa zone ;
 - chaque fonction exportée de `lib/dal` prend un `AccessContext` en premier argument ;
 - chaque Server Action appelle un schéma Zod avant le DAL ;
-- les tables du schéma Drizzle correspondent à la liste du MLD (05 §4) ;
 - pour chaque permission de 04 §3, un test vérifie qu'un rôle refusé reçoit 403 et qu'un
   non-membre reçoit 404.
 
@@ -125,7 +135,9 @@ hebdomadaire, voir 10 §7).
    documents mis à jour, migrations, permissions touchées, tags de cache invalidés, captures.
 2. Revue automatique par Claude (correction, sécurité, respect de `AGENTS.md` et de ce dossier).
 3. L'agent corrige les remarques ; la CI repasse.
-4. Un humain approuve et merge. Les agents ne mergent jamais et ne déploient jamais en production.
+4. Vers `dev` : l'agent fusionne en squash quand la CI est verte (brief du propriétaire,
+   `docs/tasks/PROMPT-agent-saas.md`), puis contrôle le résultat sur dev.tiekmoi.com. Vers `main` :
+   seul le propriétaire décide ; un agent ne fusionne ni ne déploie jamais en production sans son accord.
 
 ### Dépendances
 
@@ -162,4 +174,4 @@ Les environnements GitHub `preview`, `dev` (branche `dev` uniquement) et `produc
 
 Une tâche est terminée quand : ses critères d'acceptation passent, ses tests négatifs
 d'autorisation existent, `bun run check` est vert, la preview fonctionne, la documentation
-concernée est à jour, et la PR est approuvée par un humain.
+concernée est à jour, et la PR est fusionnée dans `dev` puis contrôlée sur dev.tiekmoi.com.
