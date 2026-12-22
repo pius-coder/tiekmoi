@@ -2,7 +2,7 @@ import type * as React from "react";
 import { LandmarkPlan } from "@/features/public-page/components/landmark-plan";
 import { WeekBand } from "@/features/public-page/components/live";
 import { ShopMark } from "@/features/public-page/components/marks";
-import { TaxiGlyph } from "@/features/public-page/components/panels";
+import { YangoLogo } from "@/features/public-page/components/payments";
 import { QrMini } from "@/features/public-page/components/qr-mini";
 import { buildPageModel } from "@/features/public-page/model";
 import type { PublicPage } from "@/features/public-page/types";
@@ -103,11 +103,14 @@ export function Doorstep() {
           <a
             href={yangoRideUrl(bakery.geo)}
             rel="noopener noreferrer"
-            className="flex h-14 items-center gap-3 rounded-full bg-bg-surface ps-3 pe-5 text-[16px] font-[540] shadow-(--shadow-border) transition-[scale,box-shadow] duration-200 ease-out hover:shadow-(--shadow-border-hover) pressed:scale-[0.98]"
+            aria-label="Y aller en Yango. Position d'exemple"
+            className="flex h-14 items-center gap-3 rounded-full bg-bg-surface ps-2 pe-5 text-[16px] font-[540] shadow-(--shadow-border) transition-[scale,box-shadow] duration-200 ease-out hover:shadow-(--shadow-border-hover) pressed:scale-[0.98]"
           >
-            <TaxiGlyph className="h-8 w-auto shrink-0" />
-            <span className="flex-1">Y aller en Yango</span>
-            <span className="text-[14px] font-normal text-text-tertiary">position d&apos;exemple</span>
+            <YangoLogo className="size-10 rounded-full" />
+            <span className="flex-1">Y aller</span>
+            <span className="text-[14px] font-normal whitespace-nowrap text-text-tertiary">
+              Position d&apos;exemple
+            </span>
           </a>
         </div>
       </Stop>

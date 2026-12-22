@@ -161,7 +161,7 @@ function Hero() {
       />
       <NdopTexture corner="top-right" size={520} seed={4} strength={0.75} className="-z-10" />
       <div className="mx-auto grid w-full max-w-6xl items-center gap-16 px-4 pt-10 pb-24 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:pt-16">
-        <div className="flex flex-col items-start motion-safe:animate-[rise_0.9s_var(--ease-spring)_both]">
+        <div className="flex flex-col items-start motion-safe:animate-[settle_0.8s_var(--ease-spring)_both]">
           <Chip leading={<NdopMotifGlyph motif="roue" className="size-4 text-decor-strong" />}>{hero.eyebrow}</Chip>
           <h1 id="hero-title" className="mt-6 text-display">
             <span className="block">{hero.title.before}</span>{" "}

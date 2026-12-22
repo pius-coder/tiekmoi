@@ -92,7 +92,8 @@ describe("Onglets", () => {
     expect(access).not.toBeNull();
     if (!access) return;
     const ride = access.querySelector<HTMLAnchorElement>('a[href^="https://yango.go.link/"]');
-    expect(ride).toHaveTextContent("Y aller en Yango");
+    expect(ride).toHaveAccessibleName("Y aller en Yango");
+    expect(ride?.querySelector("img")).toHaveAttribute("src", "/partners/yango.webp");
     expect(ride).not.toHaveAttribute("target");
     expect(access.querySelector('a[href^="https://www.google.com/maps/"]')).toHaveAttribute("target", "_blank");
     for (const line of page.directions ?? []) expect(access).toHaveTextContent(line);

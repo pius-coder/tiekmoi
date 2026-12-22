@@ -26,6 +26,8 @@ interface LightboxApi {
   register: (index: number, node: HTMLElement | null) => void;
   photos: readonly GalleryPhoto[];
   hidden: number | null;
+  /** Dans un téléphone dessiné : la petite version suffit. */
+  small: boolean;
 }
 
 const LightboxContext = React.createContext<LightboxApi | null>(null);
@@ -75,10 +77,12 @@ function frameOf(node: HTMLElement | undefined) {
 export function LightboxProvider({
   photos,
   name,
+  small = false,
   children,
 }: {
   photos: readonly GalleryPhoto[];
   name: string;
+  small?: boolean;
   children: React.ReactNode;
 }) {
   const [index, setIndex] = React.useState<number | null>(null);
@@ -190,8 +194,8 @@ export function LightboxProvider({
   };
 
   const api = React.useMemo<LightboxApi>(
-    () => ({ open, register, photos, hidden: index === null ? null : visible }),
-    [open, register, photos, index, visible],
+    () => ({ open, register, photos, hidden: index === null ? null : visible, small }),
+    [open, register, photos, index, visible, small],
   );
   const current = photos[visible];
 
@@ -347,7 +351,7 @@ export function PhotoThumb({
   primary?: boolean;
   sizes?: string;
 }) {
-  const { open, register, photos, hidden } = useLightbox();
+  const { open, register, photos, hidden, small } = useLightbox();
   const photo = photos[index];
   const ref = React.useCallback(
     (node: HTMLButtonElement | null) => {
@@ -371,7 +375,7 @@ export function PhotoThumb({
       {/* oxlint-disable-next-line nextjs/no-img-element -- photos WebP en deux tailles, sans surcoût client */}
       <img
         src={photo.thumb ?? photo.url}
-        srcSet={photo.thumb ? `${photo.thumb} 480w, ${photo.url} 1200w` : undefined}
+        srcSet={photo.thumb && !small ? `${photo.thumb} 480w, ${photo.url} 1200w` : undefined}
         sizes={sizes}
         alt={photo.alt}
         loading={eager ? "eager" : "lazy"}

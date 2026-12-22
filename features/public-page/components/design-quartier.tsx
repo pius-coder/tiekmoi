@@ -57,10 +57,7 @@ export function DesignQuartier({
           <p className="tm-enter text-[15px] text-text-secondary">
             <LiveLine hours={page.hours} timezone={page.timezone} />
           </p>
-          <Title
-            data-title=""
-            className="tm-enter mt-2 text-[35px] leading-[1.04] font-[560] tracking-[-0.04em] text-balance [--i:1]"
-          >
+          <Title data-title="" className="mt-2 text-[35px] leading-[1.04] font-[560] tracking-[-0.04em] text-balance">
             {page.name}
           </Title>
           {near ? (

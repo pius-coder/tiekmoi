@@ -77,17 +77,17 @@
   );
 }
 
-/* Entrée en petits groupes : 8 px plus bas, flou, 70 ms d'écart (--i). */
+/* Entrée en petits groupes : 8 px plus bas, 60 ms d'écart (--i). Sans flou : sur un petit
+   Android, flouter toute une colonne retarde l'affichage. Le nom, lui, est là d'emblée. */
 @keyframes tm-enter {
   from {
     opacity: 0;
     translate: 0 8px;
-    filter: blur(6px);
   }
 }
 .tm-enter {
-  animation: tm-enter 0.7s var(--spring) both;
-  animation-delay: calc(var(--i, 0) * 70ms);
+  animation: tm-enter 0.5s var(--spring) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
 }
 
 /* Une ligne d'onglets par-dessus l'autre, découpée au bord exact de la pastille. */

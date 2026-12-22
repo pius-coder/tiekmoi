@@ -43,7 +43,7 @@ export function PublicPageView({
       }
     >
       <OrderProvider services={page.services ?? []}>
-        <LightboxProvider photos={page.gallery} name={page.name}>
+        <LightboxProvider photos={page.gallery} name={page.name} small={embedded}>
           <Design page={page} model={model} pageUrl={pageUrl} embedded={embedded} />
           <OrderDock page={page} />
         </LightboxProvider>

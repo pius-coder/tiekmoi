@@ -1,8 +1,9 @@
 import { MapPointIcon } from "@solar-icons/react/bold/map-point";
+import { CheckReadIcon } from "@solar-icons/react/linear/check-read";
 import { MapArrowRightIcon } from "@solar-icons/react/linear/map-arrow-right";
 import { NdopArrow } from "@/components/ui/ndop";
 import { ShopMark } from "@/features/public-page/components/marks";
-import { TaxiGlyph } from "@/features/public-page/components/panels";
+import { YangoLogo } from "@/features/public-page/components/payments";
 import { cn } from "@/lib/utils";
 import { bakery, ndole, salon } from "../showcase/pages";
 import { QrScan } from "./qr";
@@ -56,7 +57,9 @@ export function ChatArt() {
         className="max-w-[86%] self-end rounded-[18px] rounded-br-[6px] bg-chat-out px-3 py-2 text-subhead text-pretty"
       >
         Bonjour, je viens de votre page tiekMoi. Vous faites les gâteaux d&apos;anniversaire ?
-        <span className="mt-0.5 block text-end text-[10px] text-text-secondary tabular">10:42 ✓✓</span>
+        <span className="mt-0.5 flex items-center justify-end gap-1 text-[10px] text-text-secondary tabular">
+          10:42 <CheckReadIcon aria-hidden="true" className="size-3.5 [--solar-stroke-width:2]" />
+        </span>
       </Delay>
       <Delay
         ms={1100}
@@ -153,7 +156,7 @@ export function RouteArt() {
       <div className="grid grid-cols-2 gap-2">
         {[
           { label: "Maps", icon: <MapArrowRightIcon /> },
-          { label: "Yango", icon: <TaxiGlyph className="h-[18px]! w-auto!" /> },
+          { label: "Yango", icon: <YangoLogo className="size-[22px] rounded-[6px]" /> },
         ].map((item) => (
           <span
             key={item.label}

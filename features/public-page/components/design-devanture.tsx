@@ -46,7 +46,7 @@ export function DesignDevanture({
       />
       <div className="relative h-[372px] overflow-hidden @3xl/page:h-[460px]">
         <div className="tm-cover absolute inset-0 mask-[linear-gradient(180deg,#000_46%,transparent_97%)]">
-          <CoverPhoto page={page} />
+          <CoverPhoto page={page} small={embedded} />
           <span className="absolute inset-0 bg-linear-to-b from-black/30 via-transparent via-45% to-transparent" />
         </div>
         <Awning />
@@ -63,10 +63,7 @@ export function DesignDevanture({
         <header className="-mt-[104px] px-5 @3xl/page:sticky @3xl/page:top-20 @3xl/page:self-start @3xl/page:px-0">
           <div className="flex items-end justify-between gap-4">
             <div className="min-w-0 pb-1">
-              <Title
-                data-title=""
-                className="tm-enter text-[38px] leading-[1.02] font-[580] tracking-[-0.04em] text-balance"
-              >
+              <Title data-title="" className="text-[38px] leading-[1.02] font-[580] tracking-[-0.04em] text-balance">
                 {page.name}
               </Title>
             </div>

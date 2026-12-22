@@ -42,7 +42,7 @@ export function DesignComptoir({
       />
       <div className="relative h-[290px] overflow-hidden @3xl/page:h-[340px]">
         <div className="tm-cover absolute inset-0 mask-[linear-gradient(180deg,#000_30%,transparent_96%)]">
-          <CoverPhoto page={page} />
+          <CoverPhoto page={page} small={embedded} />
           <span className="absolute inset-0 bg-linear-to-b from-black/25 to-transparent to-40%" />
         </div>
       </div>
@@ -55,7 +55,7 @@ export function DesignComptoir({
             </span>
             <Title
               data-title=""
-              className="tm-enter mt-3.5 text-[31px] leading-[1.06] font-[570] tracking-[-0.035em] text-balance [--i:1]"
+              className="mt-3.5 text-[31px] leading-[1.06] font-[570] tracking-[-0.035em] text-balance"
             >
               {page.name}
             </Title>

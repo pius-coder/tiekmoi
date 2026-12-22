@@ -17,7 +17,7 @@ import { WeekBand } from "./live";
 import { ShopMark } from "./marks";
 import { OrderStepper } from "./order";
 import type { TabDef } from "./page-tabs";
-import { PaymentLogos } from "./payments";
+import { PaymentLogos, YangoLogo } from "./payments";
 
 /*
  * Le contenu des onglets. Les données et les règles sont communes ; chaque style choisit sa
@@ -231,12 +231,11 @@ export function AccessPanel({
             <a
               href={model.yangoHref}
               rel="noopener noreferrer"
-              className={cn(surfaceLink, "justify-between ps-2 pe-4")}
+              aria-label="Y aller en Yango"
+              className={cn(surfaceLink, "h-14 justify-start gap-3 ps-2 pe-4")}
             >
-              <span className="flex min-w-0 items-center gap-3">
-                <TaxiGlyph className="h-8! w-auto! shrink-0" />
-                <span className="truncate">Y aller en Yango</span>
-              </span>
+              <YangoLogo className="size-10 rounded-full" />
+              <span className="flex-1 truncate">Y aller</span>
               <AltArrowRightIcon className="text-text-tertiary" />
             </a>
           ) : null}
@@ -298,29 +297,6 @@ export function AccessPanel({
         </p>
       ) : null}
     </section>
-  );
-}
-
-/** Le taxi jaune, vu de côté : il dit « course » sans emprunter le logo de Yango. */
-export function TaxiGlyph({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 64 40" aria-hidden="true" className={className}>
-      <rect x="25" y="3" width="12" height="5" rx="1.6" className="fill-text-primary" />
-      <path
-        d="M4 28C3 22 5 19 10 18L18 16.5C22 10 26 8 32 8H38C43 8 47 11 51 16.5L57 18C60 19 61 21 61 26C61 29 60 30 57 30H7C5 30 4 29.5 4 28Z"
-        className="fill-gold-solid"
-      />
-      <path
-        d="M21.5 16.5C24.5 12.5 27 11 31 11V16.5ZM34 11H37.5C41.5 11 44.5 13 47.5 16.5H34Z"
-        className="fill-text-on-paper"
-      />
-      {[17, 48].map((x) => (
-        <g key={x}>
-          <circle cx={x} cy="30" r="5.5" className="fill-text-on-paper" />
-          <circle cx={x} cy="30" r="2.2" className="fill-paper" />
-        </g>
-      ))}
-    </svg>
   );
 }
 
@@ -483,20 +459,29 @@ export function buildTabs(
 }
 
 /** Photo de couverture : la petite version tout de suite, la grande si l'écran la mérite. */
-export function CoverPhoto({ page, className }: { page: PublicPage; className?: string }) {
+export function CoverPhoto({
+  page,
+  small = false,
+  className,
+}: {
+  page: PublicPage;
+  /** Dans un téléphone dessiné : la petite version suffit. */
+  small?: boolean;
+  className?: string;
+}) {
   const photo = page.gallery[0];
-  const src = page.cover ?? photo?.url;
+  const src = page.cover ?? (small ? photo?.thumb : undefined) ?? photo?.url;
   if (!src) return null;
   return (
     <>
       {/* oxlint-disable-next-line nextjs/no-img-element -- photos WebP en deux tailles, sans surcoût client */}
       <img
         src={src}
-        srcSet={!page.cover && photo?.thumb ? `${photo.thumb} 480w, ${photo.url} 1200w` : undefined}
+        srcSet={!page.cover && !small && photo?.thumb ? `${photo.thumb} 480w, ${photo.url} 1200w` : undefined}
         sizes="(min-width: 48rem) 1200px, 100vw"
         alt=""
         aria-hidden="true"
-        fetchPriority="high"
+        fetchPriority={small ? "auto" : "high"}
         decoding="async"
         className={cn("size-full object-cover", className)}
       />

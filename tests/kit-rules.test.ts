@@ -63,6 +63,11 @@ describe("Règles du kit", () => {
     expect(offenders.map((f) => f.path).filter((path) => !path.startsWith("app/design"))).toEqual([]);
   });
 
+  it("aucun emoji ni pictogramme de texte : des icônes ou le vrai logo (D-042)", () => {
+    const pictographs = /[\u2600-\u27bf\u2b00-\u2bff\u{1f000}-\u{1faff}]/u;
+    expect(files.filter(({ source }) => pictographs.test(source)).map((f) => f.path)).toEqual([]);
+  });
+
   it("aucun Liquid Glass : pas de réfraction (feDisplacementMap) hors des bords de réserve Ndop", () => {
     const offenders = files.filter(
       ({ path, source }) => source.includes("feDisplacementMap") && !path.endsWith("ndop.tsx"),

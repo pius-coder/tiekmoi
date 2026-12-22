@@ -409,6 +409,13 @@
   }
 }
 
+/* Premier écran : déplacement seul. Partir d'une opacité nulle retarderait l'affichage mesuré du titre. */
+@keyframes settle {
+  from {
+    translate: 0 0.75rem;
+  }
+}
+
 @keyframes pop {
   from {
     opacity: 0;

@@ -7,8 +7,8 @@ import type { PaymentMethod } from "../types";
 /*
  * Les moyens de paiement acceptés. On les reconnaît à leur logo, pas à leur nom : les deux
  * portefeuilles mobiles montrent leur image (public/payments/), les autres une icône. Les
- * logos restent la propriété de MTN et d'Orange ; ils disent seulement ce que le commerce
- * accepte.
+ * logos restent la propriété de MTN, d'Orange et de Yango ; ils disent seulement ce que le
+ * commerce accepte, ou ce que le bouton ouvre.
  */
 const methods: Record<PaymentMethod, { label: string; src?: string; icon?: React.ReactNode }> = {
   momo: { label: "MTN MoMo", src: "/payments/mtn-momo.webp" },
@@ -47,5 +47,23 @@ export function PaymentLogos({ accepted, className }: { accepted: readonly Payme
         );
       })}
     </ul>
+  );
+}
+
+/** Le logo de Yango, sur le bouton qui ouvre la course. Décoratif : le bouton porte le nom. */
+export function YangoLogo({ className }: { className?: string }) {
+  return (
+    <>
+      {/* oxlint-disable-next-line nextjs/no-img-element -- logo WebP de 216 px, sans surcoût client */}
+      <img
+        src="/partners/yango.webp"
+        alt=""
+        width={40}
+        height={40}
+        loading="lazy"
+        decoding="async"
+        className={cn("shrink-0 object-cover", className)}
+      />
+    </>
   );
 }

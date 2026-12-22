@@ -8,10 +8,12 @@ import * as React from "react";
 import { useIsland } from "@/components/ui/island";
 import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/utils";
-import { QrSheet } from "../components/qr-sheet";
 import { computePageAccentTheme, buildVCard } from "../utils";
 import type { PublicPage } from "../types";
 import { LiveDot, useLive } from "./live";
+
+/* La feuille QR (et sa bibliothèque) ne se charge qu'au premier appui : elle ne pèse rien à l'arrivée. */
+const QrSheet = React.lazy(() => import("./qr-sheet").then((module) => ({ default: module.QrSheet })));
 
 /* Partager, enregistrer le contact, afficher le QR code : une seule logique pour les trois designs. */
 
@@ -94,6 +96,7 @@ export function TopBar({
   const root = React.useRef<HTMLDivElement>(null);
   const [collapsed, setCollapsed] = React.useState(false);
   const [qr, setQr] = React.useState(false);
+  const [qrAsked, setQrAsked] = React.useState(false);
   const { share, saveContact, done } = usePageActions(page, pageUrl);
   const live = useLive(page.hours, page.timezone);
 
@@ -165,7 +168,15 @@ export function TopBar({
             >
               <Swap on={done === "contact"} a={<UserPlusIcon />} b={<CheckIcon />} />
             </button>
-            <button type="button" onClick={() => setQr(true)} aria-label="Afficher le QR code" className={button}>
+            <button
+              type="button"
+              onClick={() => {
+                setQrAsked(true);
+                setQr(true);
+              }}
+              aria-label="Afficher le QR code"
+              className={button}
+            >
               <QrCodeIcon />
             </button>
             <button type="button" onClick={share} aria-label="Partager la page" className={button}>
@@ -174,15 +185,19 @@ export function TopBar({
           </span>
         </div>
       </div>
-      <QrSheet
-        open={qr}
-        onOpenChange={setQr}
-        url={pageUrl}
-        pageName={page.name}
-        slug={page.slug}
-        qrInk={computePageAccentTheme(page.accent).qrInk}
-        logo={page.logo}
-      />
+      {qrAsked ? (
+        <React.Suspense fallback={null}>
+          <QrSheet
+            open={qr}
+            onOpenChange={setQr}
+            url={pageUrl}
+            pageName={page.name}
+            slug={page.slug}
+            qrInk={computePageAccentTheme(page.accent).qrInk}
+            logo={page.logo}
+          />
+        </React.Suspense>
+      ) : null}
     </div>
   );
 }
