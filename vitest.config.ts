@@ -7,7 +7,13 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   plugins: [react()],
   resolve: {
-    alias: { "@": fileURLToPath(new URL(".", import.meta.url)) },
+    alias: {
+      "@": fileURLToPath(new URL(".", import.meta.url)),
+      /* `next` n'est pas installé : le vrai code de vinext, pour tester `notFound()` et ses codes. */
+      "next/navigation": fileURLToPath(
+        new URL("./node_modules/vinext/dist/shims/navigation-errors.js", import.meta.url),
+      ),
+    },
   },
   test: {
     environment: "happy-dom",

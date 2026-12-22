@@ -13,8 +13,12 @@ const files = [
   "features/marketing/showcase",
   "features/public-page",
   "features/public-page/components",
+  "features/errors",
+  "app",
   "app/design",
+  "app/design/erreurs",
   "app/(marketing)",
+  "app/(public)/b",
   "app/(public)/b/[slug]",
 ].flatMap((dir) =>
   readdirSync(join(root, dir))

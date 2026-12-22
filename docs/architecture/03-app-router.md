@@ -12,9 +12,9 @@ du playground a un usage précis dans tiekMoi. Aucune n'est utilisée « pour la
 | **Parallel Routes** `@slot` | Plusieurs zones naviguent indépendamment | Tableau de bord analytics : `@traffic`, `@actions`, `@sources`, chacun avec ses onglets et son propre `loading.tsx` |
 | **Intercepting Routes** `(.)` | Ouvrir une URL en modale pendant la navigation, page complète au chargement direct | Galerie publique (`@modal/(.)photo/[index]`), création de page (`@modal/(.)new`), aperçu d'un QR code |
 | **loading.tsx** | Fallback immédiat, navigation instantanée vers une route dynamique | Toutes les routes du tableau de bord et de la console opérateur |
-| **error.tsx** | Erreur contenue au segment, le reste reste utilisable, bouton de reprise | Un `error.tsx` par zone ; un par slot analytics, pour qu'une requête en échec ne vide pas tout le tableau de bord |
-| **not-found.tsx** + `notFound()` | Fallback de segment | Page publique absente ou dépubliée ; espace auquel l'utilisateur n'appartient pas (404, pas 403) |
-| `forbidden.tsx` / `unauthorized.tsx` | Fallbacks 403 / 401 (supportés par vinext) | 403 : rôle insuffisant dans un espace dont on est membre. 401 : session absente sur une action. **À vérifier** : Next.js exige `experimental.authInterrupts`. |
+| **error.tsx** | Erreur contenue au segment, le reste reste utilisable, bouton de reprise | EN PLACE : racine, `(marketing)`, `/b/` (`features/errors/`, D-043). Un `error.tsx` par zone ; un par slot analytics, pour qu'une requête en échec ne vide pas tout le tableau de bord |
+| **not-found.tsx** + `notFound()` | Fallback de segment. Sous un `loading.tsx`, la réponse part en 200 : vérifier l'existence dans le `layout.tsx` du segment (D-043) | Page publique absente ou dépubliée ; espace auquel l'utilisateur n'appartient pas (404, pas 403) |
+| `forbidden.tsx` / `unauthorized.tsx` | Fallbacks 403 / 401 (supportés par vinext) | 403 : rôle insuffisant dans un espace dont on est membre. 401 : session absente sur une action. EN PLACE à la racine ; vérifié : vinext sert les codes 401 et 403 sans option. |
 | **Cached Routes** (`'use cache'` en tête de fichier) | Segment prérendu, servi depuis le CDN | Pages vitrine `(marketing)` |
 | **Cached Components** | Un composant RSC mis en cache selon ses props | Blocs publics lourds et stables : galerie, horaires |
 | **Cached Functions** | Résultat d'une fonction en cache, invalidable par `cacheTag` | `getPublishedPage(slug)` avec `cacheTag('page:'+id)` ; invalidé par `revalidateTag` à chaque publication |
@@ -32,8 +32,9 @@ du playground a un usage précis dans tiekMoi. Aucune n'est utilisée « pour la
 ```text
 app/
 ├── layout.tsx                     # <html lang="fr">, polices, ThemeProvider, Toaster
-├── global-error.tsx
-├── not-found.tsx
+├── global-error.tsx · error.tsx          # EN PLACE : textes dans features/errors/content.ts
+├── not-found.tsx · forbidden.tsx · unauthorized.tsx  # EN PLACE
+├── design/erreurs/                # EN PLACE : catalogue des pages d'erreur (noindex)
 ├── robots.ts · sitemap.ts · manifest.ts   # SEO (10)
 ├── llms.txt/route.ts              # résumé pour les moteurs de réponse (10)
 │
@@ -58,11 +59,11 @@ app/
 │   └── invitation/[token]/page.tsx
 │
 ├── (public)/                      # pages des établissements, sans chrome tiekMoi
+│   ├── b/not-found.tsx · b/error.tsx  # EN PLACE : au-dessus de [slug], couvrent son layout
 │   ├── b/[slug]/
-│   │   ├── layout.tsx             # thème de la page (accent), slot @modal
+│   │   ├── layout.tsx             # EN PLACE : existence du commerce (404) ; ensuite slot @modal
 │   │   ├── page.tsx               # getPublishedPage() en cache + îlots client
 │   │   ├── loading.tsx
-│   │   ├── not-found.tsx          # « page introuvable ou retirée »
 │   │   ├── opengraph-image.tsx    # À vérifier : next/og s'appuie sur resvg
 │   │   ├── photo/[index]/page.tsx # photo plein écran (chargement direct)
 │   │   ├── @modal/

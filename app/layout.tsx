@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { UIProvider } from "@/components/ui/provider";
+import { themeScript } from "@/lib/theme-script";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,9 +18,6 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: dark)", color: "#080a0f" },
   ],
 };
-
-/* Applique le thème choisi avant le premier rendu, pour éviter un éclair du mauvais thème. */
-const themeScript = `try{var t=localStorage.getItem("tiekmoi:theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

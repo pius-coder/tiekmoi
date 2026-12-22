@@ -186,6 +186,12 @@ export function DesignBoard() {
               {label}
             </a>
           ))}
+          <a
+            href="/design/erreurs"
+            className="shrink-0 rounded-full bg-bg-fill px-3.5 py-1.5 text-subhead font-medium text-text-secondary transition-[scale,background-color] duration-150 ease-out hover:bg-bg-fill-strong pressed:scale-[0.96]"
+          >
+            Pages d&apos;erreur
+          </a>
         </nav>
 
         <NdopSection />
