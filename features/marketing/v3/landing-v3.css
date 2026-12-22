@@ -1,0 +1,113 @@
+/* Landing, version 3 : scènes et animations liées au défilement. */
+
+@keyframes v3-phone-in {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+    scale: 0.985;
+    filter: blur(6px);
+  }
+}
+.v3-phone-in {
+  animation: v3-phone-in 0.6s var(--spring) both;
+}
+
+/* Le taxi traverse une fois en arrivant, freine, repart quand on défile. */
+@keyframes taxi-in {
+  from {
+    translate: -220px 0;
+  }
+  to {
+    translate: 9vw 0;
+  }
+}
+@keyframes taxi-go {
+  to {
+    translate: 118vw 0;
+  }
+}
+@keyframes taxi-wheel {
+  from {
+    rotate: -1080deg;
+  }
+}
+.taxi {
+  translate: 9vw 0;
+  animation: taxi-in 2.6s cubic-bezier(0.16, 0.84, 0.3, 1) 0.5s backwards;
+}
+.taxi-wheel {
+  animation: taxi-wheel 2.6s cubic-bezier(0.16, 0.84, 0.3, 1) 0.5s backwards;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .taxi {
+      animation:
+        taxi-in 2.6s cubic-bezier(0.16, 0.84, 0.3, 1) 0.5s backwards,
+        taxi-go linear forwards;
+      animation-timeline: auto, scroll(root);
+      animation-range:
+        normal,
+        60px 900px;
+      animation-composition: replace, replace;
+    }
+
+    /* Le comptoir : les objets rejoignent le téléphone quand on défile. */
+    .v3-gather {
+      animation: v3-gather linear both;
+      animation-timeline: scroll(root);
+      animation-range: 40px 620px;
+    }
+
+    /* Le quartier : le trajet avance avec le défilement. */
+    .v3-route {
+      stroke-dasharray: 1 1;
+      animation: v3-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 40% exit 10%;
+    }
+
+    .v3-rise {
+      animation: v3-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes v3-gather {
+  60% {
+    opacity: 1;
+  }
+  to {
+    translate: var(--gx, 0) var(--gy, 0);
+    scale: 0.42;
+    rotate: 0deg;
+    opacity: 0;
+  }
+}
+@keyframes v3-rise {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+  }
+}
+
+/* Le reçu sort de la fente, ligne à ligne. */
+@keyframes v3-print {
+  from {
+    translate: 0 -100%;
+  }
+}
+.v3-print {
+  animation: v3-print 2.2s steps(14) 0.5s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v3-phone-in,
+  .taxi,
+  .taxi-wheel,
+  .v3-print {
+    animation: none;
+  }
+}

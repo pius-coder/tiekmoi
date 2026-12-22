@@ -1,0 +1,193 @@
+"use client";
+
+import { AddIcon } from "@solar-icons/react/linear/add";
+import { MinusIcon } from "@solar-icons/react/linear/minus";
+import * as React from "react";
+import { haptic } from "@/lib/haptics";
+import { cn } from "@/lib/utils";
+import { WhatsAppBrandIcon } from "../brand-icons";
+import { safeWhatsappUrl } from "../utils";
+import { fcfa, type PageV3, type Service } from "./data";
+
+/*
+ * La commande composée : on touche des articles, le total monte, et WhatsApp s'ouvre avec le
+ * message déjà écrit. Ni compte, ni paiement en ligne : le commerçant confirme lui-même. Le
+ * lien passe par safeWhatsappUrl (RG-12).
+ */
+
+type Basket = Record<string, number>;
+
+interface OrderApi {
+  basket: Basket;
+  count: number;
+  total: number;
+  minutes: number;
+  add: (id: string, delta: number) => void;
+}
+
+const OrderContext = React.createContext<OrderApi | null>(null);
+
+export function useOrder() {
+  const api = React.use(OrderContext);
+  if (!api) throw new Error("useOrder doit être appelé dans un OrderProvider");
+  return api;
+}
+
+export function OrderProvider({
+  services,
+  initial = {},
+  children,
+}: {
+  services: readonly Service[];
+  /** Articles déjà choisis (démonstration). */
+  initial?: Basket;
+  children: React.ReactNode;
+}) {
+  const [basket, setBasket] = React.useState<Basket>(initial);
+  const add = React.useCallback((id: string, delta: number) => {
+    haptic("selection");
+    setBasket((previous) => {
+      const next = Math.max(0, Math.min(20, (previous[id] ?? 0) + delta));
+      return { ...previous, [id]: next };
+    });
+  }, []);
+  const api = React.useMemo<OrderApi>(() => {
+    const chosen = services.map((service) => ({ service, n: basket[service.id] ?? 0 }));
+    return {
+      basket,
+      add,
+      count: chosen.reduce((sum, { n }) => sum + n, 0),
+      total: chosen.reduce((sum, { service, n }) => sum + n * service.price, 0),
+      minutes: chosen.reduce((sum, { service, n }) => sum + n * (service.minutes ?? 0), 0),
+    };
+  }, [add, basket, services]);
+  return <OrderContext value={api}>{children}</OrderContext>;
+}
+
+/** Le message WhatsApp de la commande : une ligne par article, puis le total. */
+export function orderMessage(page: PageV3, basket: Basket): string {
+  const lines = page.extra.services
+    .filter((service) => (basket[service.id] ?? 0) > 0)
+    .map((service) => `• ${basket[service.id]} × ${service.name} (${fcfa(service.price * basket[service.id])})`);
+  if (lines.length === 0) return page.whatsappMessage ?? `Bonjour ${page.name},`;
+  const total = page.extra.services.reduce((sum, service) => sum + service.price * (basket[service.id] ?? 0), 0);
+  const intent = page.extra.orderVerb === "Commander" ? "je voudrais commander" : "je voudrais réserver";
+  return `Bonjour ${page.name}, ${intent} :\n${lines.join("\n")}\nTotal : ${fcfa(total)}\nEst-ce possible ?`;
+}
+
+/** Un nombre dont seul ce qui change bouge. */
+export function Rolling({ value, className }: { value: string; className?: string }) {
+  return (
+    <span className={cn("tabular", className)}>
+      <span className="sr-only">{value}</span>
+      <span aria-hidden="true">
+        {[...value].map((char, index) => (
+          <span key={`${index - value.length}-${char}`} className="v3-digit whitespace-pre">
+            {char}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
+
+/** Le bouton d'un article : « + », puis un compteur qui s'ouvre vers la gauche. */
+export function OrderStepper({ service }: { service: Service }) {
+  const { basket, add } = useOrder();
+  const n = basket[service.id] ?? 0;
+  const button =
+    "grid size-9 place-items-center rounded-full transition-[scale,background-color,opacity,translate] duration-200 ease-out pressed:scale-[0.9] [--solar-stroke-width:2] [&_svg]:size-[17px] relative after:absolute after:-inset-1";
+  return (
+    <span className="relative flex h-9 w-[104px] shrink-0 items-center justify-end">
+      <span
+        aria-hidden="true"
+        className={cn(
+          "absolute inset-0 origin-right rounded-full bg-(--page-accent-subtle) transition-[clip-path,opacity] duration-400 ease-spring",
+          n > 0 ? "opacity-100 [clip-path:inset(0_round_18px)]" : "opacity-0 [clip-path:inset(0_0_0_68px_round_18px)]",
+        )}
+      />
+      <button
+        type="button"
+        inert={n === 0}
+        aria-label={`Retirer un ${service.name}`}
+        onClick={() => add(service.id, -1)}
+        className={cn(button, "text-(--page-accent-text)", n === 0 && "translate-x-5 opacity-0")}
+      >
+        <MinusIcon />
+      </button>
+      <span
+        className={cn(
+          "relative w-8 text-center text-[15px] font-[560] text-(--page-accent-text) transition-[opacity,translate] duration-200",
+          n === 0 && "translate-x-3 opacity-0",
+        )}
+        aria-live="polite"
+      >
+        <Rolling value={String(n)} />
+      </span>
+      <button
+        type="button"
+        aria-label={`Ajouter ${service.name}`}
+        onClick={() => add(service.id, 1)}
+        className={cn(
+          button,
+          n > 0 ? "text-(--page-accent-text)" : "bg-bg-fill text-text-primary hover:bg-bg-fill-strong",
+        )}
+      >
+        <AddIcon />
+      </button>
+    </span>
+  );
+}
+
+const duration = (minutes: number) => {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return h === 0 ? `${m} min` : m === 0 ? `${h} h` : `${h} h ${String(m).padStart(2, "0")}`;
+};
+
+/**
+ * L'action principale de la page. Vide : « WhatsApp ». Avec des articles : le nombre, le
+ * verbe et le total, dans le même bouton, qui ne change pas de place.
+ */
+export function OrderButton({
+  page,
+  className,
+  idleLabel = "Écrire sur WhatsApp",
+}: {
+  page: PageV3;
+  className?: string;
+  idleLabel?: string;
+}) {
+  const { basket, count, total, minutes } = useOrder();
+  const href = safeWhatsappUrl(page.whatsapp || page.phone, orderMessage(page, basket));
+  if (!href) return null;
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn(
+        "btn-solid flex min-w-0 items-center justify-center gap-2.5 rounded-full font-[550] whitespace-nowrap select-none",
+        "[--btn-color:var(--color-whatsapp-solid)] [--btn-color-hover:color-mix(in_oklab,var(--color-whatsapp-solid),black_6%)]",
+        "transition-[scale] duration-200 ease-out pressed:scale-[0.97] [&_svg]:size-5 [&_svg]:shrink-0",
+        className,
+      )}
+    >
+      <WhatsAppBrandIcon />
+      {count === 0 ? (
+        <span key="idle" className="v3-digit truncate">
+          {idleLabel}
+        </span>
+      ) : (
+        <span key="order" className="flex min-w-0 items-center gap-2">
+          <span className="truncate">{page.extra.orderVerb}</span>
+          <span aria-hidden="true" className="opacity-50">
+            ·
+          </span>
+          <Rolling value={fcfa(total)} />
+          {minutes > 0 ? <span className="opacity-75">· {duration(minutes)}</span> : null}
+        </span>
+      )}
+    </a>
+  );
+}
