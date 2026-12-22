@@ -7,24 +7,21 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   plugins: [react()],
   resolve: {
-    alias: {
-      "@": fileURLToPath(new URL(".", import.meta.url)),
+    /* Mêmes alias que tsconfig.json : les routes à la racine, tout le reste dans src/. L'ordre compte. */
+    alias: [
+      { find: /^@\/app\//, replacement: fileURLToPath(new URL("./app/", import.meta.url)) },
+      { find: /^@\//, replacement: fileURLToPath(new URL("./src/", import.meta.url)) },
       /* `next` n'est pas installé : le vrai code de vinext, pour tester `notFound()` et ses codes. */
-      "next/navigation": fileURLToPath(
-        new URL("./node_modules/vinext/dist/shims/navigation-errors.js", import.meta.url),
-      ),
-    },
+      {
+        find: "next/navigation",
+        replacement: fileURLToPath(new URL("./node_modules/vinext/dist/shims/navigation-errors.js", import.meta.url)),
+      },
+    ],
   },
   test: {
     environment: "happy-dom",
     setupFiles: ["./tests/setup.ts"],
-    include: [
-      "components/**/*.test.{ts,tsx}",
-      "features/**/*.test.{ts,tsx}",
-      "app/**/*.test.{ts,tsx}",
-      "lib/**/*.test.ts",
-      "tests/**/*.test.{ts,tsx}",
-    ],
+    include: ["src/**/*.test.{ts,tsx}", "app/**/*.test.{ts,tsx}", "tests/**/*.test.{ts,tsx}"],
     css: false,
     restoreMocks: true,
   },

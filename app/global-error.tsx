@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Crash } from "@/features/errors/crash";
 import { themeScript } from "@/lib/theme-script";
-import "./globals.css";
+import "@/styles/globals.css";
 
 /* Dernier filet : le layout racine lui-même a échoué, cette page refait donc tout le document. */
 export default function GlobalError({ error }: { error: Error & { digest?: string } }) {

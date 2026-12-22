@@ -1,14 +1,14 @@
-# components/ui/AGENTS.md
+# src/components/ui/AGENTS.md
 
-Scoped rules for `components/ui/` (Ndop UI Kit on Base UI + Tailwind CSS v4).
+Scoped rules for `src/components/ui/` (Ndop UI Kit on Base UI + Tailwind CSS v4).
 
 ## Primitives & Architecture
 - **Base UI only (`@base-ui/react`)**: compose with the `render` prop (`render={<a />}`), never `asChild`; style states with `data-*` attributes. Never introduce `@radix-ui/*`, `vaul`, or `cmdk` (D-009).
-- **Product-agnostic**: `components/ui/` must never import `features/*`, `lib/dal/*`, `lib/db/*`, or `lib/auth/*` (enforced by `bun run check:arch`).
+- **Product-agnostic**: `src/components/ui/` must never import `src/features/*`, `src/lib/dal/*`, `src/lib/db/*`, or `src/lib/auth/*` (enforced by `bun run check:arch`).
 - **RSC-safe styling split**: keep `cva` variant helpers (`button-variants.ts`) out of `"use client"` modules so Server Components (`MarketingHeader`, landing pages) can style `<Link>`/`<a>` without hydrating client code.
 
 ## Visual & Token Rules (D-020, D-021, D-022)
-- Edit colors only in `design/colors.json` and regenerate via `bun run tokens`; never hand-edit `app/styles/tokens.css` (ignored in `.prettierignore` so `tokens --check` matches byte-for-byte).
+- Edit colors only in `src/design/colors.json` and regenerate via `bun run tokens`; never hand-edit `src/styles/tokens.css` (ignored in `.prettierignore` so `tokens --check` matches byte-for-byte).
 - Never use raw Tailwind palette utilities (`bg-blue-500`, `text-gray-600`, etc.) or emojis as UI icons; use measured tokens and `@solar-icons/react` (Linear default, Bold active).
 - Colour roles are strict (D-038): `accent-*` = action or active state only; Ndop and illustration strokes = `decor`/`decor-strong`; stitching = `gold`; large fills = `panel`; QR/receipt = `paper`. No OKLCH literal inside a class.
 - Follow iOS 26/27 shapes with simple frosted blur (`material-*`), never Liquid Glass (`feDisplacementMap` is allowed only inside `ndop.tsx`).

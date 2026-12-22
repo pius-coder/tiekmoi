@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DesignBoard } from "./board";
+import { DesignBoard } from "@/features/design/board";
 
 export const metadata: Metadata = {
   title: "UI Kit",

@@ -82,7 +82,7 @@ Règles de contenu :
 - **Réponse d'abord** : le premier paragraphe répond à la question ; tableaux et listes pour
   les comparaisons (c'est ce que les moteurs de réponse citent).
 - **Date de mise à jour visible** et contenus rafraîchis quand les positions baissent.
-- Contenus en **modules TypeScript typés** dans `content/` (D-035) : titre, description, requête visée,
+- Contenus en **modules TypeScript typés** dans `src/content/` (D-035) : titre, description, requête visée,
   date, réponse, sections, FAQ, liens. Un agent les écrit dans une PR ; la route, le sitemap, `llms.txt`
   et le JSON-LD suivent. MDX reste possible plus tard (dépendance `@mdx-js/rollup` à approuver).
 - **Chaque chiffre est vérifiable** : un test compare les volumes affichés à `seo/keywords.csv`. Un fait sur un
@@ -93,11 +93,11 @@ Règles de contenu :
 | Élément | Implémentation | Statut |
 |---|---|---|
 | Métadonnées | Metadata API (`app/layout.tsx`, `app/(marketing)/page.tsx`) : `metadataBase` = `SITE_URL`, modèle de titre `%s · tiekMoi`, `alternates.canonical`, Open Graph, Twitter, `app/icon.svg` | **En place (accueil)** |
-| Sitemap | `app/sitemap.ts` : accueil, tarifs, index et 13 pages de contenu, depuis `content/index.ts` ; les pages `/b/` indexables s'ajouteront depuis D1 (T-016) | **En place** / À faire (`/b/`) |
+| Sitemap | `app/sitemap.ts` : accueil, tarifs, index et 13 pages de contenu, depuis `src/content/index.ts` ; les pages `/b/` indexables s'ajouteront depuis D1 (T-016) | **En place** / À faire (`/b/`) |
 | robots.txt | `app/robots.ts` : autorise `/`, `/b/` ; interdit `/app`, `/admin`, `/api`, `/s/`, `/design` ; déclare le sitemap | **En place** |
 | Robots d'IA | **Tous autorisés** (Q9, D-017), recherche et entraînement, sur tout le site public. `robots.ts` ne les interdit pas. Zone `tiekmoi.com` vérifiée le 2026-12-21 : aucun robot bloqué dans AI Crawl Control > Security, et « Bot Preference Sync » désactivé (aucun ajout Cloudflare en tête du robots.txt, Content Signals non définis) | **Décidé, en place** |
 | `llms.txt` | `app/llms.txt/route.ts` : résumé et liens, tirés des mêmes contenus. Effet non prouvé | **En place** |
-| Données structurées | `features/marketing/json-ld.tsx` (accueil), `lib/seo/structured-data.ts` (`BreadcrumbList`, `Article`, `FAQPage`, plus `WebApplication` pour les outils et `ItemList` pour les index), `features/public-page/json-ld.tsx` (`LocalBusiness`) ; `<` échappé | **En place** |
+| Données structurées | `src/features/marketing/json-ld.tsx` (accueil), `src/lib/seo/structured-data.ts` (`BreadcrumbList`, `Article`, `FAQPage`, plus `WebApplication` pour les outils et `ItemList` pour les index), `src/features/public-page/json-ld.tsx` (`LocalBusiness`) ; `<` échappé | **En place** |
 | Images de partage | `opengraph-image.tsx` par page client et par contenu | Proposé, **à vérifier** sur Workers |
 | Redirections | `www` → apex (`proxy.ts`), anciens slugs → 301, page supprimée → 410, pas de slash final | Proposé |
 | Vitesse | Polices auto-hébergées (Mona Sans), coquille marketing RSC sans JS ; cache pages publiques (03 §3) et `IMAGES` à activer sur `/b/*`. Cibles : LCP < 2,5 s, CLS < 0,1, INP < 200 ms | **Partiel** |
@@ -105,8 +105,8 @@ Règles de contenu :
 | Search Console | Propriété `sc-domain:tiekmoi.com` validée par DNS TXT dans Cloudflare et connectée en lecture seule à treg (n° 52326) | **En place** |
 | Bing Webmaster Tools | Import depuis Search Console. Bing alimente plusieurs moteurs de réponse (Copilot ; ChatGPT s'appuie en partie sur son index) | Proposé |
 
-Code : `lib/seo/` contient les constructeurs de métadonnées et de schema.org, et le calcul du
-score de qualité des pages clients ; `features/seo/` les composants.
+Code : `src/lib/seo/` contient les constructeurs de métadonnées et de schema.org, et le calcul du
+score de qualité des pages clients ; `src/features/seo/` les composants.
 
 ## 5. Pages clients `/b/{slug}`
 

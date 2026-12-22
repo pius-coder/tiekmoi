@@ -30,12 +30,12 @@ fiche et dans ce tableau.
 
 | Quoi | Où |
 |---|---|
-| UI kit complet, catalogue `/design` | `components/ui/`, 08 |
-| Landing | `features/marketing/` |
-| Page publique `/b/[slug]` sur données de démonstration, 3 styles | `features/public-page/` |
-| 3 outils gratuits, 5 secteurs, 3 guides, 2 comparatifs, tarifs, légal | `content/`, `features/seo/`, `features/tools/` |
-| Liste d'attente enregistrée dans D1 | `features/waitlist/`, `app/api/waitlist/`, `lib/dal/waitlist.ts` |
-| `robots.txt`, `sitemap.xml`, `llms.txt`, JSON-LD | `app/`, `lib/seo/` |
+| UI kit complet, catalogue `/design` | `src/components/ui/`, 08 |
+| Landing | `src/features/marketing/` |
+| Page publique `/b/[slug]` sur données de démonstration, 3 styles | `src/features/public-page/` |
+| 3 outils gratuits, 5 secteurs, 3 guides, 2 comparatifs, tarifs, légal | `src/content/`, `src/features/seo/`, `src/features/tools/` |
+| Liste d'attente enregistrée dans D1 | `src/features/waitlist/`, `app/api/waitlist/`, `src/lib/dal/waitlist.ts` |
+| `robots.txt`, `sitemap.xml`, `llms.txt`, JSON-LD | `app/`, `src/lib/seo/` |
 | CI, déploiement dev et production | `.github/workflows/`, 09 |
 
 ## À la charge du propriétaire
@@ -43,6 +43,6 @@ fiche et dans ce tableau.
 | Quoi | Bloque |
 |---|---|
 | Créer la redirection d'email `contact@tiekmoi.com` (Cloudflare Email Routing) : l'adresse est publiée sur les pages légales | Production |
-| Identité de l'éditeur dans `content/legal.ts` : nom ou société, adresse, immatriculation, responsable de la publication | Production |
+| Identité de l'éditeur dans `src/content/legal.ts` : nom ou société, adresse, immatriculation, responsable de la publication | Production |
 | Approuver les dépendances et bindings « Proposé » de 02 (question groupée au début du chantier) | T-001 |
 | Créer les secrets (`BETTER_AUTH_SECRET`, `TURNSTILE_SECRET`, `ANALYTICS_SQL_TOKEN`) quand l'agent les demande | T-002, T-008 |

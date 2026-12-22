@@ -69,11 +69,11 @@ flowchart TB
     subgraph W["Worker tiekmoi (vinext)"]
       PX["proxy.ts<br/>hôte, en-têtes, garde optimiste"]
       RSC["Rendu RSC / SSR<br/>app/**/page.tsx"]
-      SA["Server Actions<br/>features/*/actions.ts"]
+      SA["Server Actions<br/>src/features/*/actions.ts"]
       RH["Route handlers<br/>/api/*, /s/[code]"]
       CRON["scheduled()<br/>agrégation, purge"]
-      DAL["lib/dal<br/>autorisation + scope espace"]
-      AUTH["lib/auth<br/>Better Auth"]
+      DAL["src/lib/dal<br/>autorisation + scope espace"]
+      AUTH["src/lib/auth<br/>Better Auth"]
     end
     D1[("D1<br/>DB")]
     R2[("R2<br/>MEDIA")]
@@ -101,23 +101,23 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-  app["app/<br/>routes minces"] --> features["features/*<br/>actions, queries, composants"]
-  app --> layout["components/layout"]
-  features --> ui["components/ui<br/>UI Kit"]
-  features --> dal["lib/dal"]
-  features --> sec["lib/security"]
-  features --> tags["lib/cache-tags"]
+  app["app/<br/>routes minces"] --> features["src/features/*<br/>actions, queries, composants"]
+  app --> layout["src/components/layout"]
+  features --> ui["src/components/ui<br/>UI Kit"]
+  features --> dal["src/lib/dal"]
+  features --> sec["src/lib/security"]
+  features --> tags["src/lib/cache-tags"]
   layout --> ui
-  dal --> db["lib/db<br/>Drizzle"]
-  dal --> authz["lib/auth"]
-  features --> an["lib/analytics"]
+  dal --> db["src/lib/db<br/>Drizzle"]
+  dal --> authz["src/lib/auth"]
+  features --> an["src/lib/analytics"]
   ui -.->|"✗ interdit"| dal
   app -.->|"✗ interdit"| db
 ```
 
-Interdits vérifiables par lint (règle d'import) : `components/ui` → `lib/*` ou `features/*` ;
-`app` ou `features` → `lib/db` ; tout fichier `"use client"` → `lib/dal`, `lib/db`,
-`lib/auth`.
+Interdits vérifiables par lint (règle d'import) : `src/components/ui` → `src/lib/*` ou `src/features/*` ;
+`app` ou `features` → `src/lib/db` ; tout fichier `"use client"` → `src/lib/dal`, `src/lib/db`,
+`src/lib/auth`.
 
 ## 4. Arbre de composants
 

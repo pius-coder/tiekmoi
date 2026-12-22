@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { UIProvider } from "@/components/ui/provider";
 import { themeScript } from "@/lib/theme-script";
-import "./globals.css";
+import "@/styles/globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tiekmoi.com"),

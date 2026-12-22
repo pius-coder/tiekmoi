@@ -5,25 +5,12 @@ import { describe, expect, it } from "vitest";
 /* Règles du kit vérifiées sur le code source, pour qu'aucun composant ne les casse plus tard. */
 
 const root = join(import.meta.dirname, "..");
-const files = [
-  "components/ui",
-  "components/layout",
-  "features/marketing",
-  "features/marketing/illustrations",
-  "features/marketing/showcase",
-  "features/public-page",
-  "features/public-page/components",
-  "features/errors",
-  "app",
-  "app/design",
-  "app/design/erreurs",
-  "app/(marketing)",
-  "app/(public)/b",
-  "app/(public)/b/[slug]",
-].flatMap((dir) =>
-  readdirSync(join(root, dir))
-    .filter((f) => f.endsWith(".tsx") && !f.endsWith(".test.tsx"))
-    .map((f) => ({ path: `${dir}/${f}`, source: readFileSync(join(root, dir, f), "utf8") })),
+/* Tout le JSX du projet : un nouveau dossier est couvert sans rien ajouter ici. */
+const files = ["src", "app"].flatMap((dir) =>
+  readdirSync(join(root, dir), { recursive: true, encoding: "utf8" })
+    .map((f) => `${dir}/${f.replaceAll("\\", "/")}`)
+    .filter((path) => path.endsWith(".tsx") && !path.endsWith(".test.tsx"))
+    .map((path) => ({ path, source: readFileSync(join(root, path), "utf8") })),
 );
 const classStrings = files.flatMap(({ path, source }) =>
   [...source.matchAll(/"([^"\n]*)"/g)].map((m) => ({ path, value: m[1] })),
@@ -64,7 +51,7 @@ describe("Règles du kit", () => {
         source,
       ),
     );
-    expect(offenders.map((f) => f.path).filter((path) => !path.startsWith("app/design"))).toEqual([]);
+    expect(offenders.map((f) => f.path).filter((path) => !path.startsWith("src/features/design/"))).toEqual([]);
   });
 
   it("aucun emoji ni pictogramme de texte : des icônes ou le vrai logo (D-042)", () => {

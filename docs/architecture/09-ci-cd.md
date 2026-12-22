@@ -56,13 +56,13 @@ flowchart LR
 | Contrôle | Seuil bloquant | Statut |
 |---|---|---|
 | Types (`bun run typecheck`) | 0 erreur (`cf workers types` + `tsc --noEmit`, `strict`, pas de `any` explicite) | **En place** |
-| Lint & format (`bun run lint`, `format:check`) | 0 erreur (`oxlint --deny-warnings`), 0 écart Prettier (`app/styles/tokens.css` exclu) | **En place** |
+| Lint & format (`bun run lint`, `format:check`) | 0 erreur (`oxlint --deny-warnings`), 0 écart Prettier (`src/styles/tokens.css` exclu) | **En place** |
 | Tests d'architecture (`bun run check:arch`) | Voir §5 | **En place** (socle) |
-| Tests unitaires (`bun run test`) | 100 % verts (65 tests `happy-dom` UI/kit/landing) ; couverture ≥ 90 % sur `lib/dal` et `lib/security` dès leur création | **En place (UI)** / Prévu (DAL) |
+| Tests unitaires (`bun run test`) | 100 % verts (65 tests `happy-dom` UI/kit/landing) ; couverture ≥ 90 % sur `src/lib/dal` et `src/lib/security` dès leur création | **En place (UI)** / Prévu (DAL) |
 | Contrastes WCAG (`bun run tokens --check`) | 100 % des couleurs dans sRGB et paires au-dessus du seuil WCAG | **En place** |
 | Migrations | `drizzle-kit check` sans écart ; migration rétrocompatible (§4) | Prévu (avec D1) |
 | Build (`bun run build`) | Réussi ; budget JS page publique ≤ 60 Ko gzip hors React à contrôler sur `/b/*` | **En place** (build) |
-| Sécurité (`bun audit --audit-level=high`) | 0 vulnérabilité high+ ; revue sécurité IA sur `lib/auth`, `lib/dal`, `lib/security`, `api/` | **En place** (audit) |
+| Sécurité (`bun audit --audit-level=high`) | 0 vulnérabilité high+ ; revue sécurité IA sur `src/lib/auth`, `src/lib/dal`, `src/lib/security`, `api/` | **En place** (audit) |
 | Smoke preview / dev / prod | `/` et `/api/hello` `200 OK` ; E2E parcours complets dès le backend | **En place** (smoke HTTP) |
 | Contrôle visuel & Lighthouse | Mobile `375 px` + bureau `1440 px` (clair & sombre) sur changement UI (D-030) ; Lighthouse mobile Perf ≥ 90, A11y ≥ 95 | Manuel (Chrome) / Prévu (Lighthouse CI) |
 
@@ -71,7 +71,7 @@ Le script `bun run check` lance localement `typecheck`, `lint`, `format:check`, 
 
 ## 4. Migrations de base
 
-1. Le schéma change d'abord dans `05-merise.md`, puis dans `lib/db/schema.ts`.
+1. Le schéma change d'abord dans `05-merise.md`, puis dans `src/lib/db/schema.ts`.
 2. `drizzle-kit generate` produit le SQL dans `migrations/`, versionné et relu.
 3. Règle **expand / contract** : une migration n'enlève ni ne renomme une colonne encore lue
    par la version en production. On ajoute, on déploie, on migre les données, puis on retire
@@ -87,14 +87,14 @@ Le script `bun run check` lance localement `typecheck`, `lint`, `format:check`, 
 
 | Élément | Rôle |
 |---|---|
-| `AGENTS.md`, `app/AGENTS.md`, `components/ui/AGENTS.md` | Règles globales et par dossier (moins de 80 lignes à la racine, vérifié par `check:arch`) |
+| `AGENTS.md`, `app/AGENTS.md`, `src/components/ui/AGENTS.md` | Règles globales et par dossier (moins de 80 lignes à la racine, vérifié par `check:arch`) |
 | `.agents/memory/decisions.md` | Décisions durables, avec leur raison |
 | `.agents/skills/*` | Procédures déclenchées par l'intention |
 | `docs/architecture/` | Ce dossier : la cible, à lire avant tout chantier |
 | `docs/tasks/T-NNN.md` | Fiche de tâche : objectif, documents de référence, critères d'acceptation, tests négatifs attendus, fichiers concernés |
 
 Skills à ajouter (proposé) : `db-migration` (schéma → migration → doc), `feature-module`
-(squelette `features/<module>`), `write-tests` (unitaires et négatifs d'autorisation),
+(squelette `src/features/<module>`), `write-tests` (unitaires et négatifs d'autorisation),
 `architecture-sync` (mettre à jour ce dossier quand le code diverge), `seo-loop` (boucle SEO
 hebdomadaire, voir 10 §7).
 
@@ -105,7 +105,7 @@ hebdomadaire, voir 10 §7).
 - aucun lockfile autre que `bun.lock` (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock` interdits) ;
 - `AGENTS.md` racine strictement ≤ 80 lignes (D-002) ;
 - aucune dépendance Radix (`@radix-ui/*`, `vaul`, `cmdk`), aucun binaire natif (`sharp`, `resvg`, `@napi-rs/*`), aucune version `latest` ou `*` dans `package.json` ;
-- frontières d'imports : `components/ui/` n'importe ni `features/`, ni `lib/dal`, `lib/db`, `lib/auth` ; `app/` et `features/` n'importent jamais `lib/db` ; aucun fichier `"use client"` n'importe `lib/dal`, `lib/db` ou `lib/auth` ;
+- frontières d'imports : `src/components/ui/` n'importe ni `src/features/`, ni `src/lib/dal`, `src/lib/db`, `src/lib/auth` ; `app/` et `src/features/` n'importent jamais `src/lib/db` ; aucun fichier `"use client"` n'importe `src/lib/dal`, `src/lib/db` ou `src/lib/auth` ;
 - contrastes WCAG et génération des tokens à jour (`scripts/tokens.ts --check`) ;
 - règles UI Kit source (`tests/kit-rules.test.ts`) : pas de `squircle` sur `rounded-full`, pas de `transition-all`, pas de couleurs Tailwind brutes, pas de Liquid Glass hors `ndop.tsx`, pas de Radix.
 
@@ -113,7 +113,7 @@ hebdomadaire, voir 10 §7).
 
 - chaque dossier de premier niveau de `app/` figure dans la liste des slugs réservés ;
 - chaque route de `(dashboard)` et `(ops)` a un `loading.tsx` et un `error.tsx` dans sa zone ;
-- chaque fonction exportée de `lib/dal` prend un `AccessContext` en premier argument ;
+- chaque fonction exportée de `src/lib/dal` prend un `AccessContext` en premier argument ;
 - chaque Server Action appelle un schéma Zod avant le DAL ;
 - les tables du schéma Drizzle correspondent à la liste du MLD (05 §4) ;
 - pour chaque permission de 04 §3, un test vérifie qu'un rôle refusé reçoit 403 et qu'un

@@ -12,7 +12,7 @@ du playground a un usage précis dans tiekMoi. Aucune n'est utilisée « pour la
 | **Parallel Routes** `@slot` | Plusieurs zones naviguent indépendamment | Tableau de bord analytics : `@traffic`, `@actions`, `@sources`, chacun avec ses onglets et son propre `loading.tsx` |
 | **Intercepting Routes** `(.)` | Ouvrir une URL en modale pendant la navigation, page complète au chargement direct | Galerie publique (`@modal/(.)photo/[index]`), création de page (`@modal/(.)new`), aperçu d'un QR code |
 | **loading.tsx** | Fallback immédiat, navigation instantanée vers une route dynamique | Toutes les routes du tableau de bord et de la console opérateur |
-| **error.tsx** | Erreur contenue au segment, le reste reste utilisable, bouton de reprise | EN PLACE : racine, `(marketing)`, `/b/` (`features/errors/`, D-043). Un `error.tsx` par zone ; un par slot analytics, pour qu'une requête en échec ne vide pas tout le tableau de bord |
+| **error.tsx** | Erreur contenue au segment, le reste reste utilisable, bouton de reprise | EN PLACE : racine, `(marketing)`, `/b/` (`src/features/errors/`, D-043). Un `error.tsx` par zone ; un par slot analytics, pour qu'une requête en échec ne vide pas tout le tableau de bord |
 | **not-found.tsx** + `notFound()` | Fallback de segment. Sous un `loading.tsx`, la réponse part en 200 : vérifier l'existence dans le `layout.tsx` du segment (D-043) | Page publique absente ou dépubliée ; espace auquel l'utilisateur n'appartient pas (404, pas 403) |
 | `forbidden.tsx` / `unauthorized.tsx` | Fallbacks 403 / 401 (supportés par vinext) | 403 : rôle insuffisant dans un espace dont on est membre. 401 : session absente sur une action. EN PLACE à la racine ; vérifié : vinext sert les codes 401 et 403 sans option. |
 | **Cached Routes** (`'use cache'` en tête de fichier) | Segment prérendu, servi depuis le CDN | Pages vitrine `(marketing)` |
@@ -26,15 +26,15 @@ du playground a un usage précis dans tiekMoi. Aucune n'est utilisée « pour la
 
 ## 2. Arborescence cible
 
-`app/` ne contient que des fichiers de route minces. La logique vit dans `features/` et
-`lib/` (section 5).
+`app/` ne contient que des fichiers de route minces. La logique vit dans `src/features/` et
+`src/lib/` (section 5).
 
 ```text
 app/
 ├── layout.tsx                     # <html lang="fr">, polices, ThemeProvider, Toaster
-├── global-error.tsx · error.tsx          # EN PLACE : textes dans features/errors/content.ts
+├── global-error.tsx · error.tsx          # EN PLACE : textes dans src/features/errors/content.ts
 ├── not-found.tsx · forbidden.tsx · unauthorized.tsx  # EN PLACE
-├── design/erreurs/                # EN PLACE : catalogue des pages d'erreur (noindex)
+├── src/design/erreurs/                # EN PLACE : catalogue des pages d'erreur (noindex)
 ├── robots.ts · sitemap.ts · manifest.ts   # SEO (10)
 ├── llms.txt/route.ts              # résumé pour les moteurs de réponse (10)
 │
@@ -44,9 +44,9 @@ app/
 │   ├── tarifs/page.tsx                    # EN PLACE : plan gratuit (D-015), Pro en liste d'attente
 │   ├── exemples/page.tsx
 │   ├── outils/{page,[outil]/page}.tsx     # EN PLACE : QR, lien WhatsApp, carte QR (10)
-│   ├── secteurs/{page,[secteur]/page}.tsx # EN PLACE : contenu dans content/secteurs.ts (D-035)
-│   ├── guides/{page,[slug]/page}.tsx      # EN PLACE : contenu dans content/guides.ts
-│   ├── comparatifs/{page,[slug]/page}.tsx # EN PLACE : contenu dans content/comparatifs.ts
+│   ├── secteurs/{page,[secteur]/page}.tsx # EN PLACE : contenu dans src/content/secteurs.ts (D-035)
+│   ├── guides/{page,[slug]/page}.tsx      # EN PLACE : contenu dans src/content/guides.ts
+│   ├── comparatifs/{page,[slug]/page}.tsx # EN PLACE : contenu dans src/content/comparatifs.ts
 │   └── legal/[doc]/page.tsx               # EN PLACE : confidentialite, mentions, conditions (noindex)
 │
 ├── (auth)/                        # carte centrée, aucune navigation
@@ -172,17 +172,17 @@ Il s'exécute à chaque requête. Il reste léger et sans accès à la base.
 ## 5. Organisation du code hors `app/`
 
 ```text
-features/                  # un dossier par module (01)
+src/features/                  # un dossier par module (01)
   pages/
-    components/            # composants propres au module (RSC par défaut)
+    src/components/            # composants propres au module (RSC par défaut)
     actions.ts             # 'use server' : valide (zod) → autorise → DAL → revalidateTag
     queries.ts             # lectures, avec 'use cache' quand c'est public
     schema.ts              # schémas zod partagés formulaire / action
   workspaces/  media/  links/  analytics/  moderation/  auth/
-components/
+src/components/
   ui/                      # UI Kit (Base UI + tokens), sans logique métier (08)
   layout/                  # coquilles : Sidebar, Topbar, PublicShell
-lib/
+src/lib/
   db/schema.ts             # schéma Drizzle = MPD (05)
   db/client.ts             # drizzle(env.DB)
   dal/                     # SEUL accès à la base, scope espace obligatoire (04)
@@ -195,8 +195,8 @@ migrations/                # SQL généré par drizzle-kit, appliqué par la CI 
 ```
 
 Règles de dépendance (vérifiées en revue, voir le diagramme de paquets en 06) :
-`app → features → (components, lib)` ; `components/ui` n'importe rien de `features` ni de
-`lib/dal` ; seul `lib/dal` importe `lib/db`.
+`app → features → (components, lib)` ; `src/components/ui` n'importe rien de `features` ni de
+`src/lib/dal` ; seul `src/lib/dal` importe `src/lib/db`.
 
 ## 6. Mots réservés pour les slugs
 
@@ -204,5 +204,5 @@ Un slug de page ou d'espace ne peut pas valoir un segment de premier niveau ni u
 réservé : `b`, `s`, `app`, `admin`, `api`, `connexion`, `inscription`, `tarifs`, `exemples`,
 `legal`, `bienvenue`, `compte`, `media`, `medias`, `new`, `static`, `_next`, `assets`,
 `www`, `support`, `aide`, `blog`, `tiekmoi`, `outils`, `secteurs`, `guides`, `comparatifs`,
-`villes`. La liste vit dans `lib/security/reserved.ts`
+`villes`. La liste vit dans `src/lib/security/reserved.ts`
 et un test vérifie qu'elle couvre chaque dossier de premier niveau de `app/`.

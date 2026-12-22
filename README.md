@@ -16,7 +16,7 @@ bun install
 bun run dev          # serveur de développement
 bun run check        # suite complète (types, lint, format, arch, tests, tokens, build)
 bun run test         # tests Vitest (composants, règles du kit, landing)
-bun run tokens       # régénérer app/styles/tokens.css depuis design/colors.json
+bun run tokens       # régénérer src/styles/tokens.css depuis src/design/colors.json
 bun run lint         # oxlint (--deny-warnings)
 bun run format       # prettier --write .
 bun run build        # build du Worker
@@ -35,7 +35,7 @@ bun run start        # aperçu local du Worker
 ## Pour les agents
 
 Lire [`AGENTS.md`](AGENTS.md), les règles locales ([`app/AGENTS.md`](app/AGENTS.md),
-[`components/ui/AGENTS.md`](components/ui/AGENTS.md)), puis
+[`src/components/ui/AGENTS.md`](src/components/ui/AGENTS.md)), puis
 [`.agents/memory/decisions.md`](.agents/memory/decisions.md), et enfin le document de
 `docs/architecture/` qui concerne la tâche. La todo et le brief de l'agent SaaS sont dans
 [`docs/tasks/`](docs/tasks/README.md).

@@ -49,7 +49,7 @@ Un même compte peut être utilisateur et opérateur. Les deux autorisations son
 | `workspace.transfer` / `workspace.delete` | ✔ | — | — | — |
 | `billing.manage` (plus tard) | ✔ | — | — | — |
 
-Les permissions sont déclarées une fois, dans `lib/auth/permissions.ts`, avec le contrôle
+Les permissions sont déclarées une fois, dans `src/lib/auth/permissions.ts`, avec le contrôle
 d'accès du plugin `organization` de Better Auth. L'interface lit les mêmes permissions
 (par le `WorkspaceProvider`) pour masquer les boutons. Masquer n'est jamais protéger.
 
@@ -76,7 +76,7 @@ flowchart LR
 | `proxy.ts` | Redirige sans cookie, pour l'UX | Non |
 | `layout.tsx` de zone | Affiche 404 ou la coquille correcte | Non |
 | Page / Server Action | Appelle le DAL avec la permission voulue | Non |
-| **DAL** (`lib/dal`) | Vérifie session, appartenance, permission ; **chaque requête SQL filtre par `organization_id`** | **Oui** |
+| **DAL** (`src/lib/dal`) | Vérifie session, appartenance, permission ; **chaque requête SQL filtre par `organization_id`** | **Oui** |
 
 Règles :
 

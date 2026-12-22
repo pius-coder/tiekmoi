@@ -1,5 +1,5 @@
 /**
- * Génère app/styles/tokens.css depuis design/colors.json et vérifie le système de couleurs.
+ * Génère src/styles/tokens.css depuis src/design/colors.json et vérifie le système de couleurs.
  *
  *   bun run tokens          génère le fichier puis vérifie
  *   bun run tokens --check  vérifie seulement (CI) : échoue si une couleur sort de sRGB,
@@ -17,8 +17,8 @@ type Spec = {
 };
 
 const root = new URL("..", import.meta.url);
-const spec: Spec = JSON.parse(readFileSync(new URL("design/colors.json", root), "utf8"));
-const outFile = new URL("app/styles/tokens.css", root);
+const spec: Spec = JSON.parse(readFileSync(new URL("src/design/colors.json", root), "utf8"));
+const outFile = new URL("src/styles/tokens.css", root);
 
 function toLinearSrgb([L, C, h]: Oklch): [number, number, number] {
   const a = C * Math.cos((h * Math.PI) / 180);
@@ -61,7 +61,7 @@ for (const { scheme, fg, bg, min } of spec.pairs) {
 }
 
 const names = Object.keys(spec.colors);
-const generated = `/* Généré par scripts/tokens.ts depuis design/colors.json. Ne pas modifier à la main. */
+const generated = `/* Généré par scripts/tokens.ts depuis src/design/colors.json. Ne pas modifier à la main. */
 
 /* Jetons sémantiques uniquement : la palette par défaut de Tailwind est retirée, pour qu'aucun
    composant n'utilise bg-blue-600 au lieu d'un rôle (règle better-colors). */
@@ -100,7 +100,7 @@ if (checkOnly) {
   try {
     current = readFileSync(outFile, "utf8");
   } catch {}
-  if (current !== generated) errors.push("app/styles/tokens.css n'est pas à jour : lancez bun run tokens");
+  if (current !== generated) errors.push("src/styles/tokens.css n'est pas à jour : lancez bun run tokens");
 } else {
   writeFileSync(outFile, generated);
 }

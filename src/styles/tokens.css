@@ -1,4 +1,4 @@
-/* Généré par scripts/tokens.ts depuis design/colors.json. Ne pas modifier à la main. */
+/* Généré par scripts/tokens.ts depuis src/design/colors.json. Ne pas modifier à la main. */
 
 /* Jetons sémantiques uniquement : la palette par défaut de Tailwind est retirée, pour qu'aucun
    composant n'utilise bg-blue-600 au lieu d'un rôle (règle better-colors). */
