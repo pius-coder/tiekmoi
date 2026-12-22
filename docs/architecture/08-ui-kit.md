@@ -115,7 +115,7 @@ Chaque composant interactif enveloppe une primitive Base UI et applique les toke
 | `MarketingShell` (`marketing-shell.tsx`) | RSC | **En place** | `(marketing)/layout.tsx` |
 | `AuthCard` | RSC | Proposé (aujourd'hui `ComingSoonPage`, `features/waitlist`) | `(auth)/layout.tsx` |
 | `PublicShell` | RSC | Proposé | `b/[slug]/layout.tsx` |
-| `MobileDock` (`features/public-page`) | client | **En place** (`primary` : action collée du style Vitrine) | Page publique |
+| `TopBar`, `OrderDock` (`features/public-page`) | client | **En place** : nom replié, contact, QR, partage en haut ; commande en cours en bas | Page publique |
 | `AppShell` (`Sidebar`, `Topbar`) | RSC + îlots client | Proposé | `(dashboard)/app/layout.tsx` |
 | `WorkspaceSwitcher`, `UserMenu` | client | Proposé | `Topbar` |
 | `OpsShell` | RSC | Proposé | `(ops)/admin/layout.tsx` |
@@ -140,7 +140,7 @@ Chaque composant interactif enveloppe une primitive Base UI et applique les toke
 
 | Dossier | Ce qu'on y trouve |
 |---|---|
-| `features/public-page/` | `buildPageModel` (liens filtrés RG-12, thème, faits), `PageInfo`, trois styles, `OpenNow`, `StatusRing`, `HoursList`, `GalleryGrid` (4 dispositions et visionneuse), `QrSheet`, vCard, JSON-LD, seuil d'indexation |
+| `features/public-page/` | `buildPageModel` (liens filtrés RG-12 et RG-24, thème), `PublicPageView` et trois styles (voir 3.3), `QrSheet`, vCard, JSON-LD, seuil d'indexation |
 | `features/marketing/` | Landing, illustrations animées, carte du Cameroun, `DeviceCarousel`, `LiveIsland`, `PricingTicket` |
 | `features/seo/` | `ArticlePage` (gabarit de contenu), `HubPage`, `Rich` (**gras** et liens) |
 | `features/tools/` | Outils gratuits, `QrOutput` (QR en PNG et SVG), `payloads.ts` (wa.me, Wi-Fi, vCard) |

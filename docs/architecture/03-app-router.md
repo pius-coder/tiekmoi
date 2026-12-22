@@ -180,7 +180,7 @@ features/                  # un dossier par module (01)
   workspaces/  media/  links/  analytics/  moderation/  auth/
 components/
   ui/                      # UI Kit (Base UI + tokens), sans logique métier (08)
-  layout/                  # coquilles : Sidebar, Topbar, PublicShell, MobileDock
+  layout/                  # coquilles : Sidebar, Topbar, PublicShell
 lib/
   db/schema.ts             # schéma Drizzle = MPD (05)
   db/client.ts             # drizzle(env.DB)
