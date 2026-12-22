@@ -7,7 +7,7 @@ dist
 node_modules
 bun.lock
 next-env.d.ts
-app/styles/tokens.css
+src/styles/tokens.css
 docs
 seo
 *.md

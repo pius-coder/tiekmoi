@@ -11,14 +11,14 @@ description: >-
 
 ## Rules
 1. Follow `app/AGENTS.md` (Server Components by default; `"use client"` only for hooks/events/browser APIs; keep `cva` style helpers outside `"use client"`).
-2. Follow `components/ui/AGENTS.md` for any UI work (Base UI only, Ndop rules, React 19 `useSyncExternalStore`, `appendChild` over `Element.append`).
+2. Follow `src/components/ui/AGENTS.md` for any UI work (Base UI only, Ndop rules, React 19 `useSyncExternalStore`, `appendChild` over `Element.append`).
 3. Keep server/API code Cloudflare Workers (`workerd`) compatible: Web Fetch/Crypto APIs only, no native Node binaries, no per-request module globals.
 4. Import internal modules with `@/*`. Create new `@/*` modules on disk *before* saving importers while `bun run dev` is running (avoids `vinext` RSC extensionless-ID cache bug).
 
 ## Steps
 1. Read `.agents/memory/decisions.md` and the relevant doc in `docs/architecture/` before coding.
 2. Create a short branch off `dev` (never push directly to `dev` or `main`).
-3. Implement thin routes under `app/`, feature modules under `features/`, and product-agnostic primitives under `components/ui/` with Vitest tests.
+3. Implement thin routes under `app/`, feature modules under `src/features/`, and product-agnostic primitives under `src/components/ui/` with Vitest tests.
 4. Run the full verification suite before opening a PR into `dev`:
    ```bash
    bun run check

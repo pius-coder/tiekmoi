@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
  * Champs. Règles appliquées :
  *  - 17 px de texte : jamais sous 16 px, sinon Safari iOS zoome toute la page (better-typography)
  *  - un vrai libellé, jamais le placeholder (better-accessibility)
- *  - le contour atteint 3:1 contre la surface (mesuré dans design/colors.json)
+ *  - le contour atteint 3:1 contre la surface (mesuré dans src/design/colors.json)
  *  - une erreur = icône + texte, pas une bordure rouge seule
  *  - bouton « effacer » en fin de champ pendant la saisie, comme sur iPhone
  */

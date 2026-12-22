@@ -91,7 +91,7 @@ export function WaitlistForm({
         )}
       >
         <span className="relative grid size-16 place-items-center motion-safe:animate-[pop_0.6s_var(--ease-spring)_both]">
-          <NdopMotifGlyph motif="roue" stitched className="absolute inset-0 size-full text-accent-text opacity-35" />
+          <NdopMotifGlyph motif="roue" stitched className="absolute inset-0 size-full text-decor-strong opacity-50" />
           <CheckCircleIcon className="relative size-8 text-success-text" />
         </span>
         <span className="text-headline">{state.already ? "Vous êtes déjà sur la liste." : "C'est noté."}</span>

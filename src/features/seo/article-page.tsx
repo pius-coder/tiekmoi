@@ -58,7 +58,7 @@ function BlockView({ block }: { block: Block }) {
         <ul className="flex flex-col gap-2.5">
           {block.items.map((item) => (
             <li key={item} className="flex gap-3 text-body text-text-secondary text-pretty">
-              <NdopMotifGlyph motif="losange" className="mt-1.5 size-3.5 shrink-0 text-accent-text" />
+              <NdopMotifGlyph motif="losange" className="mt-1.5 size-3.5 shrink-0 text-decor-strong" />
               <span>
                 <Rich text={item} />
               </span>
@@ -120,7 +120,7 @@ function BlockView({ block }: { block: Block }) {
     case "callout":
       return (
         <aside className="relative overflow-hidden rounded-[20px] bg-accent-subtle p-5">
-          <NdopMotifGlyph motif="etoile" stitched className="absolute -top-3 -right-3 size-16 text-accent-text opacity-25" />
+          <NdopMotifGlyph motif="etoile" stitched className="absolute -top-3 -right-3 size-16 text-decor-strong opacity-40" />
           <p className="relative text-headline text-accent-text">{block.title}</p>
           <p className="relative mt-1 text-callout text-text-primary text-pretty">
             <Rich text={block.text} />

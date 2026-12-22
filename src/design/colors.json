@@ -1,5 +1,5 @@
 {
-  "$comment": "Couleurs tiekMoi (direction Ndop). Source unique : bun run tokens génère app/styles/tokens.css et vérifie chaque paire de contraste. OKLCH [clarté, chroma, teinte]. Règle (D-038) : neutres à la teinte 263, l'accent pour l'action et l'actif, l'or pour la couture, decor pour les motifs, panel pour les grands aplats.",
+  "$comment": "Couleurs tiekMoi (direction Ndop). Source unique : bun run tokens génère src/styles/tokens.css et vérifie chaque paire de contraste. OKLCH [clarté, chroma, teinte]. Règle (D-038) : neutres à la teinte 263, l'accent pour l'action et l'actif, l'or pour la couture, decor pour les motifs, panel pour les grands aplats.",
   "colors": {
     "bg-page": {
       "light": [0.982, 0.003, 263],

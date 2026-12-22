@@ -8,7 +8,7 @@
 | Hébergement | Cloudflare Workers, config typée `cf` (`cloudflare.config.ts`) | **Décidé** | D-001 | Wrangler legacy |
 | Langage | TypeScript strict, ESM | **Décidé** | Déjà configuré | — |
 | Style | Tailwind CSS v4 | **Décidé** | Déjà configuré | CSS maison de Sociolink (3 000 lignes) |
-| UI Kit | Base UI (`@base-ui/react`) + composants maison direction Ndop (`components/ui/`) + Mona Sans + Solar Icons (`@solar-icons/react`) | **Décidé, en place** | D-009, D-020 à D-023 ; voir 08 | Radix, lucide-react, Inter |
+| UI Kit | Base UI (`@base-ui/react`) + composants maison direction Ndop (`src/components/ui/`) + Mona Sans + Solar Icons (`@solar-icons/react`) | **Décidé, en place** | D-009, D-020 à D-023 ; voir 08 | Radix, lucide-react, Inter |
 | Base de données | Cloudflare D1 (SQLite) | **Décidé** (Q1) | Binding natif, pas de réseau ni de pool, gratuit au lancement, migrations intégrées | Postgres Neon via Hyperdrive : plus riche (RLS, jsonb), mais un service et un coût de plus |
 | ORM | Drizzle ORM + drizzle-kit | Proposé | Compatible workerd et D1, schéma typé, migrations SQL lisibles | Prisma (moteur plus lourd sur Workers) |
 | Auth | Better Auth, plugins `organization` et `admin` | **Décidé** (Q2) | Sessions en base révocables, organisations, membres, invitations, rôles et bannissement déjà fournis. Fonctionne sur D1 via Drizzle. | Auth maison (dette de sécurité de Sociolink) |

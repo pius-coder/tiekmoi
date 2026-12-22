@@ -1,6 +1,6 @@
 /*
  * Constructeurs schema.org des pages de contenu (10-seo §4) : fil d'Ariane, article, FAQ.
- * Fonctions pures ; le rendu passe par JsonLd (features/marketing/json-ld.tsx), qui échappe `<`.
+ * Fonctions pures ; le rendu passe par JsonLd (src/features/marketing/json-ld.tsx), qui échappe `<`.
  */
 
 export interface Crumb {

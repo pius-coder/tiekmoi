@@ -1,7 +1,7 @@
 # 05 — Base de données (MERISE)
 
 Démarche : règles de gestion → dictionnaire → **MCD** (conceptuel) → **MLD** (logique) →
-**MPD** (physique, SQL D1/SQLite). Le MPD devient `lib/db/schema.ts` (Drizzle), puis
+**MPD** (physique, SQL D1/SQLite). Le MPD devient `src/lib/db/schema.ts` (Drizzle), puis
 `migrations/`. Toute évolution du schéma met d'abord à jour ce document.
 
 Conventions : MCD en français ; MLD et MPD en anglais `snake_case`, comme le code. La table
@@ -521,11 +521,11 @@ CREATE TABLE feature_flag (
 |---|---|
 | RG-02 dernier owner | `dal/members.ts` : refus de retirer ou rétrograder l'owner sans transfert |
 | RG-05 quotas | `dal/quotas.ts`, dans la même transaction que l'insertion (`db.batch`) |
-| RG-06 / RG-07 slug réservé, ancien slug réservé 12 mois | `dal/pages.ts` + `lib/security/reserved.ts` |
+| RG-06 / RG-07 slug réservé, ancien slug réservé 12 mois | `dal/pages.ts` + `src/lib/security/reserved.ts` |
 | RG-09 visibilité publique | Une seule requête, `queries.getPublishedPage()` |
-| RG-12 URLs sûres | `lib/security/url.ts`, appelé par les schémas Zod |
+| RG-12 URLs sûres | `src/lib/security/url.ts`, appelé par les schémas Zod |
 | RG-14 12 images | Contrainte `position BETWEEN 0 AND 11` + contrôle applicatif |
-| RG-19 seuil de qualité SEO | `lib/seo/quality.ts`, lu par `generateMetadata` et par `sitemap.ts` |
+| RG-19 seuil de qualité SEO | `src/lib/seo/quality.ts`, lu par `generateMetadata` et par `sitemap.ts` |
 | RG-18 audit append-only | Aucune fonction `update`/`delete` exposée sur `audit_log` |
 
 ## 7. Points à valider

@@ -10,7 +10,7 @@ Ce rapport montre, pour chaque demande, ce qui a été fait et la preuve qui va 
 |---|---|---|
 | UI Kit sur shadcn Base UI, à la manière d'Apple | Composants sur `@base-ui/react` 1.10 ; aucun paquet Radix | test `kit-rules` : « aucun composant Radix » |
 | Composants iOS 26/27, **sans Liquid Glass** | Interrupteur capsule 64 × 28, segmenté en capsule, lignes de 52 px, menus à icône en tête et rayon 26, champs en capsule, feuilles flottantes à boutons ronds × et ✓, barre de navigation sans fond plein, barre d'onglets flottante | captures `kit-controles-ios27`, `kit-menu-ouvert`, `kit-feuille-*` ; test `kit-rules` : « aucun Liquid Glass » |
-| Matière : flou givré simple | `material-*` : fond translucide et flou ; aucune réfraction, aucun reflet | `app/globals.css` |
+| Matière : flou givré simple | `material-*` : fond translucide et flou ; aucune réfraction, aucun reflet | `src/styles/globals.css` |
 | Ndop en touches discrètes, pas en tissu plein | Coin de page, coin de carte et de couverture, jonctions entre sections, flèche, cercle, souligné, tampon | captures `kit-touches-ndop`, `kit-haut-de-page-coin-ndop` ; tests « Touches Ndop » |
 | Les vrais motifs du ndop | 9 motifs relevés sur vos photos de référence | planche `ndop-correspondance-motifs.png` (section 2) |
 | Textures mates (« pas de verre sur les étoffes ») | Teinte, puis grain de sable par-dessus ; aucun flou | test : « décor seul, mat » (aucune classe `blur` ni `backdrop`) |

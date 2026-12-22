@@ -79,7 +79,7 @@ export function QrOutput({
   const ready = Boolean(value && output && !error);
   return (
     <div className={cn("flex flex-col gap-4", className)}>
-      <div className="relative mx-auto grid aspect-square w-full max-w-[17rem] place-items-center rounded-[26px] bg-white p-4 shadow-raised">
+      <div className="relative mx-auto grid aspect-square w-full max-w-[17rem] place-items-center rounded-[26px] bg-paper p-4 shadow-raised">
         {ready && output ? (
           // oxlint-disable-next-line nextjs/no-img-element -- image générée dans le navigateur (data URL)
           <img
@@ -88,7 +88,7 @@ export function QrOutput({
             className="size-full motion-safe:animate-[pop_0.4s_var(--ease-spring)_both]"
           />
         ) : (
-          <span className="px-6 text-center text-subhead text-[oklch(0.45_0.02_263)] text-pretty">
+          <span className="px-6 text-center text-subhead text-text-on-paper-muted text-pretty">
             {error ? "Ce contenu est trop long pour un QR code. Raccourcissez-le." : emptyLabel}
           </span>
         )}
