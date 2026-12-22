@@ -52,7 +52,7 @@ const iconTile = cva(
         danger: "bg-danger-solid",
         gold: "bg-gold-solid text-text-primary",
         whatsapp: "bg-whatsapp-solid",
-        gray: "bg-[oklch(0.55_0.014_263)]",
+        gray: "bg-decor-strong",
       },
     },
     defaultVariants: { tone: "accent" },

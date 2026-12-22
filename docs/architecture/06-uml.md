@@ -136,7 +136,7 @@ flowchart TB
   P --> HO["HoursTable · RSC"]
   P --> MAP["MapEmbed · RSC<br/>iframe d'un hôte autorisé"]
   P --> SO["SocialLinks · RSC"]
-  P --> DK["MobileDock · client<br/>partager, vCard, QR"]
+  P --> DK["TopBar et OrderDock · client<br/>partager, vCard, QR, commande"]
   P --> VB["ViewBeacon · client<br/>sendBeacon('/api/e')"]
   AC --> TR["TrackedLink · client<br/>événement action_click"]
 ```

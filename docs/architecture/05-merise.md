@@ -31,7 +31,11 @@ de correspondance est en section 4.
 | RG-18 | Le journal d'audit est append-only. Un acteur absent signifie une action du système. |
 | RG-19 | Une page est indexable par les moteurs seulement si elle est publiée, que son propriétaire n'a pas demandé « ne pas référencer » (`seo_noindex`), et qu'elle atteint le seuil de qualité de 10 §5. |
 | RG-20 | Une inscription à la liste d'attente porte un email unique (insensible à la casse), la date du consentement et la page d'origine ; l'activité et la ville sont facultatives. Aucune autre donnée personnelle. Elle est supprimée sur demande, ou 12 mois après l'ouverture. |
-| RG-21 | Une page a un style d'affichage parmi `profil`, `vitrine`, `carte` (défaut `profil`). Le style ne change ni les données, ni les liens, ni les règles d'indexation. |
+| RG-21 | Une page a un style d'affichage parmi `devanture`, `comptoir`, `quartier` (défaut `devanture`). Le style ne change ni les données, ni les liens, ni les règles d'indexation. Une rubrique sans contenu n'est pas affichée. |
+| RG-22 | Une page a 0..30 articles ou prestations ordonnés, chacun avec un nom, un prix en FCFA, un détail, une durée et une photo de sa galerie facultatifs. Le visiteur compose une demande (0..20 de chaque) qui part sur WhatsApp ; rien n'est enregistré ni payé sur tiekMoi. |
+| RG-23 | Une page a 0..3 repères (nom, type, position : en face, avant, après) et 0..5 indications de trajet. Le plan des repères est dessiné à partir de ces relations, sans carte tierce. |
+| RG-24 | Une page a au plus une position (latitude, longitude). Elle sert au trajet Yango et aux données structurées. La position du visiteur n'est jamais demandée ni transmise. |
+| RG-25 | Les moyens de paiement acceptés se choisissent parmi `momo`, `orange`, `especes`, `carte`. Ils informent ; tiekMoi n'encaisse rien. |
 
 ## 2. Dictionnaire des données (entités métier)
 
@@ -58,7 +62,13 @@ sont listés.
 | PAGE | vcard_nom, vcard_fonction | texte 120 | |
 | PAGE | fuseau | texte IANA | Par défaut `Africa/Douala` (marché Cameroun, Q8) |
 | PAGE | seo_noindex | booléen | Défaut faux ; le propriétaire peut exclure sa page des moteurs (RG-19) |
-| PAGE | layout_style | texte | `profil`, `vitrine` ou `carte`, défaut `profil` (RG-21) |
+| PAGE | layout_style | texte | `devanture`, `comptoir` ou `quartier`, défaut `devanture` (RG-21) |
+| PAGE | rue, rue_croisee | texte 80 | Plan des repères (RG-23) |
+| PAGE | latitude, longitude | réel | Ensemble ou absentes (RG-24) |
+| PAGE | paiements | liste | Parmi `momo`, `orange`, `especes`, `carte` (RG-25) |
+| ARTICLE | nom, detail | texte 80 / 120 | Nom obligatoire (RG-22) |
+| ARTICLE | prix_fcfa, duree_min | entier | Prix ≥ 0 ; durée facultative |
+| REPERE | nom, type, relation, dire | texte | RG-23 |
 | LISTE_ATTENTE | email | texte | Unique, insensible à la casse (RG-20) |
 | LISTE_ATTENTE | source · activite · ville | texte | Page d'origine obligatoire ; activité et ville facultatives |
 | LISTE_ATTENTE | consentement_le · cree_le | date-heure | Obligatoires |
@@ -360,12 +370,44 @@ CREATE TABLE page (
   vcard_name      TEXT NOT NULL DEFAULT '',
   vcard_title     TEXT NOT NULL DEFAULT '',
   timezone        TEXT NOT NULL DEFAULT 'Africa/Douala',
-  layout_style    TEXT NOT NULL DEFAULT 'profil' CHECK (layout_style IN ('profil','vitrine','carte')),
+  layout_style    TEXT NOT NULL DEFAULT 'devanture' CHECK (layout_style IN ('devanture','comptoir','quartier')),
+  services_title  TEXT NOT NULL DEFAULT '',
+  order_verb      TEXT NOT NULL DEFAULT 'commander' CHECK (order_verb IN ('commander','reserver')),
+  street          TEXT NOT NULL DEFAULT '',
+  cross_street    TEXT NOT NULL DEFAULT '',
+  directions      TEXT NOT NULL DEFAULT '[]',  -- JSON, 0..5 lignes (RG-23)
+  payments        TEXT NOT NULL DEFAULT '[]',  -- JSON (RG-25)
+  latitude        REAL CHECK (latitude BETWEEN -90 AND 90),
+  longitude       REAL CHECK (longitude BETWEEN -180 AND 180),
   seo_noindex     INTEGER NOT NULL DEFAULT 0 CHECK (seo_noindex IN (0,1)),
   published_at    INTEGER,
   created_at      INTEGER NOT NULL,
   updated_at      INTEGER NOT NULL,
-  deleted_at      INTEGER
+  deleted_at      INTEGER,
+  CHECK ((latitude IS NULL) = (longitude IS NULL))
+);
+
+-- Articles et prestations de la commande composée (RG-22).
+CREATE TABLE page_service (
+  id        TEXT PRIMARY KEY,
+  page_id   TEXT NOT NULL REFERENCES page(id) ON DELETE CASCADE,
+  position  INTEGER NOT NULL CHECK (position BETWEEN 0 AND 29),
+  name      TEXT NOT NULL CHECK (length(name) BETWEEN 1 AND 80),
+  detail    TEXT NOT NULL DEFAULT '',
+  price     INTEGER NOT NULL CHECK (price >= 0),
+  minutes   INTEGER CHECK (minutes > 0),
+  media_id  TEXT REFERENCES media(id) ON DELETE SET NULL,
+  UNIQUE (page_id, position)
+);
+
+-- Repères du quartier (RG-23) : un par position autour de la porte.
+CREATE TABLE page_landmark (
+  page_id   TEXT NOT NULL REFERENCES page(id) ON DELETE CASCADE,
+  relation  TEXT NOT NULL CHECK (relation IN ('face','gauche','droite')),
+  kind      TEXT NOT NULL,
+  name      TEXT NOT NULL,
+  say       TEXT NOT NULL,
+  PRIMARY KEY (page_id, relation)
 );
 
 -- Liste d'attente du lancement (RG-20) : migrations/0001_waitlist_entry.sql.

@@ -1,0 +1,209 @@
+/* Page commerce et landing, version 3 : ce que Tailwind ne sait pas écrire simplement.
+   Ressorts en linear() (calculés, sans dépendance), images clés et animations liées au
+   défilement. Rien n'anime une propriété qui relance la mise en page. */
+
+:root {
+  --spring: linear(
+    0,
+    0.0294,
+    0.0993,
+    0.1891,
+    0.2859,
+    0.3815,
+    0.4713,
+    0.5527,
+    0.6249,
+    0.6877,
+    0.7416,
+    0.7873,
+    0.8257,
+    0.8578,
+    0.8843,
+    0.9062,
+    0.9242,
+    0.9389,
+    0.9509,
+    0.9606,
+    0.9684,
+    0.9747,
+    0.9798,
+    0.9839,
+    0.9872,
+    0.9898,
+    0.9919,
+    0.9936,
+    0.9949,
+    0.996,
+    0.9968,
+    0.9975,
+    0.998,
+    0.9984,
+    1
+  );
+  --spring-soft: linear(
+    0,
+    0.0344,
+    0.1184,
+    0.2289,
+    0.3495,
+    0.4687,
+    0.5795,
+    0.6778,
+    0.7617,
+    0.831,
+    0.8864,
+    0.9293,
+    0.9615,
+    0.9847,
+    1.001,
+    1.011,
+    1.017,
+    1.019,
+    1.02,
+    1.019,
+    1.017,
+    1.015,
+    1.012,
+    1.01,
+    1.008,
+    1.006,
+    1.004,
+    1.003,
+    1.002,
+    1.001,
+    1.001,
+    1,
+    1
+  );
+}
+
+/* Entrée en petits groupes : 8 px plus bas, 60 ms d'écart (--i). Sans flou : sur un petit
+   Android, flouter toute une colonne retarde l'affichage. Le nom, lui, est là d'emblée. */
+@keyframes tm-enter {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+.tm-enter {
+  animation: tm-enter 0.5s var(--spring) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* Une ligne d'onglets par-dessus l'autre, découpée au bord exact de la pastille. */
+.tm-tabs-clip {
+  clip-path: inset(var(--clip-y, 0px) var(--r, 100%) var(--clip-y, 0px) var(--l, 0px) round var(--clip-round, 999px));
+}
+
+/* Couverture : grandit quand on tire la page, glisse plus lentement que le contenu. */
+@keyframes tm-cover {
+  to {
+    translate: 0 28%;
+    scale: 1.06;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .tm-cover {
+    animation: tm-cover linear both;
+    animation-timeline: scroll(nearest);
+    animation-range: 0 26rem;
+  }
+}
+
+/* L'enseigne « Ouvert » pend à l'auvent. */
+@keyframes tm-swing {
+  0% {
+    rotate: 7deg;
+  }
+  30% {
+    rotate: -4.5deg;
+  }
+  58% {
+    rotate: 2.2deg;
+  }
+  80% {
+    rotate: -0.8deg;
+  }
+}
+.tm-swing {
+  transform-origin: 50% -22px;
+  animation: tm-swing 2.4s cubic-bezier(0.4, 0, 0.3, 1) 0.25s both;
+}
+
+/* Le point de statut respire quand c'est ouvert. */
+@keyframes tm-breathe {
+  0% {
+    scale: 1;
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    scale: 2.6;
+    opacity: 0;
+  }
+}
+.tm-breathe {
+  animation: tm-breathe 2.4s ease-out infinite;
+}
+
+/* Un chiffre qui change : l'ancien sort vers le haut, le nouveau monte. */
+@keyframes tm-digit {
+  from {
+    opacity: 0;
+    translate: 0 0.55em;
+    filter: blur(3px);
+  }
+}
+.tm-digit {
+  display: inline-block;
+  animation: tm-digit 0.34s var(--spring) both;
+}
+
+/* Tracé d'itinéraire : pathLength="1". */
+@keyframes tm-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.tm-draw {
+  stroke-dasharray: 1 1;
+  animation: tm-draw 1.5s var(--ease-sheet) 0.2s both;
+}
+
+/* Remplacement d'icône : la nouvelle grandit depuis 0,25 pendant que l'autre s'efface. */
+.tm-swap {
+  display: grid;
+  place-items: center;
+}
+.tm-swap > * {
+  grid-area: 1 / 1;
+  transition:
+    scale 0.28s var(--spring),
+    opacity 0.2s ease-out,
+    filter 0.2s ease-out;
+}
+.tm-swap > [data-on="false"] {
+  scale: 0.25;
+  opacity: 0;
+  filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-enter,
+  .tm-swing,
+  .tm-breathe,
+  .tm-digit,
+  .tm-draw,
+  .tm-cover {
+    animation: none;
+  }
+}
+
+@keyframes tm-fade {
+  from {
+    opacity: 0;
+  }
+}

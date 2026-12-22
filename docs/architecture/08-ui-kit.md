@@ -71,11 +71,12 @@ Le trait est cousu (pointillé à bouts ronds). Les 9 motifs et leur corresponda
 
 Source unique pour les couleurs : `design/colors.json` → `bun run tokens` génère
 `app/styles/tokens.css` (ignoré par `.prettierignore`, ne jamais l'éditer à la main) et
-vérifie les 33 couleurs dans sRGB ainsi que 54 paires de contraste WCAG (`bun run tokens --check`).
+vérifie les 42 couleurs dans sRGB ainsi que 70 paires de contraste WCAG (`bun run tokens --check`).
 Les autres tokens vivent dans `app/globals.css` (`@theme` Tailwind v4).
 
 | Famille | Valeurs |
 |---|---|
+| Rôles de couleur (D-038) | Neutres à la teinte 263 du clair au sombre, 85 % de l'interface. `accent-*` : l'action et l'état actif, rien d'autre. `gold` : la couture (soulignement, cercle). `decor`, `decor-strong` : motifs Ndop, flèches, barres au repos. `panel` + `text-on-panel` : grands aplats indigo profond. `paper` + `text-on-paper` : QR, reçu, auvent. `chat-out` : bulle envoyée. Aucune couleur OKLCH dans une classe (testé). |
 | Couleurs (`design/colors.json`) | OKLCH `light-dark()` : neutres clairs gris iOS froid (teinte 263, jamais beige/ivoire), indigo Ndop (`accent-*`), or Bamoun (`gold-*`), sémantiques `success`, `warning`, `danger`, `whatsapp`. Aucune couleur brute Tailwind autorisée (`tests/kit-rules.test.ts`). |
 | Accent de page | `--accent` injecté par `b/[slug]/layout.tsx` ; `--accent-ink` calculé (contraste) côté serveur (phase pages clients) |
 | Typographie (`app/globals.css`) | **Mona Sans Variable**, rôles Dynamic Type (`display`, `large-title`, `title-1..3`, `headline`, `body` à 17 px pour éviter le zoom iOS, `callout`, `subhead`, `footnote`, `caption`) |
@@ -114,7 +115,7 @@ Chaque composant interactif enveloppe une primitive Base UI et applique les toke
 | `MarketingShell` (`marketing-shell.tsx`) | RSC | **En place** | `(marketing)/layout.tsx` |
 | `AuthCard` | RSC | Proposé (aujourd'hui `ComingSoonPage`, `features/waitlist`) | `(auth)/layout.tsx` |
 | `PublicShell` | RSC | Proposé | `b/[slug]/layout.tsx` |
-| `MobileDock` (`features/public-page`) | client | **En place** (`primary` : action collée du style Vitrine) | Page publique |
+| `TopBar`, `OrderDock` (`features/public-page`) | client | **En place** : nom replié, contact, QR, partage en haut ; commande en cours en bas | Page publique |
 | `AppShell` (`Sidebar`, `Topbar`) | RSC + îlots client | Proposé | `(dashboard)/app/layout.tsx` |
 | `WorkspaceSwitcher`, `UserMenu` | client | Proposé | `Topbar` |
 | `OpsShell` | RSC | Proposé | `(ops)/admin/layout.tsx` |
@@ -125,7 +126,8 @@ Chaque composant interactif enveloppe une primitive Base UI et applique les toke
 
 | Module | Composants |
 |---|---|
-| Pages (public) | `PublicHero`, `OpenNow` (client), `ActionBar`, `TrackedLink` (client), `HoursTable`, `Gallery`, `PhotoDialog` (client), `MapEmbed`, `SocialLinks`, `ViewBeacon` (client), `ReportForm` (client) |
+| Pages (public), **en place** (`features/public-page/components/`) | `PublicPageView` (une implémentation pour `/b/[slug]` et le téléphone de l'accueil, `embedded`), trois styles `DesignDevanture`, `DesignComptoir`, `DesignQuartier`, `PageTabs` (onglets balayables, ancre, clavier), `LightboxProvider` + `PhotoThumb` (visionneuse, transition partagée), `OrderProvider`, `OrderStepper`, `OrderButton`, `OrderDock` (commande composée), `LiveLine`, `LiveRing`, `WeekBand`, `HangingSign` (statut vivant), `LandmarkPlan` (repères), `PaymentLogos`, `TopBar` (nom replié, contact, QR, partage), `FlipCard`, `DialTile`, `QrMini`, `Awning` |
+| Pages (public), à venir | `TrackedLink` (client), `ViewBeacon` (client), `ReportForm` (client) |
 | Pages (éditeur) | `PageCard`, `EditorTabs`, `ContentForm`, `AppearanceForm` (accent, logo, bannière), `HoursEditor`, `GalleryManager` (dnd-kit), `PublishButton`, `SlugField` (disponibilité en direct) |
 | Médias | `ImageUploader` (contrôle de taille et de type côté client), `MediaLibrary`, `StorageMeter` |
 | Partage | `QrDesigner`, `QrDownload` (PNG/SVG), `ShortLinkTable`, `UtmBuilder` |
@@ -138,7 +140,7 @@ Chaque composant interactif enveloppe une primitive Base UI et applique les toke
 
 | Dossier | Ce qu'on y trouve |
 |---|---|
-| `features/public-page/` | `buildPageModel` (liens filtrés RG-12, thème, faits), `PageInfo`, trois styles, `OpenNow`, `StatusRing`, `HoursList`, `GalleryGrid` (4 dispositions et visionneuse), `QrSheet`, vCard, JSON-LD, seuil d'indexation |
+| `features/public-page/` | `buildPageModel` (liens filtrés RG-12 et RG-24, thème), `PublicPageView` et trois styles (voir 3.3), `QrSheet`, vCard, JSON-LD, seuil d'indexation |
 | `features/marketing/` | Landing, illustrations animées, carte du Cameroun, `DeviceCarousel`, `LiveIsland`, `PricingTicket` |
 | `features/seo/` | `ArticlePage` (gabarit de contenu), `HubPage`, `Rich` (**gras** et liens) |
 | `features/tools/` | Outils gratuits, `QrOutput` (QR en PNG et SVG), `payloads.ts` (wa.me, Wi-Fi, vCard) |

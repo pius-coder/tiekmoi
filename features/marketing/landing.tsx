@@ -1,6 +1,6 @@
-import { ChatRoundDotsIcon as ChatBoldIcon } from "@solar-icons/react/bold/chat-round-dots";
 import { ChatRoundDotsIcon } from "@solar-icons/react/linear/chat-round-dots";
-import { SimCardIcon } from "@solar-icons/react/bold/sim-card";
+import { ChatRoundDotsIcon as ChatBoldIcon } from "@solar-icons/react/bold/chat-round-dots";
+import { PhoneIcon } from "@solar-icons/react/bold/phone";
 import { Chart2Icon } from "@solar-icons/react/linear/chart-2";
 import { CheckCircleIcon } from "@solar-icons/react/bold/check-circle";
 import { ClockCircleIcon } from "@solar-icons/react/linear/clock-circle";
@@ -18,20 +18,25 @@ import {
   type NdopMotif,
 } from "@/components/ui/ndop";
 import { Chip, Shell, ShellCell } from "@/components/ui/shell";
+import { buildPageModel } from "@/features/public-page/model";
 import { cn } from "@/lib/utils";
 import { CameroonMap } from "./cameroon-map";
-import { faq, features, hero, sectors, steps } from "./content";
+import { doorstep, faq, features, hero, order, sectors, SITE_URL, steps } from "./content";
+import { Doorstep } from "./doorstep";
 import { InView } from "./in-view";
 import { ChatArt, PhotoFan, QrArt, RouteArt, WeekBars } from "./illustrations/feature-art";
 import { QrScan } from "./illustrations/qr";
 import { FormArt, NotifyArt, StorefrontArt } from "./illustrations/step-art";
 import { OpenDial } from "./open-dial";
+import { OrderScene } from "./order-scene";
 import { PricingTicket } from "./pricing-ticket";
 import { RotatingWord } from "./rotating-word";
 import { DeviceCarousel } from "./showcase/device-carousel";
 import { LiveIsland } from "./showcase/live-island";
-import { numzer0 } from "./showcase/profiles";
-import { showcaseVariants } from "./showcase/variants";
+import { LazyScreen } from "./showcase/lazy-screen";
+import { bakery, showcasePages } from "./showcase/pages";
+import ShowcaseScreen from "./showcase/screen";
+import "./landing.css";
 
 /*
  * Page d'accueil. Rendue côté serveur ; seuls le téléphone, le mot qui change, le cadran,
@@ -50,15 +55,6 @@ const featureIcons = {
   gallery: <GalleryIcon />,
   qr: <QrCodeIcon />,
   stats: <Chart2Icon />,
-} as const;
-
-const tileTone = {
-  whatsapp: "bg-whatsapp-solid text-white",
-  open: "bg-warning-solid text-text-primary",
-  directions: "bg-danger-solid text-white",
-  gallery: "bg-accent-solid text-white",
-  qr: "bg-gold-solid text-text-primary",
-  stats: "bg-accent-solid text-white",
 } as const;
 
 const featureArt = {
@@ -101,8 +97,8 @@ function Rail({ index, label, motif }: { index: string; label: string; motif: Nd
   return (
     <div aria-hidden="true" className="relative border-y border-dashed border-border-default">
       <div className="relative mx-auto flex h-11 w-full max-w-6xl items-center gap-2.5 px-4 font-mono text-[11px] font-medium tracking-[0.16em] text-text-tertiary uppercase sm:px-6">
-        <NdopMotifGlyph motif={motif} className="size-4 text-accent-text" />
-        <span className="text-accent-text">{index}</span>
+        <NdopMotifGlyph motif={motif} className="size-4 text-decor-strong" />
+        <span className="text-text-secondary">{index}</span>
         <span className="h-px w-5 bg-border-strong" />
         <span className="truncate">{label}</span>
         {["left-0 -translate-x-1/2", "right-0 translate-x-1/2"].map((side) => (
@@ -131,13 +127,17 @@ export function Landing() {
       <Hero />
       <Rail index="01" label="Ce que voient vos clients" motif="roue" />
       <Features />
-      <Rail index="02" label="Comment ça marche" motif="marches" />
+      <Rail index="02" label="La commande" motif="etoile" />
+      <Order />
+      <Rail index="03" label="Comment ça marche" motif="marches" />
       <Steps />
-      <Rail index="03" label="Du Littoral à l'Extrême-Nord" motif="losange" />
+      <Rail index="04" label="Ce que vit votre client" motif="croix" />
+      <DoorstepSection />
+      <Rail index="05" label="Du Littoral à l'Extrême-Nord" motif="losange" />
       <Sectors />
-      <Rail index="04" label="Tarifs" motif="perles" />
+      <Rail index="06" label="Tarifs" motif="perles" />
       <Pricing />
-      <Rail index="05" label="Questions" motif="spirale" />
+      <Rail index="07" label="Questions" motif="spirale" />
       <Questions />
       <FinalCall />
     </main>
@@ -146,15 +146,10 @@ export function Landing() {
 
 /* ---- En-tête de page ------------------------------------------------------------ */
 
-/* Notifications d'exemple de l'île, reprises des textes du site numzer0.store. */
+/* Notifications d'exemple de l'île : ce que reçoit le commerçant pendant que la page travaille. */
 const islandNotes = [
-  { icon: <ChatBoldIcon />, tone: "bg-whatsapp-solid", title: "WhatsApp", text: "Code reçu · à l'instant" },
-  {
-    icon: <SimCardIcon />,
-    tone: "bg-[#0a0f14] ring-1 ring-white/15",
-    title: "NumZer0",
-    text: "Numéro attribué tout de suite.",
-  },
+  { icon: <ChatBoldIcon />, tone: "bg-whatsapp-solid", title: "WhatsApp", text: "Commande : 2 ndolés, 1 foléré" },
+  { icon: <PhoneIcon />, tone: "bg-white/18", title: "Appel", text: "Un client appelle depuis votre page" },
 ];
 
 function Hero() {
@@ -166,8 +161,8 @@ function Hero() {
       />
       <NdopTexture corner="top-right" size={520} seed={4} strength={0.75} className="-z-10" />
       <div className="mx-auto grid w-full max-w-6xl items-center gap-16 px-4 pt-10 pb-24 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:pt-16">
-        <div className="flex flex-col items-start motion-safe:animate-[rise_0.9s_var(--ease-spring)_both]">
-          <Chip leading={<NdopMotifGlyph motif="roue" className="size-4 text-accent-text" />}>{hero.eyebrow}</Chip>
+        <div className="flex flex-col items-start motion-safe:animate-[settle_0.8s_var(--ease-spring)_both]">
+          <Chip leading={<NdopMotifGlyph motif="roue" className="size-4 text-decor-strong" />}>{hero.eyebrow}</Chip>
           <h1 id="hero-title" className="mt-6 text-display">
             <span className="block">{hero.title.before}</span>{" "}
             <span className="block whitespace-nowrap">
@@ -191,12 +186,12 @@ function Hero() {
           </div>
           <div aria-hidden="true" className="ms-10 mt-1 hidden items-start gap-1 sm:flex">
             <NdopArrow variant="down" className="h-11 w-5 rotate-180" />
-            <span className="-rotate-3 pt-5 text-footnote font-medium text-accent-text">{hero.note}</span>
+            <span className="-rotate-3 pt-5 text-footnote font-medium text-text-secondary">{hero.note}</span>
           </div>
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-subhead text-text-secondary sm:mt-4">
             {["Sans site web", "Sans carte bancaire", "Pensé pour le téléphone"].map((item) => (
               <li key={item} className="flex items-center gap-1.5">
-                <CheckCircleIcon className="size-[18px] text-success-text" aria-hidden="true" />
+                <CheckCircleIcon className="size-[18px] text-decor-strong" aria-hidden="true" />
                 {item}
               </li>
             ))}
@@ -205,16 +200,33 @@ function Hero() {
 
         <figure id="exemple" className="relative flex min-w-0 scroll-mt-24 flex-col items-center gap-4">
           <DeviceCarousel
-            slides={showcaseVariants.map((variant) => ({
-              key: variant.key,
-              name: variant.name,
-              node: <variant.Component profile={numzer0} />,
+            slides={showcasePages.map(({ page, label, lightCover }, index) => ({
+              key: page.slug,
+              name: label,
+              title: page.name,
+              lightCover,
+              node:
+                index === 0 ? (
+                  <ShowcaseScreen index={0} />
+                ) : (
+                  <LazyScreen
+                    index={index}
+                    title={page.name}
+                    cover={lightCover ? undefined : (page.gallery[0]?.thumb ?? page.cover)}
+                  />
+                ),
             }))}
             island={<LiveIsland notes={islandNotes} />}
           />
-          <figcaption className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-footnote text-text-tertiary">
-            <span>Exemple : la page de NumZer0 en trois styles, avec ses vraies images</span>
-            <span aria-hidden="true">·</span>
+          <figcaption className="max-w-[24rem] text-center text-footnote text-text-tertiary text-pretty">
+            Pages d&apos;exemple.{" "}
+            <a
+              href={`/b/${showcasePages[0].page.slug}`}
+              className="font-medium text-accent-text underline-offset-4 hover:underline"
+            >
+              Ouvrir celle du restaurant
+            </a>{" "}
+            ou visiter{" "}
             <a
               href="https://www.numzer0.store/fr"
               target="_blank"
@@ -223,6 +235,7 @@ function Hero() {
             >
               numzer0.store
             </a>
+            .
           </figcaption>
         </figure>
       </div>
@@ -240,7 +253,7 @@ function Features() {
         title="Tout ce que vos clients cherchent, au même endroit."
         lead="Vos clients ne fouillent plus votre page Facebook pour trouver un numéro ou des horaires. Ils scannent, ils voient, ils vous écrivent."
       />
-      <ul className="mt-12 grid gap-3 lg:grid-cols-3">
+      <ul className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-3">
         {features.map((feature) => {
           const wide = feature.key === "whatsapp" || feature.key === "stats";
           return (
@@ -254,10 +267,7 @@ function Features() {
                 >
                   <span className={cn("flex flex-col gap-3", !wide && "order-last")}>
                     <span
-                      className={cn(
-                        "grid size-10 place-items-center rounded-[11px] squircle [--solar-stroke-width:1.75] [&_svg]:size-[22px]",
-                        tileTone[feature.key],
-                      )}
+                      className="grid size-10 place-items-center rounded-[12px] bg-bg-surface text-text-primary shadow-(--shadow-border) squircle [--solar-stroke-width:1.6] [&_svg]:size-[21px]"
                       aria-hidden="true"
                     >
                       {featureIcons[feature.key]}
@@ -280,6 +290,43 @@ function Features() {
   );
 }
 
+/* ---- La commande ----------------------------------------------------------------- */
+
+function Order() {
+  return (
+    <section
+      aria-labelledby="order-title"
+      className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6"
+      style={buildPageModel(bakery).themeVars}
+    >
+      <SectionHeader id="order-title" title={order.title} lead={order.lead} />
+      <div className="mt-12">
+        <OrderScene
+          page={bakery}
+          pageUrl={`${SITE_URL}/b/${bakery.slug}`}
+          initial={{ croissant: 4, baguette: 2, tarte: 1 }}
+        />
+      </div>
+    </section>
+  );
+}
+
+/* ---- Du trottoir à votre porte --------------------------------------------------- */
+
+function DoorstepSection() {
+  return (
+    <section aria-labelledby="doorstep-title" className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
+      <SectionHeader
+        id="doorstep-title"
+        title={doorstep.title}
+        lead={doorstep.lead}
+        className="lg:mx-auto lg:items-center lg:text-center"
+      />
+      <Doorstep />
+    </section>
+  );
+}
+
 /* ---- Fonctionnement -------------------------------------------------------------- */
 
 const stepArt = [<FormArt key="form" />, <StorefrontArt key="store" />, <NotifyArt key="notify" />];
@@ -296,7 +343,7 @@ function Steps() {
         title="Trois étapes, et vos clients vous trouvent."
         lead="Pas de site à construire ni de logiciel à installer. Votre page se remplit comme un formulaire, depuis votre téléphone."
       />
-      <ol className="mt-12 grid gap-3 lg:grid-cols-3">
+      <ol className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-3">
         {steps.map((step, index) => (
           <li key={step.title} className="reveal relative">
             {index > 0 ? (
@@ -306,7 +353,7 @@ function Steps() {
               <ShellCell className="flex h-full flex-col gap-6 p-5 sm:p-6">
                 <InView className="grid min-h-56 place-items-center [&>*]:w-full">{stepArt[index]}</InView>
                 <span className="flex items-start gap-3.5">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-accent-subtle text-headline text-accent-text tabular">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-bg-fill text-headline text-text-primary tabular">
                     {index + 1}
                   </span>
                   <span className="flex flex-col gap-1">
@@ -342,7 +389,7 @@ function SectorRow({ items, reverse = false }: { items: readonly string[]; rever
             aria-hidden={index >= items.length ? "true" : undefined}
             className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-bg-surface ps-3 pe-4 text-callout shadow-(--shadow-border)"
           >
-            <NdopMotifGlyph motif={marqueeMotifs[index % marqueeMotifs.length]} className="size-4 text-accent-text" />
+            <NdopMotifGlyph motif={marqueeMotifs[index % marqueeMotifs.length]} className="size-4 text-decor-strong" />
             {sector}
           </li>
         ))}
@@ -361,7 +408,7 @@ function Sectors() {
           id="sectors-title"
           title={
             <>
-              Vos clients vous cherchent <NdopEncircle>déjà</NdopEncircle>.
+              Vos clients vous cherchent <NdopEncircle tone="gold">déjà</NdopEncircle>.
             </>
           }
           lead={
@@ -413,7 +460,7 @@ function Questions() {
     >
       <div className="flex flex-col gap-6 lg:sticky lg:top-24">
         <SectionHeader id="faq-title" title="Ce qu'on nous demande." />
-        <NdopMotifGlyph motif="spirale" stitched className="size-16 text-accent-text opacity-40 max-lg:hidden" />
+        <NdopMotifGlyph motif="spirale" stitched className="size-16 text-decor-strong opacity-70 max-lg:hidden" />
       </div>
       <Accordion>
         {faq.map((item, index) => (
@@ -431,21 +478,29 @@ function Questions() {
 function FinalCall() {
   return (
     <section aria-labelledby="final-title" className="mx-auto w-full max-w-6xl px-4 pb-24 sm:px-6">
-      <div className="reveal relative isolate grid items-center gap-10 overflow-hidden rounded-2xl bg-accent-solid px-6 py-14 text-text-on-accent squircle sm:px-12 lg:grid-cols-[1fr_auto]">
+      <div className="reveal relative isolate grid items-center gap-10 overflow-hidden rounded-2xl bg-panel px-6 py-14 text-text-on-panel squircle sm:px-12 lg:grid-cols-[1fr_auto]">
         <NdopTexture corner="top-right" size={320} seed={6} tone="on-accent" />
         <NdopTexture corner="bottom-left" size={190} seed={2} tone="on-accent" strength={0.6} />
         <div className="relative flex max-w-xl flex-col items-start gap-5">
           <h2 id="final-title" className="text-title-1 text-balance sm:text-large-title">
             Votre page, aujourd&apos;hui. Votre QR code, ce soir sur la vitrine.
           </h2>
-          <p className="text-body opacity-85 text-pretty">Gratuit, en deux minutes, depuis votre téléphone.</p>
-          <a href="/inscription" className={buttonVariants({ variant: "surface", size: "xl" })}>
+          <p className="text-body text-text-on-panel-muted text-pretty">
+            Gratuit, en deux minutes, depuis votre téléphone.
+          </p>
+          <a
+            href="/inscription"
+            className={cn(
+              buttonVariants({ variant: "surface", size: "xl" }),
+              "bg-paper text-text-on-paper hover:shadow-raised",
+            )}
+          >
             Créer ma page
           </a>
         </div>
         <span
           aria-hidden="true"
-          className="relative mx-auto flex rotate-[5deg] flex-col items-center gap-2 rounded-[26px] bg-white p-4 text-[oklch(0.18_0.02_263)] shadow-[0_30px_60px_-20px_oklch(0_0_0/0.5)] transition-transform duration-500 ease-spring hover:rotate-0 max-lg:hidden"
+          className="relative mx-auto flex rotate-[5deg] flex-col items-center gap-2 rounded-[26px] bg-paper p-4 text-text-on-paper shadow-[0_30px_60px_-20px_oklch(0_0_0/0.5)] transition-transform duration-500 ease-spring hover:rotate-0 max-lg:hidden"
         >
           <QrScan seed={21} className="size-36" />
           <span className="font-mono text-[11px] font-medium tracking-[0.1em]">tiekmoi.com/b/votre-commerce</span>

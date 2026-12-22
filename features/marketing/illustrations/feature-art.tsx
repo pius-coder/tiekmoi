@@ -1,8 +1,11 @@
 import { MapPointIcon } from "@solar-icons/react/bold/map-point";
+import { CheckReadIcon } from "@solar-icons/react/linear/check-read";
 import { MapArrowRightIcon } from "@solar-icons/react/linear/map-arrow-right";
-import { RouteIcon } from "@solar-icons/react/linear/route";
-import { NdopArrow, NdopMotifGlyph, type NdopMotif } from "@/components/ui/ndop";
+import { NdopArrow } from "@/components/ui/ndop";
+import { ShopMark } from "@/features/public-page/components/marks";
+import { YangoLogo } from "@/features/public-page/components/payments";
 import { cn } from "@/lib/utils";
+import { bakery, ndole, salon } from "../showcase/pages";
 import { QrScan } from "./qr";
 
 /*
@@ -38,20 +41,25 @@ export function ChatArt() {
   return (
     <div className="relative flex flex-col gap-2.5 rounded-[22px] bg-bg-page p-3.5 shadow-(--shadow-border)">
       <div className="flex items-center gap-2.5 pb-1">
-        <span className="grid size-8 place-items-center rounded-full bg-accent-solid text-caption font-semibold text-text-on-accent">
-          SM
+        <span className="grid size-9 place-items-center rounded-full bg-bg-surface text-text-primary shadow-(--shadow-border)">
+          <ShopMark page={bakery} />
         </span>
         <span className="flex flex-col leading-tight">
           <span className="text-subhead font-semibold">Pâtisserie Saint-Michel</span>
-          <span className="text-caption text-success-text">en ligne</span>
+          <span className="flex items-center gap-1.5 text-caption text-text-secondary">
+            <span className="size-1.5 rounded-full bg-success-solid" />
+            en ligne
+          </span>
         </span>
       </div>
       <Delay
         ms={250}
-        className="max-w-[86%] self-end rounded-[18px] rounded-br-[6px] bg-[color-mix(in_oklab,var(--color-whatsapp-solid)_16%,var(--color-bg-surface))] px-3 py-2 text-subhead text-pretty"
+        className="max-w-[86%] self-end rounded-[18px] rounded-br-[6px] bg-chat-out px-3 py-2 text-subhead text-pretty"
       >
         Bonjour, je viens de votre page tiekMoi. Vous faites les gâteaux d&apos;anniversaire ?
-        <span className="mt-0.5 block text-end text-[10px] text-text-tertiary tabular">10:42 ✓✓</span>
+        <span className="mt-0.5 flex items-center justify-end gap-1 text-[10px] text-text-secondary tabular">
+          10:42 <CheckReadIcon aria-hidden="true" className="size-3.5 [--solar-stroke-width:2]" />
+        </span>
       </Delay>
       <Delay
         ms={1100}
@@ -73,7 +81,7 @@ export function ChatArt() {
       </Delay>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-7 right-6 flex items-center gap-1 text-footnote font-medium text-accent-text"
+        className="pointer-events-none absolute -top-7 right-6 flex items-center gap-1 text-footnote font-medium text-text-secondary"
       >
         <span className="-rotate-3">écrit pour votre client</span>
         <NdopArrow variant="down" className="mt-5 h-9 w-4 -rotate-12" />
@@ -107,11 +115,11 @@ export function RouteArt() {
           <path
             d="M-10 64C40 58 70 96 120 92S210 128 290 104"
             fill="none"
-            stroke="var(--color-accent-subtle)"
+            stroke="var(--color-bg-fill)"
             strokeWidth="16"
             strokeLinecap="round"
           />
-          <text x="214" y="124" className="fill-accent-text text-[8px] font-semibold tracking-[0.18em]" opacity="0.7">
+          <text x="214" y="124" className="fill-text-tertiary text-[8px] font-semibold tracking-[0.18em]">
             WOURI
           </text>
           <path d={ROUTE} fill="none" stroke="var(--color-accent-subtle)" strokeWidth="7" strokeLinecap="round" />
@@ -133,8 +141,8 @@ export function RouteArt() {
             strokeWidth="2.5"
           />
         </svg>
-        <span className="absolute top-[13%] right-[6%] grid place-items-center text-danger-solid">
-          <span className="absolute size-5 animate-pulse-ring rounded-full bg-danger-solid/40 iv-loop" />
+        <span className="absolute top-[13%] right-[6%] grid place-items-center text-accent-text">
+          <span className="absolute size-5 animate-pulse-ring rounded-full bg-accent-solid/40 iv-loop" />
           <MapPointIcon className="relative size-7 drop-shadow-sm" />
         </span>
         <Delay
@@ -143,12 +151,12 @@ export function RouteArt() {
         >
           6 min · Rue Joss
         </Delay>
-        <span className="absolute bottom-2 left-9 text-caption font-semibold text-accent-text">Vous</span>
+        <span className="absolute bottom-2 left-9 text-caption font-semibold text-text-primary">Vous</span>
       </div>
       <div className="grid grid-cols-2 gap-2">
         {[
           { label: "Maps", icon: <MapArrowRightIcon /> },
-          { label: "Yango", icon: <RouteIcon /> },
+          { label: "Yango", icon: <YangoLogo className="size-[22px] rounded-[6px]" /> },
         ].map((item) => (
           <span
             key={item.label}
@@ -165,25 +173,17 @@ export function RouteArt() {
 
 /* ---- Photos : un éventail qui s'ouvre au survol ------------------------------------ */
 
-const shots: { label: string; motif: NdopMotif; tone: string; rest: string; open: string }[] = [
+const shots = [
   {
-    label: "Vitrine",
-    motif: "losange",
-    tone: "from-[oklch(0.74_0.1_70)] to-[oklch(0.55_0.13_45)]",
+    label: "Pâtisserie",
+    photo: bakery.gallery[1],
     rest: "-rotate-6 -translate-x-3",
     open: "group-hover:-rotate-12 group-hover:-translate-x-14",
   },
+  { label: "Coiffure", photo: salon.gallery[0], rest: "rotate-0", open: "group-hover:-translate-y-2" },
   {
-    label: "Gâteaux",
-    motif: "roue",
-    tone: "from-[oklch(0.72_0.09_10)] to-[oklch(0.5_0.13_355)]",
-    rest: "rotate-0",
-    open: "group-hover:-translate-y-2",
-  },
-  {
-    label: "Comptoir",
-    motif: "spirale",
-    tone: "from-[oklch(0.64_0.08_200)] to-[oklch(0.44_0.1_235)]",
+    label: "Restaurant",
+    photo: ndole.gallery[0],
     rest: "rotate-6 translate-x-3",
     open: "group-hover:rotate-12 group-hover:translate-x-14",
   },
@@ -196,15 +196,21 @@ export function PhotoFan() {
         <Delay key={shot.label} ms={150 + index * 160} className="col-start-1 row-start-1">
           <span
             className={cn(
-              "relative flex h-36 w-28 items-end overflow-hidden rounded-[18px] bg-linear-160 p-2 shadow-raised ring-[3px] ring-bg-surface squircle",
+              "relative flex h-36 w-28 items-end overflow-hidden rounded-[18px] p-2 shadow-raised ring-[3px] ring-bg-surface squircle",
               "transition-transform duration-500 ease-spring",
-              shot.tone,
               shot.rest,
               shot.open,
             )}
           >
-            <NdopMotifGlyph motif={shot.motif} stitched className="absolute -top-4 -right-4 size-24 text-white/30" />
-            <span className="relative rounded-full bg-black/25 px-2 py-0.5 text-caption font-semibold text-white">
+            {/* oxlint-disable-next-line nextjs/no-img-element -- vignette WebP de 480 px */}
+            <img
+              src={shot.photo.thumb ?? shot.photo.url}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 size-full object-cover"
+            />
+            <span className="relative rounded-full bg-black/55 px-2 py-0.5 text-caption font-medium text-white">
               {shot.label}
             </span>
           </span>
@@ -228,14 +234,14 @@ function Ticker({ to }: { to: number }) {
 export function QrArt() {
   return (
     <div className="flex items-center gap-4">
-      <span className="relative shrink-0 rotate-[-4deg] rounded-[18px] bg-white p-2.5 text-[oklch(0.18_0.02_263)] shadow-raised">
+      <span className="relative shrink-0 rotate-[-4deg] rounded-[18px] bg-paper p-2.5 text-text-on-paper shadow-raised">
         <QrScan seed={11} loop="in-view" className="size-24" />
         <span className="mt-1.5 block text-center text-[10px] font-semibold tracking-[0.08em]">VITRINE</span>
       </span>
       <ul className="flex min-w-0 flex-1 flex-col gap-2">
         {[
           { label: "QR vitrine", value: 97, tone: "bg-accent-solid" },
-          { label: "QR flyers", value: 41, tone: "bg-gold-solid" },
+          { label: "QR flyers", value: 41, tone: "bg-decor-strong" },
         ].map((row) => (
           <li
             key={row.label}
@@ -291,7 +297,7 @@ export function WeekBars() {
             <span
               className={cn(
                 "iv-bar rounded-[8px] transition-opacity duration-200 group-hover/bar:opacity-80",
-                entry.value === max ? "bg-gold-solid" : "bg-accent-solid",
+                entry.value === max ? "bg-accent-solid" : "bg-decor",
               )}
               style={{ height: `${(entry.value / max) * 82}%`, animationDelay: `${index * 70}ms` }}
             />

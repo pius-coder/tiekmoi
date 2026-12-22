@@ -16,10 +16,51 @@ export interface DayHours {
 }
 
 export interface GalleryPhoto {
+  /** Grande version (1200 px au plus). */
   url: string;
+  /** Petite version (480 px) : vignettes, et fond de la visionneuse pendant le chargement. */
+  thumb?: string;
+  /** Dimensions réelles : le cadre est juste avant que la photo n'arrive. */
+  width: number;
+  height: number;
   alt: string;
   caption?: string;
+  /** Auteur et licence, affichés dans la visionneuse. */
+  credit?: string;
 }
+
+/** Un article ou une prestation, à ajouter à la commande composée (RG-22). */
+export interface Service {
+  id: string;
+  name: string;
+  detail?: string;
+  /** Prix en FCFA. */
+  price: number;
+  /** Durée en minutes (prestations sur rendez-vous). */
+  minutes?: number;
+  /** Photo de la galerie qui l'illustre (son adresse). */
+  photo?: string;
+}
+
+export type LandmarkIcon = "pharmacie" | "banque" | "carrefour" | "station" | "ecole" | "marche" | "immeuble" | "arret";
+
+/** Un repère du quartier, dit comme on l'indique : « en face », « 50 m avant » (RG-23). */
+export interface Landmark {
+  name: string;
+  icon: LandmarkIcon;
+  relation: "face" | "gauche" | "droite";
+  say: string;
+}
+
+export type PaymentMethod = "momo" | "orange" | "especes" | "carte";
+
+export interface Review {
+  author: string;
+  text: string;
+}
+
+/** Style d'affichage de la page (RG-21, `page.layout_style`). */
+export type PageStyle = "devanture" | "comptoir" | "quartier";
 
 export type LocalBusinessSchemaType =
   "LocalBusiness" | "Bakery" | "Restaurant" | "HairSalon" | "Store" | "HealthAndBeautyBusiness" | "AutoRepair";
@@ -73,11 +114,29 @@ export interface PublicPage {
   };
 
   /**
-   * Style de la page (05-merise.md, `page.layout_style`, RG-21) : « profil » (photo fondue,
-   * grand nom, grille bord à bord), « vitrine » (la photo d'abord) ou « carte » (identité au
-   * centre, touches Ndop). Par défaut « profil ».
+   * Style de la page : « devanture » (auvent et photo fondue), « comptoir » (tuiles autour
+   * d'une identité centrée) ou « quartier » (plan des repères en couverture). Par défaut
+   * « devanture ».
    */
-  style?: "profil" | "vitrine" | "carte";
+  style?: PageStyle;
+
+  /** Titre de l'onglet des articles et verbe de la commande composée. */
+  servicesTitle?: string;
+  orderVerb?: "Commander" | "Réserver";
+  services?: Service[];
+
+  /** Plan des repères : la rue, celle qui la croise, ce qu'il y a autour, le chemin. */
+  street?: string;
+  crossStreet?: string;
+  landmarks?: Landmark[];
+  directions?: string[];
+  /** Position de la porte : itinéraire Yango et données structurées. */
+  geo?: { lat: number; lon: number };
+
+  payments?: PaymentMethod[];
+  goodToKnow?: string[];
+  /** Avis d'exemple, toujours affichés avec la mention « Exemple ». */
+  reviews?: Review[];
 
   /** Exclut la page de l'indexation (RG-19). */
   seoNoindex?: boolean;

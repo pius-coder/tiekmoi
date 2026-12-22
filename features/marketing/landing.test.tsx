@@ -5,12 +5,15 @@ import HomePage, { metadata } from "@/app/(marketing)/page";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import { MarketingFooter, MarketingHeader } from "@/components/layout/marketing-shell";
+import { UIProvider } from "@/components/ui/provider";
 import { cameroonRegions } from "./illustrations/cameroon-data";
-import { numzer0 } from "./showcase/profiles";
-import { showcaseVariants } from "./showcase/variants";
-import { faq, features, freePlan, hero, sectors, SITE_URL, steps } from "./content";
+import { showcasePages } from "./showcase/pages";
+import { doorstep, faq, features, freePlan, hero, order, sectors, SITE_URL, steps } from "./content";
 import { JsonLd, landingJsonLd } from "./json-ld";
 import { Landing } from "./landing";
+
+/* Comme app/layout.tsx : les notifications de la page commerce vivent dans UIProvider. */
+const renderLanding = () => render(<Landing />, { wrapper: UIProvider });
 
 describe("Coquille marketing", () => {
   it("expose la navigation des sections, la connexion, l'inscription et les liens légaux", () => {
@@ -47,7 +50,7 @@ describe("Coquille marketing", () => {
 
 describe("Page d'accueil (Landing)", () => {
   it("affiche un seul H1, les fonctionnalités, étapes, secteurs et le plan gratuit (D-015)", () => {
-    const { container } = render(<Landing />);
+    const { container } = renderLanding();
 
     const headings = screen.getAllByRole("heading", { level: 1 });
     expect(headings).toHaveLength(1);
@@ -73,11 +76,11 @@ describe("Page d'accueil (Landing)", () => {
     /* L'aperçu iPhone est décoratif et marqué inert pour éviter un piège de focus clavier. */
     const inertPreview = container.querySelector("#exemple [inert]");
     expect(inertPreview).not.toBeNull();
-    expect(inertPreview).toHaveTextContent("NumZer0");
+    expect(inertPreview).toHaveTextContent("Le Ndolé d'Or");
   });
 
   it("sert le premier mot du titre aux moteurs, puis le fait tourner parmi les métiers", () => {
-    render(<Landing />);
+    renderLanding();
     const h1 = screen.getByRole("heading", { level: 1 });
     expect(hero.words[0]).toBe("entreprise");
     expect(h1).toHaveTextContent(hero.words[0]);
@@ -86,47 +89,50 @@ describe("Page d'accueil (Landing)", () => {
     }
   });
 
-  it("présente Profil en premier, puis Vitrine et Carte dans un carrousel, avec les images de NumZer0", () => {
-    const { container } = render(<Landing />);
-    const styles = screen.getByLabelText("Styles de page");
-    const buttons = within(styles).getAllByRole("button");
-    expect(buttons.map((button) => button.textContent)).toEqual(["Profil", "Vitrine", "Carte"]);
+  it("garde toutes les sections de la page, dans l'ordre", () => {
+    renderLanding();
+    const titles = screen.getAllByRole("heading", { level: 2 }).map((node) => node.textContent);
+    expect(titles).toEqual([
+      "Tout ce que vos clients cherchent, au même endroit.",
+      order.title,
+      "Trois étapes, et vos clients vous trouvent.",
+      doorstep.title,
+      "Vos clients vous cherchent déjà.",
+      "Gratuit pour commencer.",
+      "Ce qu'on nous demande.",
+      "Votre page, aujourd'hui. Votre QR code, ce soir sur la vitrine.",
+    ]);
+  });
+
+  it("montre quatre vraies pages dans le téléphone, la première servie, les autres chargées ensuite", () => {
+    const { container } = renderLanding();
+    const buttons = showcasePages.map(({ page, label }) =>
+      screen.getByRole("button", { name: `${label} : ${page.name}` }),
+    );
+    expect(buttons).toHaveLength(4);
     expect(buttons[0]).toHaveAttribute("aria-current", "true");
     expect(buttons[1]).not.toHaveAttribute("aria-current");
 
-    showcaseVariants.forEach((variant, index) => {
-      expect(screen.getByLabelText(`${variant.name}, ${index + 1} sur 3`)).toBeInTheDocument();
-    });
     /* Chaque écran est composé à 393 points puis réduit par zoom. */
     const screens = container.querySelectorAll("#exemple [style*='zoom']");
-    expect(screens).toHaveLength(3);
+    expect(screens).toHaveLength(4);
     for (const node of screens) expect((node as HTMLElement).style.width).toBe("393px");
-
-    const sources = [...container.querySelectorAll("#exemple img")].map((node) => node.getAttribute("src"));
-    expect(sources.length).toBeGreaterThan(20);
-    expect(sources.every((src) => src?.startsWith("/demo/numzer0/"))).toBe(true);
+    expect(container.querySelectorAll("#exemple [data-page]")).toHaveLength(1);
     expect(screen.getByRole("link", { name: "numzer0.store" })).toHaveAttribute("href", "https://www.numzer0.store/fr");
   });
 
-  it("donne aux trois styles le même profil : nom, chiffres et action principale", () => {
-    for (const variant of showcaseVariants) {
-      const { unmount } = render(<variant.Component profile={numzer0} />);
-      expect(screen.getByRole("heading", { name: numzer0.name })).toBeInTheDocument();
-      const [primary] = numzer0.actions;
-      expect(screen.getAllByText(new RegExp(`^(${primary.label}|${primary.short})$`)).length).toBeGreaterThan(0);
-      for (const tile of numzer0.tiles.slice(0, 6)) {
-        expect(screen.getAllByText(tile.caption).length).toBeGreaterThan(0);
-      }
-      unmount();
-    }
-    const Profil = showcaseVariants[0].Component;
-    render(<Profil profile={numzer0} />);
-    for (const stat of numzer0.stats) expect(screen.getByText(stat.value)).toBeInTheDocument();
+  it("imprime sur le reçu la commande composée à côté", async () => {
+    const user = userEvent.setup();
+    renderLanding();
+    const receipt = screen.getByText("Commande d'exemple").parentElement;
+    expect(receipt?.textContent?.replace(/\s/g, " ")).toContain("3 900 FCFA");
+    await user.click(screen.getByRole("button", { name: "Ajouter Gâteau d'anniversaire" }));
+    expect(receipt?.textContent?.replace(/\s/g, " ")).toContain("18 900 FCFA");
   });
 
   it("montre les 10 régions du Cameroun et leur chef-lieu sur la carte", async () => {
     const user = userEvent.setup();
-    const { container } = render(<Landing />);
+    const { container } = renderLanding();
 
     expect(cameroonRegions).toHaveLength(10);
     expect(container.querySelectorAll("path[data-region]")).toHaveLength(10);
@@ -156,10 +162,10 @@ describe("Page d'accueil (Landing)", () => {
     }
     vi.stubGlobal("IntersectionObserver", SeeEverything);
     try {
-      const { container } = render(<Landing />);
+      const { container } = renderLanding();
       expect(screen.getAllByText("Exemple").length).toBeGreaterThanOrEqual(2);
       const blocks = container.querySelectorAll("[data-inview]");
-      expect(blocks.length).toBe(9);
+      expect(blocks.length).toBe(10);
       for (const block of blocks) expect(block).toHaveAttribute("data-inview", "true");
     } finally {
       vi.unstubAllGlobals();
@@ -168,7 +174,7 @@ describe("Page d'accueil (Landing)", () => {
 
   it("rend la FAQ interactive et cohérente avec le contenu source", async () => {
     const user = userEvent.setup();
-    render(<Landing />);
+    renderLanding();
 
     for (const item of faq) {
       expect(screen.getByRole("button", { name: item.question })).toBeInTheDocument();
@@ -182,7 +188,7 @@ describe("Page d'accueil (Landing)", () => {
   });
 
   it("n'a aucun identifiant dupliqué sur ses sections, titres et touches Ndop", () => {
-    const { container } = render(<Landing />);
+    const { container } = renderLanding();
     const ids = [...container.querySelectorAll("[id^='ndop-'], section[id], h1[id], h2[id], figure[id]")].map(
       (el) => el.id,
     );
@@ -240,7 +246,7 @@ describe("Métadonnées, JSON-LD et fondations SEO", () => {
   });
 
   it("rend la page complète avec son script JSON-LD", () => {
-    const { container } = render(<HomePage />);
+    const { container } = render(<HomePage />, { wrapper: UIProvider });
     const script = container.querySelector('script[type="application/ld+json"]');
     expect(script).not.toBeNull();
     expect(JSON.parse(script?.innerHTML ?? "{}")["@context"]).toBe("https://schema.org");

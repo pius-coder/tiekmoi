@@ -10,6 +10,7 @@ Scoped rules for `components/ui/` (Ndop UI Kit on Base UI + Tailwind CSS v4).
 ## Visual & Token Rules (D-020, D-021, D-022)
 - Edit colors only in `design/colors.json` and regenerate via `bun run tokens`; never hand-edit `app/styles/tokens.css` (ignored in `.prettierignore` so `tokens --check` matches byte-for-byte).
 - Never use raw Tailwind palette utilities (`bg-blue-500`, `text-gray-600`, etc.) or emojis as UI icons; use measured tokens and `@solar-icons/react` (Linear default, Bold active).
+- Colour roles are strict (D-038): `accent-*` = action or active state only; Ndop and illustration strokes = `decor`/`decor-strong`; stitching = `gold`; large fills = `panel`; QR/receipt = `paper`. No OKLCH literal inside a class.
 - Follow iOS 26/27 shapes with simple frosted blur (`material-*`), never Liquid Glass (`feDisplacementMap` is allowed only inside `ndop.tsx`).
 - Never combine `squircle` (`corner-shape`) with `rounded-full` (Chrome renders a rounded rectangle), and never use `transition-all` (enforced by `tests/kit-rules.test.ts`).
 - Ndop touches stay discreet, matte (tint + sand grain, zero blur/glass), hook-free (RSC-safe), and use deterministic unique SVG IDs (`ndop-...`) so multiple motifs on one page never collide.

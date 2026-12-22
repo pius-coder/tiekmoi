@@ -1,14 +1,14 @@
 "use client";
 
 import * as React from "react";
-import { StatusDot } from "@/components/ui/display";
+import { HangingSign } from "@/features/public-page/components/hanging-sign";
 import type { DayHours } from "@/features/public-page/types";
-import { computeOpenStatus, getLocalTimeParts } from "@/features/public-page/utils";
+import { getLocalTimeParts } from "@/features/public-page/utils";
 import { cn } from "@/lib/utils";
 
 /*
  * Cadran de 24 heures : l'arc des horaires d'ouverture, l'aiguille à l'heure réelle de
- * Douala, et le statut calculé par la même fonction que la vraie page publique. Rien
+ * Douala, et l'enseigne de la vraie page commerce. Rien
  * d'inventé : seul l'établissement est fictif. Rendu vide côté serveur (l'heure n'y a pas
  * de sens), rempli au premier rendu client, rafraîchi toutes les 30 secondes.
  */
@@ -47,7 +47,6 @@ export function OpenDial({ className }: { className?: string }) {
   const minute = React.useSyncExternalStore(subscribe, clientMinute, serverMinute);
   const now = minute === null ? null : new Date(minute * 60_000);
   const local = now ? getLocalTimeParts(now, TIMEZONE) : null;
-  const status = now ? computeOpenStatus(hours, TIMEZONE, now) : null;
   const today = hours.find((entry) => entry.day === (local?.isoDay ?? 1))?.ranges[0];
   const hand = local ? point(local.minutes, R) : null;
   const clock = local
@@ -117,18 +116,8 @@ export function OpenDial({ className }: { className?: string }) {
       </svg>
       <div className="flex min-w-0 flex-col gap-2">
         <span className="text-large-title tabular">{clock}</span>
-        <span
-          className={cn(
-            "inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-footnote font-semibold",
-            status?.tone === "success" && "bg-success-subtle text-success-text",
-            status?.tone === "warning" && "bg-warning-subtle text-warning-text",
-            (!status || status.tone === "neutral") && "bg-bg-fill text-text-secondary",
-          )}
-        >
-          <StatusDot tone={status?.tone ?? "neutral"} />
-          {status?.label ?? "Calcul de l'heure…"}
-        </span>
-        <span className="text-footnote text-text-tertiary">Ouvert de 06:30 à 19:30, le dimanche de 08:00 à 13:00.</span>
+        <HangingSign hours={hours} timezone={TIMEZONE} className="-mt-2" stringClassName="stroke-decor-strong" />
+        <span className="text-footnote text-text-tertiary">De 6 h 30 à 19 h 30, le dimanche de 8 h à 13 h.</span>
       </div>
     </div>
   );

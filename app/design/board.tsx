@@ -249,7 +249,7 @@ function NdopSection() {
           </div>
         </Specimen>
         <Specimen label="Coin de couverture" className="block">
-          <div className="relative h-full min-h-36 overflow-hidden rounded-xl bg-accent-solid p-5 text-text-on-accent squircle">
+          <div className="relative h-full min-h-36 overflow-hidden rounded-xl bg-panel p-5 text-text-on-panel squircle">
             <NdopTexture corner="top-right" size={220} seed={2} tone="on-accent" strength={0.9} />
             <NdopTexture corner="bottom-left" size={120} seed={5} tone="on-accent" strength={0.6} />
             <p className="relative max-w-56 text-title-3 text-balance">La page de votre entreprise, dans un QR code.</p>
@@ -312,7 +312,7 @@ function ColorsSection() {
       title="Couleurs"
       rule={`${names.length} rôles, chacun mesuré en clair et en sombre : ${colors.pairs.length} paires de contraste vérifiées par bun run tokens. Les composants n'utilisent que ces rôles.`}
     >
-      <div className="relative overflow-hidden rounded-2xl bg-accent-solid p-6 text-text-on-accent squircle sm:p-8">
+      <div className="relative overflow-hidden rounded-2xl bg-panel p-6 text-text-on-panel squircle sm:p-8">
         <NdopTexture corner="top-right" size={300} seed={6} tone="on-accent" />
         <div className="relative flex max-w-md flex-col gap-2">
           <p className="text-footnote font-semibold tracking-[0.06em] uppercase opacity-80">Indigo Ndop</p>
@@ -1137,7 +1137,7 @@ function PhoneSection() {
       </PhoneFrame>
       <PhoneFrame>
         <div className="relative">
-          <div className="relative h-44 overflow-hidden bg-accent-solid">
+          <div className="relative h-44 overflow-hidden bg-panel">
             <NdopTexture corner="top-right" size={200} seed={8} tone="on-accent" />
             <NdopTexture corner="bottom-left" size={110} seed={3} tone="on-accent" strength={0.6} />
           </div>

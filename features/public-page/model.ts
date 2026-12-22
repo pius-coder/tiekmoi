@@ -1,6 +1,6 @@
 import type * as React from "react";
 import { SOCIAL_META } from "./brand-icons";
-import type { PublicPage, SocialKey } from "./types";
+import type { PageStyle, PublicPage, SocialKey } from "./types";
 import {
   computePageAccentTheme,
   mapsDirectionsUrl,
@@ -9,16 +9,16 @@ import {
   safeMapEmbedUrl,
   safeTelUrl,
   safeWhatsappUrl,
+  yangoRideUrl,
 } from "./utils";
 
 /*
- * Tout ce que les trois styles de page (Profil, Vitrine, Carte) calculent de la même façon :
- * liens filtrés (RG-12), réseaux, thème d'accent, faits affichés en tête. Une seule source,
- * pour que changer de style ne change jamais un lien ni une règle.
+ * Tout ce que les trois styles de page (Devanture, Comptoir, Quartier) calculent de la même
+ * façon : liens filtrés (RG-12, RG-24), réseaux, thème d'accent. Une seule source, pour que
+ * changer de style ne change jamais un lien ni une règle.
  */
 
-export type PageStyle = "profil" | "vitrine" | "carte";
-export const PAGE_STYLES: readonly PageStyle[] = ["profil", "vitrine", "carte"];
+export const PAGE_STYLES: readonly PageStyle[] = ["devanture", "comptoir", "quartier"];
 
 export function buildPageModel(page: PublicPage) {
   const theme = computePageAccentTheme(page.accent);
@@ -33,14 +33,15 @@ export function buildPageModel(page: PublicPage) {
   const telHref = safeTelUrl(page.phone);
   const mailHref = safeMailtoUrl(page.email);
   const siteHref = safeHttpUrl(page.website);
-  const daysOpen = page.hours.filter((day) => day.ranges.length > 0).length;
 
   return {
-    style: (page.style ?? "profil") as PageStyle,
+    style: page.style ?? "devanture",
     theme,
     themeVars: {
       "--page-accent": theme.accent,
       "--page-accent-ink": theme.ink,
+      /* Grands aplats (carte de visite, auvent) : moins vifs en sombre, où ils éblouiraient. */
+      "--page-accent-panel": `light-dark(${theme.accent}, color-mix(in oklab, ${theme.accent} 78%, var(--color-bg-page)))`,
       "--page-accent-text": `light-dark(${theme.lightText}, ${theme.darkText})`,
       "--page-accent-subtle": `color-mix(in oklab, ${theme.accent} 12%, var(--color-bg-surface))`,
     } as React.CSSProperties,
@@ -49,22 +50,22 @@ export function buildPageModel(page: PublicPage) {
     mailHref,
     siteHref,
     mapsHref: mapsDirectionsUrl(page),
+    yangoHref: yangoRideUrl(page.geo),
     embedUrl: safeMapEmbedUrl(page),
     ctaHref: safeHttpUrl(page.cta?.url),
-    ctaSecondaryHref: safeHttpUrl(page.ctaSecondary?.url),
     reviewHref: safeHttpUrl(page.reviewUrl),
     socials,
-    hasContact: Boolean(page.address || telHref || mailHref || siteHref),
-    categoryBadge: [page.category, page.neighborhood || page.city].filter(Boolean).join(" · "),
+    /** « Restaurant, Bonapriso ». */
+    subtitle: [
+      page.category
+        .replace(" · ", " et ")
+        .toLowerCase()
+        .replace(/^./, (c) => c.toUpperCase()),
+      page.neighborhood || page.city,
+    ]
+      .filter(Boolean)
+      .join(", "),
     place: [page.neighborhood, page.city].filter(Boolean).join(", "),
-    /** Image de tête : couverture, sinon première photo de la galerie. */
-    heroImage: page.cover ?? page.gallery[0]?.url,
-    /** Trois faits pour la ligne de chiffres du style Profil, tirés des données de la page. */
-    facts: [
-      daysOpen > 0 ? { value: `${daysOpen}j/7`, label: "Ouvert" } : null,
-      page.gallery.length > 0 ? { value: String(page.gallery.length), label: "Photos" } : null,
-      { value: page.neighborhood || page.city, label: page.neighborhood ? "Quartier" : "Ville" },
-    ].filter((fact): fact is { value: string; label: string } => fact !== null),
   };
 }
 

@@ -2,6 +2,7 @@ import { ChatRoundDotsIcon } from "@solar-icons/react/bold/chat-round-dots";
 import { PhoneIcon } from "@solar-icons/react/bold/phone";
 import { RouteIcon } from "@solar-icons/react/bold/route";
 import { cn } from "@/lib/utils";
+import { bakery } from "../showcase/pages";
 import { QrGlyph } from "./qr";
 
 /*
@@ -77,12 +78,12 @@ export function StorefrontArt() {
           fill="var(--color-bg-surface)"
           stroke="var(--color-border-default)"
         />
-        <rect x="18" y="20" width="214" height="30" rx="8" fill="var(--color-accent-solid)" />
+        <rect x="18" y="20" width="214" height="30" rx="8" fill="var(--color-panel)" />
         <text
           x="125"
           y="40"
           textAnchor="middle"
-          className="fill-text-on-accent text-[11px] font-semibold tracking-[0.22em]"
+          className="fill-text-on-panel text-[11px] font-semibold tracking-[0.22em]"
         >
           PÂTISSERIE
         </text>
@@ -91,13 +92,24 @@ export function StorefrontArt() {
           <path
             key={index}
             d={`M${18 + index * 23.8} 50h23.8l-11.9 15z`}
-            fill={index % 2 === 0 ? "var(--color-gold-solid)" : "var(--color-accent-solid)"}
+            fill={index % 2 === 0 ? "var(--color-gold-solid)" : "var(--color-panel)"}
           />
         ))}
-        <rect x="34" y="78" width="104" height="96" rx="6" fill="var(--color-accent-subtle)" />
-        <path d="M44 150c14-10 26-10 40 0s26 10 44 0" fill="none" stroke="var(--color-accent-border)" strokeWidth="2" />
-        <circle cx="64" cy="118" r="10" fill="var(--color-accent-border)" opacity="0.6" />
-        <circle cx="96" cy="112" r="14" fill="var(--color-accent-border)" opacity="0.45" />
+        {/* La vitre : la vraie fournée, derrière le QR. */}
+        <defs>
+          <clipPath id="vitrine-vitre">
+            <rect x="34" y="78" width="104" height="96" rx="6" />
+          </clipPath>
+        </defs>
+        <image
+          href={bakery.gallery[0].thumb}
+          x="10"
+          y="78"
+          width="152"
+          height="96"
+          preserveAspectRatio="xMidYMid slice"
+          clipPath="url(#vitrine-vitre)"
+        />
         <rect
           x="156"
           y="78"
@@ -119,15 +131,15 @@ export function StorefrontArt() {
         />
       </svg>
       {/* Le QR collé sur la vitre. */}
-      <span className="absolute top-[47%] left-[33%] w-[15%] rounded-[6px] bg-white p-1 text-[oklch(0.18_0.02_263)] shadow-raised">
+      <span className="absolute top-[47%] left-[33%] w-[15%] rounded-[6px] bg-paper p-1 text-text-on-paper shadow-raised">
         <QrGlyph seed={5} className="w-full" />
       </span>
       {/* Le téléphone du client et son faisceau. */}
       <span
-        className="iv-pop absolute right-[-2%] bottom-[-6%] h-[58%] w-[25%] rotate-[-10deg] rounded-[14px] border-[3px] border-[oklch(0.3_0.006_263)] bg-bg-surface shadow-raised"
+        className="iv-pop absolute right-[-2%] bottom-[-6%] h-[58%] w-[25%] rotate-[-10deg] rounded-[14px] border-[3px] border-text-on-paper dark:border-border-default bg-bg-surface shadow-raised"
         style={{ animationDelay: "400ms" }}
       >
-        <span className="absolute top-1.5 left-1/2 h-1.5 w-6 -translate-x-1/2 rounded-full bg-[oklch(0.3_0.006_263)]" />
+        <span className="absolute top-1.5 left-1/2 h-1.5 w-6 -translate-x-1/2 rounded-full bg-text-on-paper dark:bg-border-default" />
         <span className="absolute inset-x-2 top-[38%] h-[38%] rounded-[6px] bg-accent-subtle">
           <span className="absolute inset-0 overflow-hidden rounded-[6px]">
             <span className="absolute inset-x-0 -top-[20%] h-full animate-scan iv-loop">
@@ -162,11 +174,21 @@ const notes = [
   {
     app: "WhatsApp",
     icon: <ChatRoundDotsIcon />,
-    tone: "bg-whatsapp-solid",
+    tone: "bg-whatsapp-solid text-white",
     text: "Bonjour, vous livrez à Bonapriso ?",
   },
-  { app: "Appel", icon: <PhoneIcon />, tone: "bg-success-solid", text: "Un client vous appelle depuis votre page" },
-  { app: "Itinéraire", icon: <RouteIcon />, tone: "bg-accent-solid", text: "Itinéraire demandé vers Rue Joss" },
+  {
+    app: "Appel",
+    icon: <PhoneIcon />,
+    tone: "bg-bg-fill text-text-primary",
+    text: "Un client vous appelle depuis votre page",
+  },
+  {
+    app: "Itinéraire",
+    icon: <RouteIcon />,
+    tone: "bg-bg-fill text-text-primary",
+    text: "Itinéraire demandé vers Rue Joss",
+  },
 ];
 
 export function NotifyArt() {
@@ -179,10 +201,7 @@ export function NotifyArt() {
           style={{ animationDelay: `${250 + index * 650}ms` }}
         >
           <span
-            className={cn(
-              "grid size-10 shrink-0 place-items-center rounded-[11px] text-white squircle [&_svg]:size-5",
-              note.tone,
-            )}
+            className={cn("grid size-10 shrink-0 place-items-center rounded-[11px] squircle [&_svg]:size-5", note.tone)}
           >
             {note.icon}
           </span>

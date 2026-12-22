@@ -90,7 +90,7 @@ export function SheetContent({
 }
 
 /**
- * Barre d'en-tête d'iOS 26/27 : fermer (×) à gauche, titre au centre, valider (✓) à droite,
+ * Barre d'en-tête d'iOS 26/27 : fermer (croix) à gauche, titre au centre, valider (coche) à droite,
  * en boutons ronds de 44 px. Annuler reste à gauche et Valider à droite (HIG).
  */
 export function SheetHeader({

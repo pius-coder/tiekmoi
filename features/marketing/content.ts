@@ -36,7 +36,7 @@ export const features = [
   {
     key: "directions",
     title: "Itinéraire",
-    text: "Votre adresse et la carte : le client ouvre le trajet sans recopier quoi que ce soit.",
+    text: "Vos repères et le trajet : Google Maps ou une course Yango, sans rien recopier.",
   },
   {
     key: "gallery",
@@ -69,6 +69,17 @@ export const steps = [
     text: "Combien vous ont vu, écrit sur WhatsApp, appelé ou cherché la route.",
   },
 ] as const;
+
+/* La commande composée (RG-22) : la section reprend les vrais composants de la page commerce. */
+export const order = {
+  title: "La commande s'écrit toute seule.",
+  lead: "Votre client touche ce qu'il veut, WhatsApp s'ouvre avec le message prêt et le total. Vous n'avez plus qu'à répondre oui. Essayez.",
+} as const;
+
+export const doorstep = {
+  title: "Du trottoir à votre porte.",
+  lead: "Ce que vit votre client, en trois moments. À chaque fois, une réponse claire et un seul geste.",
+} as const;
 
 /* Secteurs classés par demande locale mesurée (seo/backlog.md §2). */
 export const sectors = [

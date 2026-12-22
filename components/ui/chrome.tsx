@@ -258,7 +258,10 @@ export function PhoneFrame({
               </span>
             )}
             {viewport ? (
-              <div className="absolute inset-0 overflow-x-hidden overflow-y-auto overscroll-contain [scrollbar-width:none]">
+              <div
+                data-slot="phone-screen"
+                className="absolute inset-0 overflow-x-hidden overflow-y-auto overscroll-contain [scrollbar-width:none]"
+              >
                 <div
                   className="min-h-full"
                   style={{ width: viewport, zoom: `calc(var(--phone-w, 304) * 0.94 / ${viewport})` }}

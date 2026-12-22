@@ -21,7 +21,9 @@ export default async function PublicBusinessPage({ params }: { params: Promise<{
   return (
     <>
       <PublicPageJsonLd page={page} />
-      <PublicPageView page={page} pageUrl={pageUrl} />
+      <main id="haut" className="min-h-dvh">
+        <PublicPageView page={page} pageUrl={pageUrl} />
+      </main>
     </>
   );
 }

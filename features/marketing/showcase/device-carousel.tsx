@@ -9,7 +9,9 @@ import { cn } from "@/lib/utils";
 import { useReducedMotion } from "./live-island";
 
 /*
- * Le carrousel de téléphones : un style par diapositive, le premier (Profil) au centre.
+ * Le carrousel de téléphones : une vraie page commerce par diapositive (la même
+ * implémentation que /b/[slug]), et l'écran du centre réagit au défilement de l'accueil : il
+ * descend jusqu'aux onglets, puis passe d'un onglet à l'autre.
  * Défilement natif avec aimantation (le doigt glisse, la souris tire ou clique les
  * flèches), les voisins rapetissent et pâlissent selon leur distance au centre (animation
  * liée au défilement, CSS seul), et la pastille du style actif suit. Un tic haptique
@@ -18,8 +20,55 @@ import { useReducedMotion } from "./live-island";
 
 export interface DeviceSlide {
   key: string;
+  /** Libellé court du bouton. */
   name: string;
+  title: string;
+  /** Couverture claire : barre d'état foncée. */
+  lightCover?: boolean;
   node: React.ReactNode;
+}
+
+/**
+ * L'écran du téléphone actif suit le défilement de la page : jusqu'aux onglets d'abord, puis
+ * d'un onglet à l'autre. Une lecture de mise en page par image au plus, aucune hors de vue.
+ */
+function useScreenScroll(track: React.RefObject<HTMLDivElement | null>, active: number, enabled: boolean) {
+  React.useEffect(() => {
+    const slide = track.current?.children[active] as HTMLElement | undefined;
+    if (!slide || !enabled || typeof IntersectionObserver === "undefined") return;
+    let frame = 0;
+    let visible = false;
+    const update = () => {
+      frame = 0;
+      const screen = slide.querySelector<HTMLElement>("[data-slot=phone-screen]");
+      const tabs = slide.querySelector<HTMLElement>("[role=tabpanel]")?.parentElement;
+      if (!screen || !tabs) return;
+      const progress = Math.max(0, Math.min(1, (window.scrollY - 40) / 720));
+      const zoom = screen.clientWidth / 393;
+      const down = Math.min(1, progress / 0.45);
+      screen.scrollTop = Math.max(0, tabs.offsetTop - 160) * zoom * (1 - (1 - down) ** 2);
+      const across = Math.max(0, (progress - 0.5) / 0.5) * 2;
+      const step = Math.min(1, Math.floor(across));
+      const part = across - step;
+      const eased = part < 0.5 ? 4 * part ** 3 : 1 - (-2 * part + 2) ** 3 / 2;
+      tabs.style.scrollSnapType = "none";
+      tabs.scrollLeft = (step + eased) * tabs.clientWidth;
+    };
+    const onScroll = () => {
+      if (visible && frame === 0) frame = requestAnimationFrame(update);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      onScroll();
+    });
+    observer.observe(slide);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [track, active, enabled]);
 }
 
 export function DeviceCarousel({ slides, island }: { slides: readonly DeviceSlide[]; island?: React.ReactNode }) {
@@ -49,6 +98,8 @@ export function DeviceCarousel({ slides, island }: { slides: readonly DeviceSlid
     return () => observer.disconnect();
   }, []);
 
+  useScreenScroll(track, active, !reduced);
+
   const go = (index: number) => {
     const root = track.current;
     const slide = root?.children[index] as HTMLElement | undefined;
@@ -62,15 +113,16 @@ export function DeviceCarousel({ slides, island }: { slides: readonly DeviceSlid
 
   return (
     <div className="flex w-full flex-col items-center gap-4">
-      <div className="flex rounded-full bg-bg-fill p-[3px]" aria-label="Styles de page">
+      <div className="flex max-w-full rounded-full bg-bg-fill p-[3px]">
         {slides.map((slide, index) => (
           <button
             key={slide.key}
             type="button"
             aria-current={index === active ? "true" : undefined}
+            aria-label={`${slide.name} : ${slide.title}`}
             onClick={() => go(index)}
             className={cn(
-              "h-9 rounded-full px-4 text-subhead font-semibold transition-[background-color,color,box-shadow] duration-200",
+              "h-9 rounded-full px-3 text-[14px] font-medium whitespace-nowrap transition-[background-color,color,box-shadow] duration-200",
               index === active
                 ? "bg-bg-surface text-text-primary shadow-raised"
                 : "text-text-secondary hover:text-text-primary",
@@ -95,11 +147,15 @@ export function DeviceCarousel({ slides, island }: { slides: readonly DeviceSlid
             <div
               key={slide.key}
               data-index={index}
-              aria-label={`${slide.name}, ${index + 1} sur ${slides.length}`}
+              data-title={slide.title}
               className="carousel-slide shrink-0 snap-center"
             >
               <div inert>
-                <PhoneFrame viewport={393} statusBarClassName="text-white" island={index === 0 ? island : undefined}>
+                <PhoneFrame
+                  viewport={393}
+                  statusBarClassName={slide.lightCover ? undefined : "text-white"}
+                  island={index === 0 ? island : undefined}
+                >
                   {slide.node}
                 </PhoneFrame>
               </div>
@@ -107,8 +163,8 @@ export function DeviceCarousel({ slides, island }: { slides: readonly DeviceSlid
           ))}
         </div>
         {[
-          { side: "left-0", label: "Style précédent", icon: <AltArrowLeftIcon />, to: active - 1 },
-          { side: "right-0", label: "Style suivant", icon: <AltArrowRightIcon />, to: active + 1 },
+          { side: "left-0", label: "Page précédente", icon: <AltArrowLeftIcon />, to: active - 1 },
+          { side: "right-0", label: "Page suivante", icon: <AltArrowRightIcon />, to: active + 1 },
         ].map((arrow) => (
           <button
             key={arrow.side}
