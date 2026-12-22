@@ -5,34 +5,35 @@
 | Couche | Choix | Statut | Pourquoi | Alternative écartée |
 |---|---|---|---|---|
 | Framework | vinext (App Router Next.js 16 sur Vite 8), React 19 | **Décidé** | Choix du propriétaire, intégration native Workers | Next.js + OpenNext |
-| Hébergement | Cloudflare Workers, config typée `cf` (`cloudflare.config.ts`) | **Décidé** | D-001 | Wrangler legacy |
+| Hébergement | Cloudflare Workers, plan **Workers Paid** (5 $/mois, D-044), config typée `cf` (`cloudflare.config.ts`) | **Décidé** | D-001. Le plan gratuit limite à 10 ms de calcul par requête (un hachage scrypt en demande plus de 100) et n'envoie des emails qu'aux adresses vérifiées du compte. | Wrangler legacy |
 | Langage | TypeScript strict, ESM | **Décidé** | Déjà configuré | — |
 | Style | Tailwind CSS v4 | **Décidé** | Déjà configuré | CSS maison de Sociolink (3 000 lignes) |
 | UI Kit | Base UI (`@base-ui/react`) + composants maison direction Ndop (`components/ui/`) + Mona Sans + Solar Icons (`@solar-icons/react`) | **Décidé, en place** | D-009, D-020 à D-023 ; voir 08 | Radix, lucide-react, Inter |
 | Base de données | Cloudflare D1 (SQLite) | **Décidé** (Q1) | Binding natif, pas de réseau ni de pool, gratuit au lancement, migrations intégrées | Postgres Neon via Hyperdrive : plus riche (RLS, jsonb), mais un service et un coût de plus |
-| ORM | Drizzle ORM + drizzle-kit | Proposé | Compatible workerd et D1, schéma typé, migrations SQL lisibles | Prisma (moteur plus lourd sur Workers) |
+| ORM | Drizzle ORM + drizzle-kit | **En place** (D-044, T-001) | Compatible workerd et D1, schéma typé, migrations SQL lisibles | Prisma (moteur plus lourd sur Workers) |
 | Auth | Better Auth, plugins `organization` et `admin` | **Décidé** (Q2) | Sessions en base révocables, organisations, membres, invitations, rôles et bannissement déjà fournis. Fonctionne sur D1 via Drizzle. | Auth maison (dette de sécurité de Sociolink) |
-| Validation | Zod, partagé entre formulaires et Server Actions | Proposé | Un seul schéma par entité | Valibot |
-| Médias | R2 (bucket privé) + binding Images existant | Proposé | Stockage objet natif, transformation à la volée sans `sharp` | Disque local (impossible sur Workers) |
-| Cache de données | KV via `kvDataAdapter()` de `@vinext/cloudflare` | Proposé, **à vérifier** | Backend recommandé par vinext pour `"use cache"` | Cache mémoire (perdu entre isolates) |
+| Validation | Zod, partagé entre formulaires et Server Actions | **Approuvé** (D-044) | Un seul schéma par entité | Valibot |
+| Médias | R2 (bucket privé) + binding Images existant | **Approuvé** (D-044), avec T-006 | Stockage objet natif, transformation à la volée sans `sharp` | Disque local (impossible sur Workers) |
+| Cache de données | KV via `kvDataAdapter()` de `@vinext/cloudflare` | **Approuvé** (D-044), **à vérifier** | Backend recommandé par vinext pour `"use cache"` | Cache mémoire (perdu entre isolates) |
 | Cache de pages | `workersCacheCdnAdapter()` | Proposé, **à vérifier** | ISR servi depuis le cache Workers, purge par tag | — |
-| Analytics | Workers Analytics Engine + agrégats quotidiens en D1 | Proposé | Écriture sans latence, sans cookie, 90 jours de rétention, requêtes SQL | Compteur en base (perte d'incréments, pas d'UTM) |
-| Anti-abus | Binding Rate Limiting + Turnstile | Proposé | Limites partagées entre isolates, CAPTCHA sans traceur | Limiteur en mémoire |
+| Analytics | Workers Analytics Engine + agrégats quotidiens en D1 | **Approuvé** (D-044), avec T-008 | Écriture sans latence, sans cookie, 90 jours de rétention, requêtes SQL | Compteur en base (perte d'incréments, pas d'UTM) |
+| Anti-abus | Binding Rate Limiting + Turnstile | **Approuvé** (D-044), avec T-002 | Limites partagées entre isolates, CAPTCHA sans traceur | Limiteur en mémoire |
 | Email | Cloudflare Email Service (binding `sendEmail`) | **Décidé** (Q3) | Natif | Resend |
-| Tâches planifiées | Cron Triggers (`scheduled`) | Proposé | Agrégation analytics, purge des suppressions | — |
-| Tests | Vitest + Testing Library (`happy-dom`) pour UI/vitrine ; Vitest pool Workers + Playwright pour DAL/E2E | **En place (UI)** / Proposé (Workers, E2E) | 65 tests UI/kit/landing en CI (D-023) ; tests `workerd` et E2E à l'arrivée du backend | Jest |
+| Tâches planifiées | Cron Triggers (`scheduled`) | **Approuvé** (D-044), avec T-008 | Agrégation analytics, purge des suppressions | — |
+| Tests | Vitest : projet « interface » (`happy-dom`, Testing Library) et projet « d1 » (`*.d1.test.ts`, vraie D1 locale par Miniflare) ; Playwright pour l'E2E | **En place** (interface, D1) / Approuvé (E2E, avec T-017) | Interface en CI (D-023), contraintes et DAL contre `workerd` (D-045) | Jest ; `@cloudflare/vitest-pool-workers`, qui ne prend pas encore en charge Vitest 5 |
 | Lint / format | oxlint (`--deny-warnings`) + Prettier + `scripts/check-architecture.ts` | **Décidé, en place** | D-019 ; bloquant dans `bun run check` et CI | ESLint seul |
 
 ## Bindings Cloudflare prévus
 
-L'ajout de chaque binding passe par la skill `cloudflare-deploy` et demande l'accord du
-propriétaire (règle « Ask First » de `AGENTS.md`).
+Le propriétaire a approuvé cette liste (D-044) ; chaque binding s'ajoute dans la fiche qui s'en
+sert, avec la skill `cloudflare-deploy`. Tout autre service demande un nouvel accord (règle
+« Ask First » de `AGENTS.md`).
 
 | Binding | Type | Usage | Existe déjà |
 |---|---|---|---|
 | `ASSETS` | assets | Fichiers statiques | Oui |
 | `IMAGES` | images | Redimensionnement à la volée | Oui |
-| `DB` | d1 | Données métier ; aujourd'hui la seule table `waitlist_entry` (D-034) | **Oui** (`tiekmoi-dev-db`, `tiekmoi-db`) |
+| `DB` | d1 | Données métier : schéma complet (`lib/db/schema.ts`), dont `waitlist_entry` (D-034) | **Oui** (`tiekmoi-dev-db`, `tiekmoi-db`) |
 | `MEDIA` | r2 | Images envoyées par les clients | Non |
 | `VINEXT_KV_CACHE` | kv | Cache `"use cache"` | Non |
 | `EVENTS` | analyticsEngineDataset | Événements de visite | Non |

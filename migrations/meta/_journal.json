@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797954462542,
+      "tag": "0001_waitlist_entry",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797954463498,
+      "tag": "0002_schema_metier",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797954479786,
+      "tag": "0003_plan_gratuit",
+      "breakpoints": true
+    }
+  ]
+}

@@ -19,7 +19,6 @@ function fakeDb() {
             return { meta: { changes: 1 } };
           },
         }),
-        run: async () => ({}),
       };
     },
   };
@@ -55,7 +54,8 @@ describe("Liste d'attente (RG-20)", () => {
     expect(await joinWaitlist(db, again.value)).toBe("exists");
     expect(rows.size).toBe(1);
     expect(rows.get("awa@exemple.cm")?.[5]).toBe("2026-12-21T10:00:00.000Z");
-    expect(statements[0]).toContain("CREATE TABLE IF NOT EXISTS waitlist_entry");
-    expect(statements[1]).toContain("ON CONFLICT(email) DO NOTHING");
+    /* La table vient des migrations : le code n'exécute que l'inscription. */
+    expect(statements).toHaveLength(2);
+    expect(statements[0]).toContain("ON CONFLICT(email) DO NOTHING");
   });
 });

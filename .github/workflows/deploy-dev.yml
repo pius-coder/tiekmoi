@@ -48,6 +48,14 @@ jobs:
             exit 1
           fi
 
+      # Avant le code : une migration ne fait qu'ajouter (09-ci-cd.md §4), l'ancienne version
+      # continue donc de fonctionner jusqu'au déploiement.
+      - name: Apply D1 migrations (dev)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: bun scripts/db.ts migrate dev
+
       - name: Deploy Worker (dev)
         id: deploy
         env:
