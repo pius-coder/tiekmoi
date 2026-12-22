@@ -25,6 +25,17 @@ const subscribe = (listener: () => void) => {
 };
 let ready = false;
 
+/** Un voisin qui n'arrive pas (réseau coupé) garde son affiche au lieu de faire tomber l'accueil. */
+class KeepPoster extends React.Component<{ poster: React.ReactNode; children: React.ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? this.props.poster : this.props.children;
+  }
+}
+
 export function LazyScreen({ index, cover, title }: { index: number; cover?: string; title: string }) {
   const show = React.useSyncExternalStore(
     subscribe,
@@ -49,8 +60,10 @@ export function LazyScreen({ index, cover, title }: { index: number; cover?: str
   );
   if (!show) return poster;
   return (
-    <React.Suspense fallback={poster}>
-      <Screen index={index} />
-    </React.Suspense>
+    <KeepPoster poster={poster}>
+      <React.Suspense fallback={poster}>
+        <Screen index={index} />
+      </React.Suspense>
+    </KeepPoster>
   );
 }

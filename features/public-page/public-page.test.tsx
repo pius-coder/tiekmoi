@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import PublicBusinessNotFound from "@/app/(public)/b/[slug]/not-found";
+import PublicBusinessNotFound from "@/app/(public)/b/not-found";
 import { UIProvider } from "@/components/ui/provider";
 import { SITE_URL } from "@/features/marketing/content";
 import { PublicPageView } from "./components/public-page-view";

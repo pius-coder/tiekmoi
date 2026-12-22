@@ -141,6 +141,7 @@ Chaque composant interactif enveloppe une primitive Base UI et applique les toke
 | Dossier | Ce qu'on y trouve |
 |---|---|
 | `features/public-page/` | `buildPageModel` (liens filtrés RG-12 et RG-24, thème), `PublicPageView` et trois styles (voir 3.3), `QrSheet`, vCard, JSON-LD, seuil d'indexation |
+| `features/errors/` | `ErrorScreen` (enseigne suspendue, mise en page du site ou devanture fermée), `Crash` (panne ou hors connexion, reprise automatique), textes et codes dans `content.ts`, catalogue `/design/erreurs` |
 | `features/marketing/` | Landing, illustrations animées, carte du Cameroun, `DeviceCarousel`, `LiveIsland`, `PricingTicket` |
 | `features/seo/` | `ArticlePage` (gabarit de contenu), `HubPage`, `Rich` (**gras** et liens) |
 | `features/tools/` | Outils gratuits, `QrOutput` (QR en PNG et SVG), `payloads.ts` (wa.me, Wi-Fi, vCard) |

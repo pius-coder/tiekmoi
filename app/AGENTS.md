@@ -10,3 +10,4 @@ Scoped rules for `app/` (Vinext App Router on Cloudflare Workers).
 - Verify any `"use cache"` / PPR / ISR behavior against `bun run build` and `bun run start` (partial support in `vinext`).
 - Images use `@vinext/cloudflare` request-time optimizer (`IMAGES` binding); do not introduce `sharp`.
 - SEO routes (`robots.ts`, `sitemap.ts`, JSON-LD): keep all AI crawlers allowed (D-017), share one source of truth for rendered copy and structured data (e.g. `features/marketing/content.ts`), and escape `<` as `\u003c` inside `application/ld+json`.
+- **404 under `loading.tsx`:** the loading screen flushes a 200, so check that the resource exists in the segment's `layout.tsx` (above the loading boundary) and put `not-found.tsx` / `error.tsx` one segment up (D-043). Error copy and codes live in `features/errors/content.ts`; preview them at `/design/erreurs`.
