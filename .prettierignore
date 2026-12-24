@@ -11,3 +11,5 @@ src/styles/tokens.css
 docs
 seo
 *.md
+public/demo/yamodrive
+src/features/yamodrive/page.html

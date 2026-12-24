@@ -24,3 +24,17 @@ Vraies photos sous licence libre (D-037), recadrées et converties en WebP. Elle
 | `atelier-coiffure-bastos/tressage` | A woman braiding hair with extensions.jpg | Meritkosy | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:A_woman_braiding_hair_with_extensions.jpg> |
 | `atelier-coiffure-bastos/fauteuils` | Owa-Colors-Juan-salon.jpg | Owa Colors | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Owa-Colors-Juan-salon.jpg> |
 | `patisserie-saint-michel/baguette` | Mie Baguette de tradition France.jpg | DocteurCosmos | CC BY-SA 3.0 | <https://commons.wikimedia.org/wiki/File:Mie_Baguette_de_tradition_France.jpg> |
+| `yamodrive/camry` | 2007 Toyota Camry (XV40) 2.4 V (front), West Surabaya.jpg | Alex Neman | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:2007_Toyota_Camry_(XV40)_2.4_V_(front),_West_Surabaya.jpg> |
+| `yamodrive/highlander` | 2011-2012 Toyota Highlander -- 02-29-2012 1.JPG | IFCAR | Domaine public | <https://commons.wikimedia.org/wiki/File:2011-2012_Toyota_Highlander_--_02-29-2012_1.JPG> |
+| `yamodrive/ml` | MERCEDES-BENZ ML (W166) HONG KONG.jpg | Dinkun Chen | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_ML_(W166)_HONG_KONG.jpg> |
+| `yamodrive/gxr` | 2012 Toyota Land Cruiser URJ202L-GNTEKW front.jpg | Throwawayacc222 | CC0 | <https://commons.wikimedia.org/wiki/File:2012_Toyota_Land_Cruiser_URJ202L-GNTEKW_front.jpg> |
+| `yamodrive/prado` | 2025 Land Cruiser Prado Bahrain.jpg | ToyGTone | CC0 | <https://commons.wikimedia.org/wiki/File:2025_Land_Cruiser_Prado_Bahrain.jpg> |
+| `yamodrive/lc300` | 2021 Toyota Land Cruieser 300 ZX.jpg | TTTNIS | CC0 | <https://commons.wikimedia.org/wiki/File:2021_Toyota_Land_Cruieser_300_ZX.jpg> |
+| `yamodrive/x50` | Торетам, Jetour X50 на Вокзальной площади.jpg | Nikolai Bulykin | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:%D0%A2%D0%BE%D1%80%D0%B5%D1%82%D0%B0%D0%BC,_Jetour_X50_%D0%BD%D0%B0_%D0%92%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9_%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%B8.jpg> |
+| `yamodrive/x70` | Jetour X70 Plus 007.jpg | Jengtingchen | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Jetour_X70_Plus_007.jpg> |
+| `yamodrive/dashing` | Jetour Dashing 008.jpg | JustAnotherCarDesigner | CC0 | <https://commons.wikimedia.org/wiki/File:Jetour_Dashing_008.jpg> |
+| `yamodrive/x90` | Jetour X90 Plus TGDi 2024 (53688365588).jpg | RL GNZLZ from Chile | CC BY-SA 2.0 | <https://commons.wikimedia.org/wiki/File:Jetour_X90_Plus_TGDi_2024_(53688365588).jpg> |
+| `yamodrive/t1` | Jetour Shanhai T1 IMG001.jpg | Zotyefan | CC0 | <https://commons.wikimedia.org/wiki/File:Jetour_Shanhai_T1_IMG001.jpg> |
+| `yamodrive/t2` | Jetour T2 2.0T Beyond XWD Panda White 01.jpg | Ethan Llamas | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Jetour_T2_2.0T_Beyond_XWD_Panda_White_01.jpg> |
+
+Les voitures de `yamodrive/` sont détourées et retouchées (plaques, autocollants) ; `-s` est la même image en petit. Ce sont les mêmes modèles, pas les voitures de l'agence. Yamoo Drive est une vraie agence : la page est une proposition non officielle, marquée comme telle, avec des prix d'exemple.
