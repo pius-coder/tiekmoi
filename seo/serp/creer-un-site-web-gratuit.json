@@ -1,0 +1,95 @@
+{
+ "keyword": "créer un site web gratuit",
+ "date": "2026-12-21",
+ "country": "CM",
+ "language": "fr",
+ "device": "desktop",
+ "source": "treg crawl4ai.google.serp.organic (page Google « gg »)",
+ "treg_call_id": "01a2966d995776d5b4757cfc18a87c74",
+ "cost_usd": 0.00048,
+ "blocks": [
+  "organic",
+  "people_also_ask",
+  "related_searches"
+ ],
+ "organic": [
+  {
+   "position": 1,
+   "domain": "fr.wix.com",
+   "url": "https://fr.wix.com/",
+   "title": "Wix.com: Créer un site internet gratuit | Création de site web"
+  },
+  {
+   "position": 2,
+   "domain": "sitew.com",
+   "url": "https://www.sitew.com/",
+   "title": "Créer un site internet : gratuit, français, site web pro | SiteW"
+  },
+  {
+   "position": 3,
+   "domain": "e-monsite.com",
+   "url": "https://www.e-monsite.com/",
+   "title": "Créer un site internet gratuit et français | e-monsite"
+  },
+  {
+   "position": 4,
+   "domain": "flazio.com",
+   "url": "https://www.flazio.com/fr/creer-un-site-internet-gratuit",
+   "title": "Créez un site web gratuit. Maintenant."
+  },
+  {
+   "position": 5,
+   "domain": "canva.com",
+   "url": "https://www.canva.com/fr_fr/site-internet/",
+   "title": "Créez un site internet gratuitement avec notre website builder"
+  },
+  {
+   "position": 6,
+   "domain": "odoo.com",
+   "url": "https://www.odoo.com/fr_FR/app/website",
+   "title": "Le créateur de sites web open source gratuit n°1"
+  },
+  {
+   "position": 7,
+   "domain": "fr.squarespace.com",
+   "url": "https://fr.squarespace.com/",
+   "title": "Créateur de site web – Créez facilement votre site web ..."
+  },
+  {
+   "position": 8,
+   "domain": "godaddy.com",
+   "url": "https://www.godaddy.com/fr/sites-internet/creer-un-site-internet",
+   "title": "Créateur de sites Web | Créez un site Web gratuitement en ..."
+  },
+  {
+   "position": 9,
+   "domain": "dailymotion.com",
+   "url": "https://www.dailymotion.com/video/x8rdbyz",
+   "title": "Comment créer un site internet gratuitement - Vidéo Dailymotion"
+  },
+  {
+   "position": 10,
+   "domain": "facebook.com",
+   "url": "https://www.facebook.com/francoischarroncom/posts/et-si-vous-pouviez-cr%C3%A9er-votre-site-web-professionnel-en-quelques-minutes-simple/1788950282590057/",
+   "title": "Et si vous pouviez créer votre site web professionnel en ..."
+  }
+ ],
+ "local_pack": [],
+ "people_also_ask": [
+  "Quel est le meilleur site pour créer un site internet gratuitement ?",
+  "Quel est le meilleur site web gratuit pour créer un site personnel ?",
+  "Comment créer un site web débutant ?",
+  "Comment puis-je créer un site web au Cameroun ?"
+ ],
+ "related_searches": [
+  "Créer un site Web gratuit avec Google",
+  "Créer un site web gratuit avec IA",
+  "Créer un site internet professionnel gratuit",
+  "Logiciel pour créer un site web gratuit",
+  "Créer un site web professionnel",
+  "Meilleur site internet gratuit",
+  "Créer un site web gratuit Canva",
+  "Créer un site Web gratuit WordPress"
+ ],
+ "tiekmoi_position": null
+}

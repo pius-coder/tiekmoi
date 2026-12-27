@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { UIProvider } from "@/components/ui/provider";
-import "./globals.css";
+import { themeScript } from "@/lib/theme-script";
+import "@/styles/globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tiekmoi.com"),
-  title: { default: "tiekmoi", template: "%s · tiekmoi" },
+  title: { default: "tiekMoi", template: "%s · tiekMoi" },
   description: "La page de votre entreprise, dans un QR code.",
 };
 
@@ -17,9 +18,6 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: dark)", color: "#080a0f" },
   ],
 };
-
-/* Applique le thème choisi avant le premier rendu, pour éviter un éclair du mauvais thème. */
-const themeScript = `try{var t=localStorage.getItem("tiekmoi:theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

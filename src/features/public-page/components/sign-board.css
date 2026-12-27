@@ -1,0 +1,25 @@
+/* L'enseigne suspendue : elle se balance en arrivant, puis s'immobilise. */
+@keyframes tm-swing {
+  0% {
+    rotate: 7deg;
+  }
+  30% {
+    rotate: -4.5deg;
+  }
+  58% {
+    rotate: 2.2deg;
+  }
+  80% {
+    rotate: -0.8deg;
+  }
+}
+.tm-swing {
+  transform-origin: 50% var(--pivot, -22px);
+  animation: tm-swing 2.4s cubic-bezier(0.4, 0, 0.3, 1) 0.25s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-swing {
+    animation: none;
+  }
+}

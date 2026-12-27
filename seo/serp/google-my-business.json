@@ -1,0 +1,90 @@
+{
+ "keyword": "google my business",
+ "date": "2026-12-21",
+ "country": "CM",
+ "language": "fr",
+ "device": "desktop",
+ "source": "treg crawl4ai.google.serp.organic (page Google « gg »)",
+ "treg_call_id": "01a2966d868a77afb01e27d2688d7106",
+ "cost_usd": 0.00048,
+ "blocks": [
+  "organic",
+  "people_also_ask",
+  "knowledge_panel",
+  "related_searches"
+ ],
+ "organic": [
+  {
+   "position": 1,
+   "domain": "business.google.com",
+   "url": "https://business.google.com/en-all/business-profile/",
+   "title": "Google Business Profile: Get Listed on Google"
+  },
+  {
+   "position": 2,
+   "domain": "business.google.com",
+   "url": "https://business.google.com/fr/business-profile/",
+   "title": "Fiche d'établissement Google France"
+  },
+  {
+   "position": 3,
+   "domain": "accounts.google.com",
+   "url": "https://accounts.google.com/ServiceLogin?service=lbc&hl=fr",
+   "title": "Fiche d'établissement Google"
+  },
+  {
+   "position": 4,
+   "domain": "business.google.com",
+   "url": "https://business.google.com/create",
+   "title": "Sign in"
+  },
+  {
+   "position": 5,
+   "domain": "support.google.com",
+   "url": "https://support.google.com/business/community-guide/318144078/comment-cr%C3%A9er-ma-fiche-d-%C3%A9tablissement-google?hl=fr",
+   "title": "Comment créer ma fiche d'établissement Google ?"
+  },
+  {
+   "position": 6,
+   "domain": "francenum.gouv.fr",
+   "url": "https://www.francenum.gouv.fr/guides-et-conseils/communication-et-publicite/referencement/google-business-profile-le-service-de",
+   "title": "Google Business Profile : le service de référencement ..."
+  },
+  {
+   "position": 7,
+   "domain": "support.google.com",
+   "url": "https://support.google.com/business/community-video/411273152/comment-se-connecter-%C3%A0-google-my-business-gmb-tutoriel-google-my-business?hl=fr",
+   "title": "Comment se connecter à Google My Business (GMB) - Tutoriel ..."
+  },
+  {
+   "position": 8,
+   "domain": "fr.wikipedia.org",
+   "url": "https://fr.wikipedia.org/wiki/Google_My_Business",
+   "title": "Google My Business"
+  },
+  {
+   "position": 9,
+   "domain": "business.google.com",
+   "url": "https://business.google.com/us/business-profile/",
+   "title": "Get Listed on Google - Google Business Profile US"
+  }
+ ],
+ "local_pack": [],
+ "people_also_ask": [
+  "Comment accéder à son Google My Business ?",
+  "Comment créer Google My Business ?",
+  "C'est quoi Google My Business ?",
+  "Comment apparaître en premier sur Google My Business ?"
+ ],
+ "related_searches": [
+  "Google My Business login",
+  "Mon entreprise",
+  "Google My Business créer un compte",
+  "Google My Business français",
+  "Google Business",
+  "Télécharger Google My Business",
+  "Ma fiche Google My Business",
+  "Google My Business gratuit"
+ ],
+ "tiekmoi_position": null
+}

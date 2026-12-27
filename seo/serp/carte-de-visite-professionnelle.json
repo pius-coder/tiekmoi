@@ -1,0 +1,83 @@
+{
+ "keyword": "carte de visite professionnelle",
+ "date": "2026-12-21",
+ "country": "CM",
+ "language": "fr",
+ "device": "desktop",
+ "source": "treg crawl4ai.google.serp.organic (page Google « gg »)",
+ "treg_call_id": "01a2966d66f774f9b8dba71153112703",
+ "cost_usd": 0.00048,
+ "blocks": [
+  "people_also_ask",
+  "organic",
+  "related_searches"
+ ],
+ "organic": [
+  {
+   "position": 1,
+   "domain": "canva.com",
+   "url": "https://www.canva.com/fr_fr/carte-de-visite/",
+   "title": "Créer une carte de visite gratuite en ligne"
+  },
+  {
+   "position": 2,
+   "domain": "printoclock.com",
+   "url": "https://www.printoclock.com/cartes-de-visite-c-14.html",
+   "title": "Carte de visite pas cher : impression personnalisée dès J+1"
+  },
+  {
+   "position": 3,
+   "domain": "magnific.com",
+   "url": "https://www.magnific.com/fr/photos-vecteurs-libre/carte-de-visite",
+   "title": "Images Carte de visite : téléchargement gratuit sur ..."
+  },
+  {
+   "position": 4,
+   "domain": "vistaprint.fr",
+   "url": "https://www.vistaprint.fr/cartes-de-visite",
+   "title": "Impression de cartes de visite personnalisées"
+  },
+  {
+   "position": 5,
+   "domain": "pinterest.com",
+   "url": "https://www.pinterest.com/kaoutarkrita90/mod%C3%A8le-carte-de-visite/",
+   "title": "180 meilleures idées sur Modèle carte de visite"
+  },
+  {
+   "position": 6,
+   "domain": "adobe.com",
+   "url": "https://www.adobe.com/fr/express/create/business-card",
+   "title": "Créateur gratuit de cartes de visite en ligne | Adobe Express"
+  },
+  {
+   "position": 7,
+   "domain": "exaprint.fr",
+   "url": "https://www.exaprint.fr/la-carterie/carte-de-visite/",
+   "title": "Carte de visite professionnelle dès 13,90 €"
+  },
+  {
+   "position": 8,
+   "domain": "canva.com",
+   "url": "https://www.canva.com/fr_fr/cartes-de-visite/modeles/",
+   "title": "Modèle de carte de visite gratuit à personnaliser"
+  }
+ ],
+ "local_pack": [],
+ "people_also_ask": [
+  "Comment faire une carte de visite professionnelle ?",
+  "Quels sont les différents types de cartes de visite ?",
+  "Comment faire une bonne carte de visite ?",
+  "Comment établir une carte professionnelle ?"
+ ],
+ "related_searches": [
+  "Carte de visite professionnelle avec logo",
+  "Idée carte de visite professionnelle",
+  "Carte de visite professionnelle gratuite",
+  "Carte de visite gratuite",
+  "500 carte visite gratuite",
+  "Créer sa carte de visite gratuitement",
+  "Créer carte de visite gratuite à imprimer",
+  "Canva carte de visite"
+ ],
+ "tiekmoi_position": null
+}

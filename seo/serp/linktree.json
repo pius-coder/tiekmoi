@@ -1,0 +1,74 @@
+{
+ "keyword": "linktree",
+ "date": "2026-12-21",
+ "country": "CM",
+ "language": "fr",
+ "device": "desktop",
+ "source": "treg crawl4ai.google.serp.organic (page Google « gg »)",
+ "treg_call_id": "01a2966d79c77d65ab4593ae9acf453b",
+ "cost_usd": 0.00048,
+ "blocks": [
+  "organic",
+  "people_also_ask",
+  "images",
+  "videos",
+  "knowledge_panel",
+  "related_searches"
+ ],
+ "organic": [
+  {
+   "position": 1,
+   "domain": "linktr.ee",
+   "url": "https://linktr.ee/",
+   "title": "Link in bio tool: Everything you are, in one simple link | Linktree"
+  },
+  {
+   "position": 2,
+   "domain": "play.google.com",
+   "url": "https://play.google.com/store/apps/details/Linktree_Link_in_bio_creator?id=ee.linktr.admin&hl=fr",
+   "title": "Linktree: Link in bio creator – Applications sur ..."
+  },
+  {
+   "position": 3,
+   "domain": "fr.wikipedia.org",
+   "url": "https://fr.wikipedia.org/wiki/Linktree",
+   "title": "Linktree — Wikipédia"
+  },
+  {
+   "position": 4,
+   "domain": "blogdumoderateur.com",
+   "url": "https://www.blogdumoderateur.com/tools/linktree/",
+   "title": "Linktree : une solution de référence pour vos liens en bio - BDM"
+  },
+  {
+   "position": 5,
+   "domain": "taplink.at",
+   "url": "https://taplink.at/s/pdf/fr/comment-creer-un-linktree.pdf",
+   "title": "Comment créer une Linktree | Taplink"
+  },
+  {
+   "position": 6,
+   "domain": "creactifs.com",
+   "url": "https://creactifs.com/blog/comment-creer-un-lien-linktree-sur-instagram-comment-creer-un-lien-linktree-sur-instagram/",
+   "title": "Comment créer un lien linktree sur Instagram"
+  }
+ ],
+ "local_pack": [],
+ "people_also_ask": [
+  "C'est quoi un Linktree ?",
+  "Linktree est-il gratuit ?",
+  "Comment faire un Linktree gratuitement ?",
+  "Linktree est-il payant ?"
+ ],
+ "related_searches": [
+  "Linktree login",
+  "Linktree gratuit",
+  "Linktree free",
+  "Linktree Français gratuit",
+  "Linktree connexion",
+  "Linktree c'est quoi",
+  "Linktree inscription",
+  "Linktree alternative"
+ ],
+ "tiekmoi_position": null
+}

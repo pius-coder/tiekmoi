@@ -1,0 +1,89 @@
+{
+ "keyword": "lien whatsapp",
+ "date": "2026-12-21",
+ "country": "CM",
+ "language": "fr",
+ "device": "desktop",
+ "source": "treg crawl4ai.google.serp.organic (page Google « gg »)",
+ "treg_call_id": "01a2966d6f2878eb9a86628cad48ddd6",
+ "cost_usd": 0.00048,
+ "blocks": [
+  "organic",
+  "people_also_ask",
+  "related_searches"
+ ],
+ "organic": [
+  {
+   "position": 1,
+   "domain": "faq.whatsapp.com",
+   "url": "https://faq.whatsapp.com/5913398998672934/?locale=fr_FR",
+   "title": "Comment utiliser les liens clic vers WhatsApp"
+  },
+  {
+   "position": 2,
+   "domain": "respond.io",
+   "url": "https://respond.io/fr/whatsapp-link-generator",
+   "title": "Générateur de liens WhatsApp : Créez un lien WhatsApp"
+  },
+  {
+   "position": 3,
+   "domain": "whatsapp.com",
+   "url": "https://www.whatsapp.com/?lang=fr",
+   "title": "WhatsApp | Messages et appels privés, gratuits, sûrs et fiables"
+  },
+  {
+   "position": 4,
+   "domain": "wassenger.com",
+   "url": "https://wassenger.com/whatsapp-link-generator?lang=fr",
+   "title": "Générateur de lien WhatsApp gratuit"
+  },
+  {
+   "position": 5,
+   "domain": "callbellsupport.zendesk.com",
+   "url": "https://callbellsupport.zendesk.com/hc/fr/articles/360018262757-Comment-cr%C3%A9er-un-lien-WhatsApp",
+   "title": "Comment créer un lien WhatsApp"
+  },
+  {
+   "position": 6,
+   "domain": "gptbots.ai",
+   "url": "https://www.gptbots.ai/fr_FR/blog/whatspp-click-to-chat",
+   "title": "Comment Créer un Lien WhatsApp Facilement (2026)"
+  },
+  {
+   "position": 7,
+   "domain": "youtube.com",
+   "url": "https://www.youtube.com/watch?v=7MmZpNm1cBQ",
+   "title": "Comment obtenir un lien WhatsApp"
+  },
+  {
+   "position": 8,
+   "domain": "fr.wppmarketing.com",
+   "url": "https://fr.wppmarketing.com/tools/whatsapp-link-generator/",
+   "title": "Générateur gratuit de lien WhatsApp - WPP Marketing"
+  },
+  {
+   "position": 9,
+   "domain": "spurnow.com",
+   "url": "https://www.spurnow.com/fr/tools/whatsapp-link-generator",
+   "title": "Générateur de lien WhatsApp gratuit : créez votre lien wa.me"
+  }
+ ],
+ "local_pack": [],
+ "people_also_ask": [
+  "Comment avoir le lien de son WhatsApp ?",
+  "Comment créer un lien pour WhatsApp ?",
+  "Où puis-je télécharger gratuitement WhatsApp pour Android en 2026 ?",
+  "Comment lire les messages WhatsApp d'un autre téléphone ?"
+ ],
+ "related_searches": [
+  "Lien WhatsApp gratuit",
+  "Lien WhatsApp me",
+  "Lien WhatsApp numéro",
+  "Lien WhatsApp groupe",
+  "Comment créer un lien WhatsApp",
+  "Créer un lien WhatsApp avec son numéro",
+  "Lien WhatsApp Business",
+  "Lien WhatsApp Web"
+ ],
+ "tiekmoi_position": null
+}

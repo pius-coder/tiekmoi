@@ -1,9 +1,13 @@
-# Dossier d'architecture tiekmoi
+# Dossier d'architecture tiekMoi
 
-- Version : **v0.2**, 2026-12-21 (UI Kit sur Base UI, ajout du SEO/AEO)
-- Périmètre : architecture uniquement (structure App Router, comptes et rôles, KPIs,
-  UI Kit, base de données, composants, CI/CD, SEO/AEO). Aucun code applicatif n'est encore écrit.
-- Base de départ : l'audit de Sociolink (`pius-coder/sociolink`), dont tiekmoi reprend le
+- Version : **v0.5**, 2026-12-22 (code dans `src/`, trois styles de page commerce, pages d'erreur, guide des agents)
+- Avancement réel :
+  - **En place** : CI/CD GitHub Actions et Cloudflare Workers ; UI Kit Ndop et catalogue `/design` ; page d'accueil ; `/b/{slug}` en trois styles (devanture, comptoir, quartier) **sur données de démonstration** ; 3 outils gratuits, 5 pages secteur, 3 guides, 2 comparatifs, tarifs et pages légales ; toutes les pages d'erreur ; `robots.txt`, `sitemap.xml`, `llms.txt`, JSON-LD ; première table D1 (`waitlist_entry`) et `POST /api/waitlist`.
+  - **Provisoire** : `/inscription` et `/connexion` affichent « Disponible bientôt » et la liste d'attente.
+  - **En cours** : la logique métier (Drizzle, Better Auth, DAL, espace client, R2, liens courts, analytics) puis la console admin, dans l'ordre de [`../tasks/README.md`](../tasks/README.md). Les ajouts nécessaires sont approuvés (D-046).
+- Structure : le routage dans `app/`, tout le reste du code dans `src/` (D-044) ; voir le [README](../../README.md#structure).
+- Agents : commencer par [`../agents/README.md`](../agents/README.md).
+- Base de départ : l'audit de Sociolink (`pius-coder/sociolink`), dont tiekMoi reprend le
   produit et corrige les défauts.
 - Référence de conventions : le playground App Router de vinext
   (<https://app-router-playground.vinext.workers.dev/>).
@@ -14,6 +18,7 @@ Chaque choix porte l'un de ces statuts :
 
 | Statut | Sens |
 |---|---|
+| **En place** | Implémenté, vérifié par `bun run check` et déployé. |
 | **Décidé** | Choisi par le propriétaire. Aussi inscrit dans `.agents/memory/decisions.md`. |
 | **Proposé** | Recommandation de l'architecte, à valider. Ne pas implémenter sans accord. |
 | **À vérifier** | Dépend d'un comportement de vinext ou de Cloudflare à confirmer par un test. |
@@ -34,6 +39,7 @@ Chaque choix porte l'un de ces statuts :
 | 10 | [10-seo.md](10-seo.md) | SEO et AEO : surfaces, fondations techniques, boucle IA fondée sur les données |
 
 Ordre de lecture pour un agent : 01 → 02 → 03 → 04, puis le document du chantier en cours.
+Les tâches et leur ordre : [`../tasks/README.md`](../tasks/README.md).
 
 ## Questions tranchées (2026-12-21)
 
@@ -52,12 +58,13 @@ Ordre de lecture pour un agent : 01 → 02 → 03 → 04, puis le document du ch
 
 ## Questions ouvertes
 
-Aucune au 2026-12-21.
+Aucune au 2026-12-22. Deux éléments attendent le propriétaire avant la production : l'identité de
+l'éditeur (mentions légales) et la boîte `contact@tiekmoi.com` (D-036).
 
 ## Glossaire
 
 - **Espace** (workspace) : l'organisation cliente. Elle possède des pages et des membres.
 - **Page** : la fiche publique d'une entreprise ou d'un établissement.
 - **Lien court** : `tiekmoi.com/s/{code}`, redirige vers une page avec des paramètres UTM. Un QR code encode toujours un lien court.
-- **Opérateur** : membre de l'équipe tiekmoi (support, modération, super-admin).
+- **Opérateur** : membre de l'équipe tiekMoi (support, modération, super-admin).
 - **DAL** (Data Access Layer) : le seul module autorisé à lire et écrire la base. Il applique le contrôle d'accès.

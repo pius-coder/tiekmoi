@@ -1,0 +1,89 @@
+{
+ "keyword": "vente en ligne cameroun",
+ "date": "2026-12-21",
+ "country": "CM",
+ "language": "fr",
+ "device": "desktop",
+ "source": "treg crawl4ai.google.serp.organic (page Google « gg »)",
+ "treg_call_id": "01a2966da16a7db3a64f46f0fdc93ec4",
+ "cost_usd": 0.00048,
+ "blocks": [
+  "organic",
+  "people_also_ask",
+  "related_searches"
+ ],
+ "organic": [
+  {
+   "position": 1,
+   "domain": "glotelho.cm",
+   "url": "https://glotelho.cm/",
+   "title": "Glotelho Cameroun | Site de vente en ligne leader"
+  },
+  {
+   "position": 2,
+   "domain": "iziway.cm",
+   "url": "https://iziway.cm/",
+   "title": "iziway Cameroun | Vente en ligne, livraison dans 20+ villes"
+  },
+  {
+   "position": 3,
+   "domain": "nkclmarket.cm",
+   "url": "https://nkclmarket.cm/fr",
+   "title": "NKCL Market Cameroun"
+  },
+  {
+   "position": 4,
+   "domain": "guestmarkets.cm",
+   "url": "https://www.guestmarkets.cm/",
+   "title": "Guest Markets | Boutique en ligne au Cameroun"
+  },
+  {
+   "position": 5,
+   "domain": "offrirapp.com",
+   "url": "https://www.offrirapp.com/",
+   "title": "Offrir - Acheter et Vendre Localement au Cameroun"
+  },
+  {
+   "position": 6,
+   "domain": "bonjour.cm",
+   "url": "https://bonjour.cm/meilleurs-sites-de-vente-en-ligne-commerce-au-cameroun/",
+   "title": "07 meilleurs sites de vente en ligne au cameroun"
+  },
+  {
+   "position": 7,
+   "domain": "miassar.fr",
+   "url": "https://miassar.fr/",
+   "title": "Miassar Cameroun"
+  },
+  {
+   "position": 8,
+   "domain": "play.google.com",
+   "url": "https://play.google.com/store/apps/details?id=com.glotelho.ecommerce&hl=ln",
+   "title": "Glotelho Ecommerce – Applications sur Google Play"
+  },
+  {
+   "position": 9,
+   "domain": "familov.com",
+   "url": "https://familov.com/",
+   "title": "Familov : Plus efficace que le transfert d'argent..."
+  }
+ ],
+ "local_pack": [],
+ "people_also_ask": [
+  "Quel est le meilleur site de vente en ligne au Cameroun ?",
+  "Quel est le meilleur site web pour gagner de l'argent en ligne au Cameroun ?",
+  "Quel est le meilleur site de vente en ligne fiable ?",
+  "Quel est le meilleur site de vente en ligne de téléphones au Cameroun ?"
+ ],
+ "related_searches": [
+  "Vente en ligne Cameroun Douala",
+  "Vente en ligne Cameroun Yaoundé",
+  "Afrimarket vente en ligne Cameroun",
+  "Jumia vente en ligne Cameroun",
+  "Meilleurs sites de vente en ligne au Cameroun",
+  "Achat en ligne et livraison au Cameroun",
+  "KiKUU vente en ligne Cameroun",
+  "Glotelho vente en ligne"
+ ],
+ "tiekmoi_position": null
+}

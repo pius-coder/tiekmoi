@@ -1,0 +1,77 @@
+/* Accueil : reçu, trait du trottoir à la porte, entrées liées au défilement. */
+
+/* Bord déchiré du reçu. */
+.tm-torn {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 6px),
+    95% 100%,
+    90% calc(100% - 6px),
+    85% 100%,
+    80% calc(100% - 6px),
+    75% 100%,
+    70% calc(100% - 6px),
+    65% 100%,
+    60% calc(100% - 6px),
+    55% 100%,
+    50% calc(100% - 6px),
+    45% 100%,
+    40% calc(100% - 6px),
+    35% 100%,
+    30% calc(100% - 6px),
+    25% 100%,
+    20% calc(100% - 6px),
+    15% 100%,
+    10% calc(100% - 6px),
+    5% 100%,
+    0% calc(100% - 6px)
+  );
+}
+
+/* Le reçu sort de la fente, ligne à ligne, quand il arrive à l'écran. */
+@keyframes tm-print {
+  from {
+    translate: 0 -100%;
+  }
+}
+.tm-print {
+  animation: tm-print 2s steps(16) 0.25s both paused;
+}
+[data-inview="true"] .tm-print {
+  animation-play-state: running;
+}
+
+@keyframes tm-route {
+  from {
+    scale: 1 0;
+  }
+}
+@keyframes tm-rise {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Le trait avance avec le défilement. */
+    .tm-route {
+      animation: tm-route linear both;
+      animation-timeline: view();
+      animation-range: entry 55% exit 25%;
+    }
+    .tm-rise {
+      animation: tm-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-print {
+    animation: none;
+  }
+}

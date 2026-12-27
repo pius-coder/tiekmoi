@@ -63,8 +63,10 @@ function walkTsFiles(dir: string, acc: string[] = []): string[] {
 const IMPORT_RE =
   /(?:import|export)\s+(?:type\s+)?(?:[\s\S]*?\s+from\s+)?["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)/g;
 
+/** Cible d'un import, chemin depuis la racine : `@/app/…` vise `app/`, tout autre `@/…` vise `src/`. */
 function resolveImportTarget(fileRel: string, specifier: string): string | null {
-  if (specifier.startsWith("@/")) return specifier.slice(2);
+  if (specifier.startsWith("@/app/")) return specifier.slice(2);
+  if (specifier.startsWith("@/")) return `src/${specifier.slice(2)}`;
   if (specifier.startsWith(".")) {
     return path.posix.normalize(path.posix.join(path.posix.dirname(fileRel), specifier));
   }
@@ -76,13 +78,31 @@ function isClientFile(source: string): boolean {
   return /^["']use client["']/.test(trimmed);
 }
 
+const SOURCE_DIRS = ["components", "features", "lib", "content", "design", "styles", "hooks", "utils", "types"];
+const ROUTE_FILE =
+  /^(page|layout|template|loading|error|global-error|not-found|forbidden|unauthorized|default|route|robots|sitemap|manifest|(opengraph|twitter)-image|icon|apple-icon|favicon)\.(tsx?|svg|png|ico)$/;
+
+/** D-044 : le routage dans app/, tout le reste du code dans src/. */
+function checkStructure() {
+  for (const dir of SOURCE_DIRS) {
+    if (existsSync(path.join(ROOT, dir))) errors.push(`${dir}/ à la racine : le code va dans src/${dir}/ (D-044)`);
+  }
+  if (existsSync(path.join(ROOT, "src/app"))) errors.push("src/app/ interdit : le routage reste dans app/ (D-044)");
+
+  const walk = (dir: string) => {
+    for (const entry of readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
+      const rel = `${dir}/${entry.name}`;
+      if (entry.isDirectory()) walk(rel);
+      else if (!ROUTE_FILE.test(entry.name) && entry.name !== "AGENTS.md") {
+        errors.push(`${rel} n'est pas un fichier de route : le mettre dans src/features/ ou src/components/ (D-044)`);
+      }
+    }
+  };
+  walk("app");
+}
+
 function checkImportBoundaries() {
-  const files = [
-    ...walkTsFiles("app"),
-    ...walkTsFiles("components"),
-    ...walkTsFiles("features"),
-    ...walkTsFiles("lib"),
-  ];
+  const files = [...walkTsFiles("app"), ...walkTsFiles("src")];
 
   for (const fileRel of files) {
     const source = readFileSync(path.join(ROOT, fileRel), "utf8");
@@ -95,22 +115,25 @@ function checkImportBoundaries() {
       if (!target) continue;
 
       if (
-        fileRel.startsWith("components/ui/") &&
-        (target.startsWith("lib/dal") ||
-          target.startsWith("lib/db") ||
-          target.startsWith("lib/auth") ||
-          target.startsWith("features/"))
+        fileRel.startsWith("src/components/ui/") &&
+        (target.startsWith("src/lib/dal") ||
+          target.startsWith("src/lib/db") ||
+          target.startsWith("src/lib/auth") ||
+          target.startsWith("src/features/"))
       ) {
         errors.push(
-          `${fileRel} importe ${specifier} (interdit : components/ui ne connaît pas le métier ni le serveur)`,
+          `${fileRel} importe ${specifier} (interdit : src/components/ui ne connaît pas le métier ni le serveur)`,
         );
       }
 
-      if ((fileRel.startsWith("app/") || fileRel.startsWith("features/")) && target.startsWith("lib/db")) {
-        errors.push(`${fileRel} importe ${specifier} (interdit : passer par lib/dal, voir 06-uml.md §3)`);
+      if ((fileRel.startsWith("app/") || fileRel.startsWith("src/features/")) && target.startsWith("src/lib/db")) {
+        errors.push(`${fileRel} importe ${specifier} (interdit : passer par src/lib/dal, voir 06-uml.md §3)`);
       }
 
-      if (client && (target.startsWith("lib/dal") || target.startsWith("lib/db") || target.startsWith("lib/auth"))) {
+      if (
+        client &&
+        (target.startsWith("src/lib/dal") || target.startsWith("src/lib/db") || target.startsWith("src/lib/auth"))
+      ) {
         errors.push(`${fileRel} ("use client") importe ${specifier} (interdit : module serveur depuis un client)`);
       }
     }
@@ -132,6 +155,7 @@ function checkTokensIfPresent() {
 checkLockfiles();
 checkAgentsSize();
 checkPackageJson();
+checkStructure();
 checkImportBoundaries();
 checkTokensIfPresent();
 

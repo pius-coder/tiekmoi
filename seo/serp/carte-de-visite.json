@@ -1,0 +1,87 @@
+{
+ "keyword": "carte de visite",
+ "date": "2026-12-21",
+ "country": "CM",
+ "language": "fr",
+ "device": "desktop",
+ "source": "treg crawl4ai.google.serp.organic (page Google « gg »)",
+ "treg_call_id": "01a2966d5ec374c894ff9ee1bff9f7ca",
+ "cost_usd": 0.00048,
+ "blocks": [
+  "organic",
+  "people_also_ask",
+  "images",
+  "knowledge_panel"
+ ],
+ "organic": [
+  {
+   "position": 1,
+   "domain": "in.pinterest.com",
+   "url": "https://in.pinterest.com/pin/editable-business-card-templateprintable-business-card-templateminimalistic-business-card-template--518406607117550671/",
+   "title": "Editable Business Card Template/Printable ..."
+  },
+  {
+   "position": 2,
+   "domain": "pinterest.com",
+   "url": "https://www.pinterest.com/pin/1062005155859403936/",
+   "title": "Colorful Business Card Template - Design"
+  },
+  {
+   "position": 3,
+   "domain": "facebook.com",
+   "url": "https://www.facebook.com/lesrochesouistreham/videos/une-carte-de-visite-cest-bien-plus-quun-simple-carton-elle-permet-de-laisser-vos/1011787031473433/",
+   "title": "Une carte de visite, c'est bien plus qu'un simple carton ! Elle ..."
+  },
+  {
+   "position": 4,
+   "domain": "tiktok.com",
+   "url": "https://www.tiktok.com/@imprimerieareaction/video/7351836925994552608",
+   "title": "Format Carte de Visite : Les 4 Dimensions les Plus Demandées"
+  },
+  {
+   "position": 5,
+   "domain": "facebook.com",
+   "url": "https://www.facebook.com/2mnumerik.imprimerie/posts/cartes-de-visite-professionnelles-impression-nette-design-personnalis%C3%A9-et-d%C3%A9lais/1255283623478154/",
+   "title": "Cartes de visite professionnelles, impression nette, design ..."
+  },
+  {
+   "position": 6,
+   "domain": "instagram.com",
+   "url": "https://www.instagram.com/reel/DaZoQO2Mr0v/",
+   "title": "La carte de visite est un support en papier qui permet de ..."
+  },
+  {
+   "position": 7,
+   "domain": "etsy.com",
+   "url": "https://www.etsy.com/fr/listing/1813246495/carte-de-visite-simple/favoriters",
+   "title": "https://www.etsy.com/fr/listing/1813246495/carte-d..."
+  },
+  {
+   "position": 8,
+   "domain": "pinterest.com",
+   "url": "https://www.pinterest.com/pin/625085623295416943/",
+   "title": "Card Vectors - Download Free High-Quality Vectors"
+  },
+  {
+   "position": 9,
+   "domain": "dot-perfect.com",
+   "url": "https://www.dot-perfect.com/blog/10-conseils-pour-reussir-sa-carte-de-visite/",
+   "title": "Idées de cartes de visite : 10 conseils pour réussir la vôtre"
+  },
+  {
+   "position": 10,
+   "domain": "postermywall.com",
+   "url": "https://www.postermywall.com/index.php/posters/search?s=carte%20de%20visite",
+   "title": "135+ Free Templates for 'Carte de visite'"
+  }
+ ],
+ "local_pack": [],
+ "people_also_ask": [
+  "Qu'est-ce qu'une carte de visite ?",
+  "Quel est le meilleur site pour faire ses cartes de visite ?",
+  "Comment faire une carte de visite simple ?",
+  "Qu'est-ce qui doit figurer sur une carte de visite ?"
+ ],
+ "related_searches": [],
+ "tiekmoi_position": null
+}

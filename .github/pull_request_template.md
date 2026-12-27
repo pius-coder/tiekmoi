@@ -1,6 +1,6 @@
 ## Résumé
 
-<!-- Décrivez brièvement le changement et son objectif. -->
+<!-- Décrivez brièvement le changement et son objectif. Base par défaut : `dev` (seule `dev` ouvre une PR vers `main`). -->
 
 - Fiche de tâche liée : `docs/tasks/T-NNN.md` (ou N/A)
 
@@ -18,6 +18,6 @@
 
 ## Vérifications
 
-- [ ] `bun run check` passe localement (`typecheck`, `lint`, `format:check`, `check:arch`, `build`)
+- [ ] `bun run check` passe localement (`typecheck`, `lint`, `format:check`, `check:arch`, `test`, `tokens --check`, `build`)
 - [ ] Preview Cloudflare vérifiée (lien ci-dessous / commentaire CI)
-- [ ] Captures d'écran jointes si changement d'interface
+- [ ] Vérification visuelle mobile (`375 px`) et bureau (`1440 px`), thèmes clair et sombre, si changement d'interface

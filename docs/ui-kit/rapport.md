@@ -1,4 +1,7 @@
-# Rapport de preuves : UI Kit tiekmoi (21 décembre 2026)
+# Rapport de preuves : UI Kit tiekMoi (21 décembre 2026)
+
+> Document historique : il décrit le kit au 21 décembre 2026. Les chemins ont été mis à jour, pas les chiffres. L'état
+> actuel est dans [`08-ui-kit.md`](../architecture/08-ui-kit.md) et sur `/design`.
 
 Branche `feat/ui-kit-polish`, tirée de `feat/ui-kit` (`8cbf4e4`). Catalogue vivant : `/design`.
 
@@ -10,7 +13,7 @@ Ce rapport montre, pour chaque demande, ce qui a été fait et la preuve qui va 
 |---|---|---|
 | UI Kit sur shadcn Base UI, à la manière d'Apple | Composants sur `@base-ui/react` 1.10 ; aucun paquet Radix | test `kit-rules` : « aucun composant Radix » |
 | Composants iOS 26/27, **sans Liquid Glass** | Interrupteur capsule 64 × 28, segmenté en capsule, lignes de 52 px, menus à icône en tête et rayon 26, champs en capsule, feuilles flottantes à boutons ronds × et ✓, barre de navigation sans fond plein, barre d'onglets flottante | captures `kit-controles-ios27`, `kit-menu-ouvert`, `kit-feuille-*` ; test `kit-rules` : « aucun Liquid Glass » |
-| Matière : flou givré simple | `material-*` : fond translucide et flou ; aucune réfraction, aucun reflet | `app/globals.css` |
+| Matière : flou givré simple | `material-*` : fond translucide et flou ; aucune réfraction, aucun reflet | `src/styles/globals.css` |
 | Ndop en touches discrètes, pas en tissu plein | Coin de page, coin de carte et de couverture, jonctions entre sections, flèche, cercle, souligné, tampon | captures `kit-touches-ndop`, `kit-haut-de-page-coin-ndop` ; tests « Touches Ndop » |
 | Les vrais motifs du ndop | 9 motifs relevés sur vos photos de référence | planche `ndop-correspondance-motifs.png` (section 2) |
 | Textures mates (« pas de verre sur les étoffes ») | Teinte, puis grain de sable par-dessus ; aucun flou | test : « décor seul, mat » (aucune classe `blur` ni `backdrop`) |
@@ -43,7 +46,7 @@ Dans les touches (coins, marques), le trait est **cousu** : un pointillé à bou
 
 ![uizze, flèches](captures/uizze-fleches.jpg)
 
-| Ce que fait uizze (mesuré dans le navigateur) | Équivalent tiekmoi |
+| Ce que fait uizze (mesuré dans le navigateur) | Équivalent tiekMoi |
 |---|---|
 | Flèches dessinées vers les contrôles (SVG d'un seul trait, 1,5 à 4 px, inclinées) | `NdopArrow` (courbe, boucle, vers le bas), trait cousu |
 | Liaisons ondulées entre les chiffres (`foreground/12`, 5 px) | `NdopJunction` vertical, avec un losange au milieu |

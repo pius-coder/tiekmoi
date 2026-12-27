@@ -1,0 +1,89 @@
+{
+ "keyword": "qr code generator",
+ "date": "2026-12-21",
+ "country": "CM",
+ "language": "fr",
+ "device": "desktop",
+ "source": "treg crawl4ai.google.serp.organic (page Google « gg »)",
+ "treg_call_id": "01a2966d0f46712a953c8038f9e754f4",
+ "cost_usd": 0.00048,
+ "blocks": [
+  "organic",
+  "people_also_ask",
+  "related_searches"
+ ],
+ "organic": [
+  {
+   "position": 1,
+   "domain": "qrcode-monkey.com",
+   "url": "https://www.qrcode-monkey.com/",
+   "title": "QRCode Monkey - The free QR Code Generator to create ..."
+  },
+  {
+   "position": 2,
+   "domain": "the-qrcode-generator.com",
+   "url": "https://www.the-qrcode-generator.com/",
+   "title": "The QR Code Generator (TQRCG): Create Free QR Codes"
+  },
+  {
+   "position": 3,
+   "domain": "qr-code-generator.com",
+   "url": "https://www.qr-code-generator.com/",
+   "title": "QR Code Generator | Create Your Free QR Codes"
+  },
+  {
+   "position": 4,
+   "domain": "adobe.com",
+   "url": "https://www.adobe.com/express/feature/image/qr-code-generator",
+   "title": "Free QR Code Generator - Create Custom, Branded QR ..."
+  },
+  {
+   "position": 5,
+   "domain": "canva.com",
+   "url": "https://www.canva.com/qr-code-generator/",
+   "title": "Free QR Code Generator: Create custom QR codes for free"
+  },
+  {
+   "position": 6,
+   "domain": "qr.io",
+   "url": "https://qr.io/",
+   "title": "QR.io: QR Code Generator | Create QR Codes"
+  },
+  {
+   "position": 7,
+   "domain": "goqr.me",
+   "url": "https://goqr.me/",
+   "title": "QR Code Generator – create QR codes for free (Logo, T-Shirt ..."
+  },
+  {
+   "position": 8,
+   "domain": "jotform.com",
+   "url": "https://www.jotform.com/qr-code-generator/",
+   "title": "Free QR Code Generator for 2026 - Create Custom ..."
+  },
+  {
+   "position": 9,
+   "domain": "qrafter.app",
+   "url": "https://qrafter.app/qr-code-generator",
+   "title": "Free Online QR Code Generator - Create QR, Data Matrix, ..."
+  }
+ ],
+ "local_pack": [],
+ "people_also_ask": [
+  "Can I generate a QR code for free?",
+  "Can Chatgpt make a QR code?",
+  "How do I generate my own QR?",
+  "How can I create a QR code online?"
+ ],
+ "related_searches": [
+  "Free QR code generator",
+  "QR Code Monkey",
+  "QR Code generator text",
+  "QR Code Generator gratuit",
+  "Offline QR Code generator",
+  "QR Code Generator Google",
+  "QR code Generator PDF",
+  "QR code Generator video"
+ ],
+ "tiekmoi_position": null
+}

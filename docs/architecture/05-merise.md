@@ -1,7 +1,7 @@
 # 05 — Base de données (MERISE)
 
 Démarche : règles de gestion → dictionnaire → **MCD** (conceptuel) → **MLD** (logique) →
-**MPD** (physique, SQL D1/SQLite). Le MPD devient `lib/db/schema.ts` (Drizzle), puis
+**MPD** (physique, SQL D1/SQLite). Le MPD devient `src/lib/db/schema.ts` (Drizzle), puis
 `migrations/`. Toute évolution du schéma met d'abord à jour ce document.
 
 Conventions : MCD en français ; MLD et MPD en anglais `snake_case`, comme le code. La table
@@ -30,17 +30,24 @@ de correspondance est en section 4.
 | RG-17 | Un signalement vise une page, peut venir d'un visiteur anonyme, et est traité par au plus un opérateur. |
 | RG-18 | Le journal d'audit est append-only. Un acteur absent signifie une action du système. |
 | RG-19 | Une page est indexable par les moteurs seulement si elle est publiée, que son propriétaire n'a pas demandé « ne pas référencer » (`seo_noindex`), et qu'elle atteint le seuil de qualité de 10 §5. |
+| RG-20 | Une inscription à la liste d'attente porte un email unique (insensible à la casse), la date du consentement et la page d'origine ; l'activité et la ville sont facultatives. Aucune autre donnée personnelle. Elle est supprimée sur demande, ou 12 mois après l'ouverture. |
+| RG-21 | Une page a un style d'affichage parmi `devanture`, `comptoir`, `quartier` (défaut `devanture`). Le style ne change ni les données, ni les liens, ni les règles d'indexation. Une rubrique sans contenu n'est pas affichée. |
+| RG-22 | Une page a 0..30 articles ou prestations ordonnés, chacun avec un nom, un prix en FCFA, un détail, une durée et une photo de sa galerie facultatifs. Le visiteur compose une demande (0..20 de chaque) qui part sur WhatsApp ; rien n'est enregistré ni payé sur tiekMoi. |
+| RG-23 | Une page a 0..3 repères (nom, type, position : en face, avant, après) et 0..5 indications de trajet. Le plan des repères est dessiné à partir de ces relations, sans carte tierce. |
+| RG-24 | Une page a au plus une position (latitude, longitude). Elle sert au trajet Yango et aux données structurées. La position du visiteur n'est jamais demandée ni transmise. |
+| RG-25 | Les moyens de paiement acceptés se choisissent parmi `momo`, `orange`, `especes`, `carte`. Ils informent ; tiekMoi n'encaisse rien. |
 
 ## 2. Dictionnaire des données (entités métier)
 
 Les entités d'identité (utilisateur, session, identifiant, vérification, espace, membre,
-invitation) suivent le schéma de Better Auth ; seuls leurs attributs propres à tiekmoi
+invitation) suivent le schéma de Better Auth ; seuls leurs attributs propres à tiekMoi
 sont listés.
 
 | Entité | Attribut | Type | Contrainte |
 |---|---|---|---|
 | UTILISATEUR | role_plateforme | énum | `user`, `support`, `moderator`, `superadmin` |
 | UTILISATEUR | banni, motif_ban, ban_expire_le | booléen, texte, date | Plugin admin |
+| UTILISATEUR | deux_facteurs_actif | booléen | Plugin twoFactor, obligatoire pour les opérateurs (04 §5) |
 | ESPACE | slug | texte 3–48 | Unique, réservé interdit |
 | ESPACE | supprime_le | date | Suppression logique |
 | PLAN | code | texte | `free`, puis plans payants |
@@ -49,13 +56,27 @@ sont listés.
 | PAGE | statut | énum | `draft`, `published`, `suspended` |
 | PAGE | nom, accroche, categorie | texte 120 / 180 / 60 | Nom obligatoire |
 | PAGE | description | texte 2000 | |
-| PAGE | couleur_accent | texte | `#rrggbb` |
+| PAGE | type_etablissement | texte | Type schema.org (`Bakery`, `Restaurant`…), défaut `LocalBusiness` (10 §5) |
+| PAGE | ville, quartier | texte 60 | Affichés sous le nom, et dans le titre SEO |
+| PAGE | couleur_accent | texte | `#rrggbb` en minuscules, défaut `#3047b8` (indigo Ndop) |
 | PAGE | telephone, whatsapp | texte 20 | Format E.164 normalisé, `+237` par défaut (Q8) |
+| PAGE | message_whatsapp | texte 300 | Message prérempli ; vide = « Bonjour {nom} » |
 | PAGE | email, site, adresse, url_carte | texte | RG-12 |
+| PAGE | bon_a_savoir | liste | 0..6 lignes courtes (« Livraison à Akwa ») |
 | PAGE | cta1_libelle/url, cta2_libelle/url, url_avis | texte | RG-12 |
 | PAGE | vcard_nom, vcard_fonction | texte 120 | |
 | PAGE | fuseau | texte IANA | Par défaut `Africa/Douala` (marché Cameroun, Q8) |
 | PAGE | seo_noindex | booléen | Défaut faux ; le propriétaire peut exclure sa page des moteurs (RG-19) |
+| PAGE | layout_style | texte | `devanture`, `comptoir` ou `quartier`, défaut `devanture` (RG-21) |
+| PAGE | rue, rue_croisee | texte 80 | Plan des repères (RG-23) |
+| PAGE | latitude, longitude | réel | Ensemble ou absentes (RG-24) |
+| PAGE | paiements | liste | Parmi `momo`, `orange`, `especes`, `carte` (RG-25) |
+| ARTICLE | nom, detail | texte 80 / 120 | Nom obligatoire (RG-22) |
+| ARTICLE | prix_fcfa, duree_min | entier | Prix ≥ 0 ; durée facultative |
+| REPERE | nom, type, relation, dire | texte | RG-23 |
+| LISTE_ATTENTE | email | texte | Unique, insensible à la casse (RG-20) |
+| LISTE_ATTENTE | source · activite · ville | texte | Page d'origine obligatoire ; activité et ville facultatives |
+| LISTE_ATTENTE | consentement_le · cree_le | date-heure | Obligatoires |
 | PAGE | publiee_le, supprimee_le | date | |
 | HORAIRE | jour | entier 1–7 | ISO, 1 = lundi |
 | HORAIRE | rang | entier 0–1 | Plage du jour (RG-10) |
@@ -65,6 +86,8 @@ sont listés.
 | MEDIA | type_mime | énum | `image/jpeg`, `image/png`, `image/webp`, `image/avif` |
 | MEDIA | octets, largeur, hauteur | entier | ≤ 8 Mo, ≤ 8000 px |
 | MEDIA | sha256 | texte | Déduplication dans un espace |
+| MEDIA | credit | texte 160 | Auteur et licence, affichés dans la visionneuse (D-037) ; vide pour les photos du commerçant |
+| FIGURER | alternative | texte 200 | Texte alternatif de la photo dans cette page |
 | LIEN_COURT | code | texte 6–12 | Unique, alphabet sans ambiguïté |
 | LIEN_COURT | canal | énum | `qr`, `link`, `social`, `print`, `other` |
 | LIEN_COURT | utm_source/medium/campaign/content | texte 100 | |
@@ -112,11 +135,11 @@ flowchart LR
 flowchart LR
   E["ESPACE"]
   U["UTILISATEUR"]
-  PG["PAGE<br/>id · slug · statut · nom<br/>accroche · categorie · description<br/>couleur_accent · contacts · adresse<br/>cta · url_avis · vcard · fuseau<br/>seo_noindex · publiee_le · supprimee_le"]
+  PG["PAGE<br/>id · slug · statut · nom<br/>accroche · categorie · description<br/>type_etablissement · ville · quartier<br/>couleur_accent · contacts · adresse<br/>cta · url_avis · vcard · fuseau<br/>style · seo_noindex · publiee_le · supprimee_le"]
   H["HORAIRE<br/>jour · rang<br/>ouverture · fermeture"]
   RS["LIEN_SOCIAL<br/>reseau · url"]
   SA["SLUG_ANCIEN<br/>slug · remplace_le"]
-  M["MEDIA<br/>id · cle_r2 · type_mime<br/>octets · largeur · hauteur<br/>sha256 · cree_le"]
+  M["MEDIA<br/>id · cle_r2 · type_mime<br/>octets · largeur · hauteur<br/>sha256 · credit · cree_le"]
 
   POS(["POSSÉDER"])
   HOR(["OUVRIR_LE"])
@@ -124,7 +147,7 @@ flowchart LR
   POR(["AVOIR_PORTÉ"])
   STO(["STOCKER"])
   TEL(["TÉLÉVERSER"])
-  GAL(["FIGURER<br/>ordre · legende"])
+  GAL(["FIGURER<br/>ordre · legende · alternative"])
   LOG(["AVOIR_POUR_LOGO"])
   BAN(["AVOIR_POUR_BANNIÈRE"])
 
@@ -187,6 +210,7 @@ une association `(x,1)–(x,n)` devient une clé étrangère côté `(x,1)` ; un
 | SESSION | `session` |
 | IDENTIFIANT | `account` |
 | (jetons email) | `verification` |
+| (code TOTP) | `two_factor` |
 | ESPACE | `organization` |
 | APPARTENIR | `member` |
 | INVITATION | `invitation` |
@@ -195,6 +219,8 @@ une association `(x,1)–(x,n)` devient une clé étrangère côté `(x,1)` ; un
 | HORAIRE | `page_hours` |
 | LIEN_SOCIAL | `page_social` |
 | SLUG_ANCIEN | `page_slug_history` |
+| ARTICLE | `page_service` |
+| REPERE | `page_landmark` |
 | MEDIA | `media` |
 | FIGURER | `page_gallery` |
 | LIEN_COURT | `short_link` |
@@ -202,31 +228,41 @@ une association `(x,1)–(x,n)` devient une clé étrangère côté `(x,1)` ; un
 | SIGNALEMENT | `report` |
 | JOURNAL_AUDIT | `audit_log` |
 | FLAG | `feature_flag` |
+| LISTE_ATTENTE | `waitlist_entry` |
 
 ```text
-user(id, name, email, email_verified, image, role, banned, ban_reason, ban_expires, created_at, updated_at)
-session(id, token, expires_at, ip_address, user_agent, impersonated_by, active_organization_id, #user_id)
-account(id, account_id, provider_id, password, created_at, updated_at, #user_id)
-verification(id, identifier, value, expires_at, created_at)
+user(id, name, email, email_verified, image, role, banned, ban_reason, ban_expires, two_factor_enabled,
+     created_at, updated_at)
+session(id, token, expires_at, ip_address, user_agent, impersonated_by, active_organization_id,
+        created_at, updated_at, #user_id)
+account(id, account_id, provider_id, access_token, refresh_token, id_token, access_token_expires_at,
+        refresh_token_expires_at, scope, password, created_at, updated_at, #user_id)
+verification(id, identifier, value, expires_at, created_at, updated_at)
+two_factor(id, secret, backup_codes, verified, failed_verification_count, locked_until, #user_id)
 plan(code, name, limits)
-organization(id, name, slug, logo, created_at, deleted_at, #plan_code)
+organization(id, name, slug, logo, metadata, created_at, deleted_at, #plan_code)
 member(id, role, created_at, #organization_id, #user_id)                 -- unique(organization_id, user_id)
-invitation(id, email, role, status, expires_at, #organization_id, #inviter_id)
-media(id, r2_key, mime, bytes, width, height, sha256, created_at, #organization_id, #uploaded_by)
-page(id, slug, status, name, tagline, category, description, accent, phone, whatsapp, email,
-     website, address, map_url, hours_note, cta1_label, cta1_url, cta2_label, cta2_url,
-     review_url, vcard_name, vcard_title, timezone, seo_noindex, published_at, created_at, updated_at,
-     deleted_at, #organization_id, #logo_media_id, #cover_media_id)
+invitation(id, email, role, status, expires_at, created_at, #organization_id, #inviter_id)
+media(id, r2_key, mime, bytes, width, height, sha256, credit, created_at, #organization_id, #uploaded_by)
+page(id, slug, status, name, tagline, category, schema_type, description, city, neighborhood, accent,
+     phone, whatsapp, whatsapp_message, email, website, address, map_url, hours_note, good_to_know,
+     cta1_label, cta1_url, cta2_label, cta2_url, review_url, vcard_name, vcard_title, timezone,
+     layout_style, services_title, order_verb, street, cross_street, directions, payments,
+     latitude, longitude, seo_noindex, published_at, created_at, updated_at, deleted_at,
+     #organization_id, #logo_media_id, #cover_media_id)
+page_service(id, position, name, detail, price, minutes, #page_id, #media_id)  -- unique(page_id, position)
+page_landmark(#page_id, relation, kind, name, say)                       -- pk(page_id, relation)
 page_hours(#page_id, day, slot, opens, closes)                           -- pk(page_id, day, slot)
 page_social(#page_id, network, url)                                      -- pk(page_id, network)
 page_slug_history(slug, replaced_at, #page_id)
-page_gallery(#page_id, #media_id, position, caption)                     -- pk(page_id, media_id)
+page_gallery(#page_id, #media_id, position, caption, alt)                -- pk(page_id, media_id)
 short_link(code, channel, utm_source, utm_medium, utm_campaign, utm_content, active,
            expires_at, qr_style, created_at, #page_id, #created_by)
 stat_daily(#page_id, day, metric, dimension, value)                      -- pk(page_id, day, metric, dimension)
 report(id, reason, detail, contact_email, status, decision, created_at, handled_at, #page_id, #handled_by)
 audit_log(id, action, target_type, target_id, meta, ip, created_at, #actor_id, #organization_id)
 feature_flag(key, enabled, rule, updated_at)
+waitlist_entry(id, email, source, sector, city, consent_at, created_at)  -- hors espace (RG-20)
 ```
 
 `organization_id` est dénormalisé sur `media` et présent sur `page`, ce qui permet au DAL de
@@ -237,7 +273,13 @@ filtrer chaque requête par espace (R-ACC-1) sans jointure.
 D1 applique les clés étrangères par défaut. Identifiants : texte aléatoire (UUID v7 ou
 équivalent, généré par l'application). Dates : entier, millisecondes Unix. Énumérations :
 `CHECK`. Les tables de Better Auth sont générées par son CLI ; elles figurent ici en version
-abrégée pour montrer les contraintes ajoutées par tiekmoi.
+abrégée pour montrer les contraintes ajoutées par tiekMoi.
+
+`src/lib/db/schema.ts` est la version exécutable de cette section : mêmes tables, mêmes contraintes,
+nommées `<table>_<colonne>_ck` pour que chaque refus soit identifiable. `src/lib/db/schema.d1.test.ts`
+applique les migrations sur une vraie D1 locale et vérifie chaque contrainte. Deux écarts de
+syntaxe seulement : un `UNIQUE` de colonne devient un index unique, et `WITHOUT ROWID`
+(`stat_daily`) est ajouté à la main dans la migration, car Drizzle ne sait pas l'écrire.
 
 ```sql
 -- Identité (Better Auth, abrégé) ------------------------------------------
@@ -252,6 +294,7 @@ CREATE TABLE user (
   banned         INTEGER NOT NULL DEFAULT 0,
   ban_reason     TEXT,
   ban_expires    INTEGER,
+  two_factor_enabled INTEGER NOT NULL DEFAULT 0,
   created_at     INTEGER NOT NULL,
   updated_at     INTEGER NOT NULL
 );
@@ -270,7 +313,7 @@ CREATE TABLE session (
   updated_at             INTEGER NOT NULL
 );
 CREATE INDEX session_user_idx ON session (user_id);
--- account, verification, two_factor : schéma Better Auth inchangé.
+-- account, verification, two_factor : colonnes de Better Auth 1.7 (section 4), sans contrainte ajoutée.
 
 -- Espaces -----------------------------------------------------------------
 CREATE TABLE plan (
@@ -286,6 +329,7 @@ CREATE TABLE organization (
   name       TEXT NOT NULL,
   slug       TEXT NOT NULL UNIQUE CHECK (slug NOT GLOB '*[^a-z0-9-]*' AND length(slug) BETWEEN 3 AND 48),
   logo       TEXT,
+  metadata   TEXT,                               -- réservé à Better Auth
   plan_code  TEXT NOT NULL DEFAULT 'free' REFERENCES plan(code),
   created_at INTEGER NOT NULL,
   deleted_at INTEGER
@@ -310,8 +354,11 @@ CREATE TABLE invitation (
   role            TEXT NOT NULL CHECK (role IN ('admin','editor','viewer')),
   status          TEXT NOT NULL DEFAULT 'pending'
                   CHECK (status IN ('pending','accepted','rejected','canceled')),
-  expires_at      INTEGER NOT NULL
+  expires_at      INTEGER NOT NULL,
+  created_at      INTEGER NOT NULL
 );
+CREATE INDEX invitation_org_idx ON invitation (organization_id);
+CREATE INDEX invitation_email_idx ON invitation (email);
 
 -- Médias ------------------------------------------------------------------
 CREATE TABLE media (
@@ -324,6 +371,7 @@ CREATE TABLE media (
   width           INTEGER NOT NULL CHECK (width BETWEEN 1 AND 8000),
   height          INTEGER NOT NULL CHECK (height BETWEEN 1 AND 8000),
   sha256          TEXT NOT NULL,
+  credit          TEXT NOT NULL DEFAULT '',
   created_at      INTEGER NOT NULL,
   UNIQUE (organization_id, sha256)
 );
@@ -337,28 +385,78 @@ CREATE TABLE page (
   name            TEXT NOT NULL CHECK (length(name) BETWEEN 1 AND 120),
   tagline         TEXT NOT NULL DEFAULT '',
   category        TEXT NOT NULL DEFAULT '',
+  schema_type     TEXT NOT NULL DEFAULT 'LocalBusiness',
   description     TEXT NOT NULL DEFAULT '' CHECK (length(description) <= 2000),
-  accent          TEXT NOT NULL DEFAULT '#2563eb' CHECK (accent GLOB '#[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]'),
+  city            TEXT NOT NULL DEFAULT '',
+  neighborhood    TEXT NOT NULL DEFAULT '',
+  accent          TEXT NOT NULL DEFAULT '#3047b8' CHECK (accent GLOB '#[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]'),
   logo_media_id   TEXT REFERENCES media(id) ON DELETE SET NULL,
   cover_media_id  TEXT REFERENCES media(id) ON DELETE SET NULL,
   phone           TEXT NOT NULL DEFAULT '',
   whatsapp        TEXT NOT NULL DEFAULT '',
+  whatsapp_message TEXT NOT NULL DEFAULT '',
   email           TEXT NOT NULL DEFAULT '',
   website         TEXT NOT NULL DEFAULT '',
   address         TEXT NOT NULL DEFAULT '',
   map_url         TEXT NOT NULL DEFAULT '',
   hours_note      TEXT NOT NULL DEFAULT '',
+  good_to_know    TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(good_to_know)),
   cta1_label      TEXT NOT NULL DEFAULT '', cta1_url TEXT NOT NULL DEFAULT '',
   cta2_label      TEXT NOT NULL DEFAULT '', cta2_url TEXT NOT NULL DEFAULT '',
   review_url      TEXT NOT NULL DEFAULT '',
   vcard_name      TEXT NOT NULL DEFAULT '',
   vcard_title     TEXT NOT NULL DEFAULT '',
   timezone        TEXT NOT NULL DEFAULT 'Africa/Douala',
+  layout_style    TEXT NOT NULL DEFAULT 'devanture' CHECK (layout_style IN ('devanture','comptoir','quartier')),
+  services_title  TEXT NOT NULL DEFAULT '',
+  order_verb      TEXT NOT NULL DEFAULT 'commander' CHECK (order_verb IN ('commander','reserver')),
+  street          TEXT NOT NULL DEFAULT '',
+  cross_street    TEXT NOT NULL DEFAULT '',
+  directions      TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(directions)),  -- 0..5 lignes (RG-23)
+  payments        TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(payments)),    -- RG-25
+  latitude        REAL CHECK (latitude BETWEEN -90 AND 90),
+  longitude       REAL CHECK (longitude BETWEEN -180 AND 180),
   seo_noindex     INTEGER NOT NULL DEFAULT 0 CHECK (seo_noindex IN (0,1)),
   published_at    INTEGER,
   created_at      INTEGER NOT NULL,
   updated_at      INTEGER NOT NULL,
-  deleted_at      INTEGER
+  deleted_at      INTEGER,
+  CHECK ((latitude IS NULL) = (longitude IS NULL))
+);
+
+-- Articles et prestations de la commande composée (RG-22).
+CREATE TABLE page_service (
+  id        TEXT PRIMARY KEY,
+  page_id   TEXT NOT NULL REFERENCES page(id) ON DELETE CASCADE,
+  position  INTEGER NOT NULL CHECK (position BETWEEN 0 AND 29),
+  name      TEXT NOT NULL CHECK (length(name) BETWEEN 1 AND 80),
+  detail    TEXT NOT NULL DEFAULT '',
+  price     INTEGER NOT NULL CHECK (price >= 0),
+  minutes   INTEGER CHECK (minutes > 0),
+  media_id  TEXT REFERENCES media(id) ON DELETE SET NULL,
+  UNIQUE (page_id, position)
+);
+
+-- Repères du quartier (RG-23) : un par position autour de la porte.
+CREATE TABLE page_landmark (
+  page_id   TEXT NOT NULL REFERENCES page(id) ON DELETE CASCADE,
+  relation  TEXT NOT NULL CHECK (relation IN ('face','gauche','droite')),
+  kind      TEXT NOT NULL,
+  name      TEXT NOT NULL,
+  say       TEXT NOT NULL,
+  PRIMARY KEY (page_id, relation)
+);
+
+-- Liste d'attente du lancement (RG-20) : migrations/0001_waitlist_entry.sql.
+-- Hors des espaces : elle précède les comptes, et ne se lie à aucun utilisateur.
+CREATE TABLE waitlist_entry (
+  id          TEXT PRIMARY KEY,
+  email       TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  source      TEXT NOT NULL,
+  sector      TEXT,
+  city        TEXT,
+  consent_at  TEXT NOT NULL,
+  created_at  TEXT NOT NULL
 );
 CREATE INDEX page_org_idx ON page (organization_id) WHERE deleted_at IS NULL;
 
@@ -384,12 +482,14 @@ CREATE TABLE page_slug_history (
   page_id     TEXT NOT NULL REFERENCES page(id) ON DELETE CASCADE,
   replaced_at INTEGER NOT NULL
 );
+CREATE INDEX page_slug_history_page_idx ON page_slug_history (page_id);
 
 CREATE TABLE page_gallery (
   page_id  TEXT NOT NULL REFERENCES page(id) ON DELETE CASCADE,
   media_id TEXT NOT NULL REFERENCES media(id) ON DELETE CASCADE,
   position INTEGER NOT NULL CHECK (position BETWEEN 0 AND 11),
   caption  TEXT NOT NULL DEFAULT '' CHECK (length(caption) <= 140),
+  alt      TEXT NOT NULL DEFAULT '' CHECK (length(alt) <= 200),
   PRIMARY KEY (page_id, media_id),
   UNIQUE (page_id, position)
 );
@@ -432,6 +532,7 @@ CREATE TABLE report (
   handled_at    INTEGER
 );
 CREATE INDEX report_open_idx ON report (created_at) WHERE status = 'open';
+CREATE INDEX report_page_idx ON report (page_id);
 
 CREATE TABLE audit_log (
   id              TEXT PRIMARY KEY,
@@ -460,11 +561,12 @@ CREATE TABLE feature_flag (
 |---|---|
 | RG-02 dernier owner | `dal/members.ts` : refus de retirer ou rétrograder l'owner sans transfert |
 | RG-05 quotas | `dal/quotas.ts`, dans la même transaction que l'insertion (`db.batch`) |
-| RG-06 / RG-07 slug réservé, ancien slug réservé 12 mois | `dal/pages.ts` + `lib/security/reserved.ts` |
+| RG-06 / RG-07 slug réservé, ancien slug réservé 12 mois | `dal/pages.ts` + `src/lib/security/reserved.ts` |
 | RG-09 visibilité publique | Une seule requête, `queries.getPublishedPage()` |
-| RG-12 URLs sûres | `lib/security/url.ts`, appelé par les schémas Zod |
+| RG-12 URLs sûres | `src/lib/security/url.ts`, appelé par les schémas Zod |
 | RG-14 12 images | Contrainte `position BETWEEN 0 AND 11` + contrôle applicatif |
-| RG-19 seuil de qualité SEO | `lib/seo/quality.ts`, lu par `generateMetadata` et par `sitemap.ts` |
+| RG-19 seuil de qualité SEO | `src/lib/seo/quality.ts`, lu par `generateMetadata` et par `sitemap.ts` |
+| RG-13 clé d'un média | `ws/{espace}/{id}.{ext}` dans R2. Exception : une clé `demo/…` désigne un fichier de `public/`, pour les seuls commerces de démonstration du jeu local |
 | RG-18 audit append-only | Aucune fonction `update`/`delete` exposée sur `audit_log` |
 
 ## 7. Points à valider

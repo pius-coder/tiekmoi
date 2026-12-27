@@ -1,0 +1,86 @@
+{
+ "keyword": "hotel douala",
+ "date": "2026-12-21",
+ "country": "CM",
+ "language": "fr",
+ "device": "desktop",
+ "source": "treg crawl4ai.google.serp.organic (page Google « gg »)",
+ "treg_call_id": "01a2966dbdaa706483255392b57edbd5",
+ "cost_usd": 0.00048,
+ "blocks": [
+  "people_also_ask",
+  "organic",
+  "images"
+ ],
+ "organic": [
+  {
+   "position": 1,
+   "domain": "hotelsarea.com",
+   "url": "https://www.hotelsarea.com/fr/c-4118-rating-hotels-Douala.html",
+   "title": "Douala sélection d'hôtels - réservation - HotelsArea.com"
+  },
+  {
+   "position": 2,
+   "domain": "hotelsmotor.com",
+   "url": "https://hotelsmotor.com/fr/cameroon/douala/four_stars",
+   "title": "Les meilleurs hôtels 4 étoiles à Douala (Cameroun)"
+  },
+  {
+   "position": 3,
+   "domain": "vicatoo.com",
+   "url": "https://www.vicatoo.com/hotels/douala",
+   "title": "Douala Hotels 2026 – Compare 21 Hotels & Apartments"
+  },
+  {
+   "position": 4,
+   "domain": "douala.staywithpool.com",
+   "url": "https://douala.staywithpool.com/fr/",
+   "title": "20 Douala Hôtels avec Piscine - Trouver l'escapade idéale"
+  },
+  {
+   "position": 5,
+   "domain": "instagram.com",
+   "url": "https://www.instagram.com/reel/DZCShQJsmZU/",
+   "title": "Bienvenue à ONOMO Hotel Douala. 152 chambres et ..."
+  },
+  {
+   "position": 6,
+   "domain": "facebook.com",
+   "url": "https://www.facebook.com/61552023673593/posts/bienvenue-%C3%A0-onomo-hotel-douala%EF%B8%8F152-chambres-et-suites-design-un-restaurant-aux-s/122280762290067455/",
+   "title": "ONOMO Hôtel Douala"
+  },
+  {
+   "position": 7,
+   "domain": "facebook.com",
+   "url": "https://www.facebook.com/erichristianya/posts/si-vous-avez-loccasion-de-s%C3%A9journer-%C3%A0-douala-je-vous-recommande-sinc%C3%A8rement-onom/1663848772211492/",
+   "title": "Si vous avez l'occasion de séjourner à Douala, je ..."
+  },
+  {
+   "position": 8,
+   "domain": "facebook.com",
+   "url": "https://www.facebook.com/lafalaisebonapriso/posts/confort-bien-%C3%AAtre-et-hospitalit%C3%A9-dexception-au-c%C5%93ur-de-douala-r%C3%A9servez-d%C3%A8s-maint/1810722720429149/",
+   "title": "Confort, bien-être et hospitalité d'exception au cœur de Douala. ..."
+  },
+  {
+   "position": 9,
+   "domain": "douala.fourstarhotels.net",
+   "url": "https://douala.fourstarhotels.net/fr/",
+   "title": "Les 11 Meilleurs Hotels 4 etoiles à Douala | fourstarhotels.net"
+  },
+  {
+   "position": 10,
+   "domain": "travelportal.io",
+   "url": "https://www.travelportal.io/hotels/cameroon-republic-of/douala/coordinates/4.03273,9.68717?latitude=4.03273&longitude=9.68717",
+   "title": "Hotels in Douala, Cameroon Republic Of | TravelPortal"
+  }
+ ],
+ "local_pack": [],
+ "people_also_ask": [
+  "Quel est le meilleur hôtel de Douala ?",
+  "Quel est le prix moyen d'un hôtel ?",
+  "Quel est l'hôtel le moins cher à Douala ?",
+  "Quel est le quartier considéré comme dangereux à Douala ?"
+ ],
+ "related_searches": [],
+ "tiekmoi_position": null
+}

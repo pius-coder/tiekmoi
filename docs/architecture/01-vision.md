@@ -2,7 +2,7 @@
 
 ## Le produit
 
-tiekmoi est la page entreprise qui tient dans un QR code, en SaaS. Un commerçant crée un
+tiekMoi est la page entreprise qui tient dans un QR code, en SaaS. Un commerçant crée un
 compte, décrit son établissement (logo, bannière, contacts, horaires, galerie, réseaux),
 publie la page et la partage par lien, QR code ou lien court. Il suit ensuite combien de
 personnes l'ont vue et contacté.
@@ -15,9 +15,9 @@ personnes l'ont vue et contacté.
   WhatsApp comme action principale, usage mobile sur réseau lent (budget JS strict, images
   légères), paiement futur en XAF par mobile money (Orange Money, MTN MoMo).
 
-## Ce que tiekmoi reprend de Sociolink
+## Ce que tiekMoi reprend de Sociolink
 
-| Fonction Sociolink | Dans tiekmoi |
+| Fonction Sociolink | Dans tiekMoi |
 |---|---|
 | Fiche entreprise (nom, accroche, catégorie, description, logo, bannière, couleur) | Identique, modèle normalisé en base (05) |
 | Contacts : téléphone, WhatsApp, email, site, adresse, carte | Identique |
@@ -27,9 +27,9 @@ personnes l'ont vue et contacté.
 | Compteur de vues | Remplacé par des événements analytics (07) |
 | Design iOS/HIG, dock mobile, mode sombre | Conservé comme base du UI Kit (08) |
 
-## Ce que tiekmoi corrige (issu de l'audit Sociolink)
+## Ce que tiekMoi corrige (issu de l'audit Sociolink)
 
-| Défaut Sociolink | Exigence tiekmoi |
+| Défaut Sociolink | Exigence tiekMoi |
 |---|---|
 | Un seul admin, toutes les fiches visibles par tout compte connecté | Multi-tenant : espaces, membres, rôles. Toute requête est filtrée par espace (04). |
 | Session HMAC de 30 jours, non révocable | Sessions en base, révocables, rotatives (04) |

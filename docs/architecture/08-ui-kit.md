@@ -4,33 +4,41 @@
 
 | Besoin | Choix | Statut | Pourquoi |
 |---|---|---|---|
-| Primitives | **Base UI** (`@base-ui/react`, v1.10 au 2026-12-21) | **Décidé** | Choix du propriétaire. Primitives sans style, accessibles, avec `Field`, `Form`, `Meter`, `Toast`, `Combobox` intégrés |
-| Composants stylés | Composants maison dans `components/ui/`, structure inspirée de shadcn/ui dans sa variante Base UI | Proposé, **à vérifier** : registre shadcn Base UI au moment de l'installation | Code possédé par le projet, Tailwind v4 natif |
-| Une seule bibliothèque de primitives | Aucun paquet `@radix-ui/*`, ni de composant qui en dépend (`vaul`, `cmdk`…) | **Décidé** | Deux systèmes de focus, de portails et de styles ne cohabitent pas |
-| Icônes d'interface | lucide-react | Proposé | Optimisé par défaut par vinext |
-| Icônes de marques | simple-icons | Proposé | Réseaux sociaux (lucide n'a pas de logos de marques) |
-| Notifications | `Toast` de Base UI | Proposé | Évite une dépendance de plus (sonner en repli) |
+| Primitives | **Base UI** (`@base-ui/react`, v1.10.0) | **Décidé, en place** | D-009. Primitives sans style, accessibles, composées via `render` |
+| Composants stylés | Composants maison dans `src/components/ui/`, formes iOS 26/27 sans Liquid Glass, direction Ndop | **Décidé, en place** | D-020 à D-022. Code possédé par le projet, Tailwind v4 natif, CVA (`class-variance-authority`) |
+| Une seule bibliothèque de primitives | Aucun paquet `@radix-ui/*`, ni de composant qui en dépend (`vaul`, `cmdk`…) | **Décidé, en place** | Vérifié par `check:arch` et `tests/kit-rules.test.ts` |
+| Icônes d'interface | **Solar Icons** (`@solar-icons/react`, Linear par défaut, Bold actif) | **Décidé, en place** | D-020 (remplace `lucide-react`) |
+| Icônes de marques | simple-icons | Proposé | Réseaux sociaux (phase pages clients) |
+| Notifications | `Island` (`src/components/ui/island.tsx`) ; `Toast` Base UI en complément si besoin | **En place** (`Island`) | Notifications flottantes inspirées d'iOS, persistantes si elles portent une action |
 | Graphiques | Recharts | Proposé | Îlots client, données passées en props depuis un RSC |
-| Tiroir mobile | `Dialog` de Base UI stylé en feuille du bas | Proposé | Remplace `vaul`, qui dépend de Radix |
+| Tiroir mobile / feuilles | `Sheet` (`src/components/ui/sheet.tsx` sur `Dialog` Base UI, feuille flottante à 8 px des bords) | **En place** | Remplace `vaul` (qui dépend de Radix) |
 | Glisser-déposer | dnd-kit | Proposé | Ordre de la galerie |
-| QR code | `qrcode` (JS pur) | Proposé | Déjà dans Sociolink, compatible Workers |
-| Formulaires | Server Actions + `useActionState` + Zod, rendus avec `Form` / `Field` de Base UI | Proposé | Erreurs serveur affichées par champ, un seul schéma serveur et client |
-| Polices | Inter + Inter Tight, **auto-hébergées** (`next/font/local`) | Proposé | vinext charge `next/font/google` depuis le CDN de Google : requête tierce à éviter (vie privée) |
-| Thème clair/sombre | Variables CSS + classe sur `<html>` (`ThemeProvider` client) | Proposé | Pages publiques : `prefers-color-scheme` seul, sans JS |
+| QR code | `qrcode` (JS pur) | **En place** | Déjà dans Sociolink, compatible Workers |
+| Formulaires | Server Actions + `useActionState` + Zod, rendus avec `Field` / `Form` Base UI | **En place** (`field.tsx`) / Proposé (Server Actions + Zod) | Erreurs serveur affichées par champ, un seul schéma serveur et client |
+| Polices | **Mona Sans** (`@fontsource-variable/mona-sans`, axe de graisse seul, auto-hébergée) | **Décidé, en place** | D-020 (remplace Inter + Inter Tight) ; aucune requête tierce |
+| Thème clair/sombre | `light-dark()` + `data-theme` sur `<html>` (`UIProvider` via `useSyncExternalStore` + script anti-flash dans `app/layout.tsx`) | **En place** | Zéro flash au chargement, respect de `prefers-color-scheme` sans état global par requête |
+| Preuves & tests | Vitest + Testing Library (`happy-dom`), `tests/kit-rules.test.ts`, contrastes WCAG (`bun run tokens --check`) | **Décidé, en place** | D-023 ; exécutés dans `bun run check` et la CI |
 
-Chaque dépendance ci-dessus demande l'accord du propriétaire avant installation (`AGENTS.md`).
-Ajouter `@base-ui/react` à `experimental.optimizePackageImports` dans `next.config.ts` : la
-liste par défaut de vinext (`plugins/optimize-imports.js`) contient `radix-ui`, `lucide-react`
-et `recharts`, mais pas Base UI.
+Chaque nouvelle dépendance ci-dessus demande l'accord du propriétaire avant installation (`AGENTS.md`).
+Option d'optimisation à tester : ajouter `@base-ui/react` et `@solar-icons/react` à
+`experimental.optimizePackageImports` dans `next.config.ts` (la liste par défaut de vinext
+ne les inclut pas encore).
 
-Points d'attention pour les agents :
+Points d'attention pour les agents (voir aussi `src/components/ui/AGENTS.md`) :
 
 - Base UI compose avec la prop **`render`** (`<Dialog.Trigger render={<Button />} />`), pas
   avec `asChild` comme Radix. Les exemples shadcn écrits pour Radix ne se copient pas tels quels.
 - Les états sont exposés en attributs `data-*` (`data-open`, `data-disabled`…), à cibler avec
   les variantes Tailwind (`data-[open]:…`).
-- Les composants Base UI sont des composants client : les envelopper dans `components/ui/`
-  et ne les utiliser que dans des feuilles de l'arbre.
+- Les composants Base UI sont des composants client : les envelopper dans `src/components/ui/`
+  et ne les utiliser que dans des feuilles de l'arbre. Garder les helpers `cva` purs
+  (`src/components/ui/button-variants.ts`) hors des fichiers `"use client"` pour que les coquilles
+  RSC (`MarketingHeader`, page d'accueil) restent sans JS.
+- Respecter React 19 + `oxlint` : `useSyncExternalStore` (jamais de `setState` synchrone
+  dans `useEffect`), mise à jour des refs dans `useEffect`, `appendChild` au lieu de
+  `Element.append` (masqué par `HTMLRewriter`, D-027), `<output>` au lieu de `<span role="status">`.
+- Touches Ndop : composants purs sans hooks (compatibles RSC) avec IDs SVG déterministes
+  uniques (`ndop-...`) ; `@solar-icons/react` réutilise des IDs `clipPath` statiques.
 
 ## 1 bis. Formes iOS 26/27, sans Liquid Glass (D-021)
 
@@ -59,64 +67,67 @@ Le ndop n'est jamais un fond plein. On en pose des touches, à des endroits pré
 
 Le trait est cousu (pointillé à bouts ronds). Les 9 motifs et leur correspondance avec de vrais ndop sont dans [`../ui-kit/rapport.md`](../ui-kit/rapport.md).
 
-## 2. Tokens
+## 2. Tokens (en place)
 
-Définis une fois dans `app/globals.css` (`@theme` de Tailwind v4) :
+Source unique pour les couleurs : `src/design/colors.json` → `bun run tokens` génère
+`src/styles/tokens.css` (ignoré par `.prettierignore`, ne jamais l'éditer à la main) et
+vérifie les 42 couleurs dans sRGB ainsi que 70 paires de contraste WCAG (`bun run tokens --check`).
+Les autres tokens vivent dans `src/styles/globals.css` (`@theme` Tailwind v4).
 
 | Famille | Valeurs |
 |---|---|
-| Espacements | 4, 8, 12, 16, 20, 24, 32 px (validé par le design Sociolink) |
-| Rayons | 8 (champ), 12 (carte), 20 (feuille), plein (pastille) |
-| Couleurs | Échelle neutre, `--primary` tiekmoi, sémantiques `success`, `warning`, `danger`, `info` |
-| Accent de page | `--accent` injecté par `b/[slug]/layout.tsx` ; `--accent-ink` calculé (contraste) côté serveur |
-| Typographie | Titres Inter Tight, texte Inter ; échelle `xs` à `4xl` |
-| Mouvement | 150 ms (pression), 250 ms (transition) ; tout désactivé si `prefers-reduced-motion` |
-| Cibles tactiles | 44 px minimum |
+| Rôles de couleur (D-038) | Neutres à la teinte 263 du clair au sombre, 85 % de l'interface. `accent-*` : l'action et l'état actif, rien d'autre. `gold` : la couture (soulignement, cercle). `decor`, `decor-strong` : motifs Ndop, flèches, barres au repos. `panel` + `text-on-panel` : grands aplats indigo profond. `paper` + `text-on-paper` : QR, reçu, auvent. `chat-out` : bulle envoyée. Aucune couleur OKLCH dans une classe (testé). |
+| Couleurs (`src/design/colors.json`) | OKLCH `light-dark()` : neutres clairs gris iOS froid (teinte 263, jamais beige/ivoire), indigo Ndop (`accent-*`), or Bamoun (`gold-*`), sémantiques `success`, `warning`, `danger`, `whatsapp`. Aucune couleur brute Tailwind autorisée (`tests/kit-rules.test.ts`). |
+| Accent de page | `--accent` injecté par `b/[slug]/layout.tsx` ; `--accent-ink` calculé (contraste) côté serveur (phase pages clients) |
+| Typographie (`src/styles/globals.css`) | **Mona Sans Variable**, rôles Dynamic Type (`display`, `large-title`, `title-1..3`, `headline`, `body` à 17 px pour éviter le zoom iOS, `callout`, `subhead`, `footnote`, `caption`) |
+| Rayons concentriques | `xs` 6, `sm` 10, `md` 14, `lg` 20, `xl` 26 (listes/menus), `2xl` 34, feuilles 38 px, capsules `rounded-full` (jamais `squircle` sur `rounded-full`) |
+| Ombres & matières | `--shadow-border`, `--shadow-border-hover`, `--shadow-raised`, `--shadow-thumb`, flou givré simple `material-*` (jamais Liquid Glass) |
+| Mouvement | `--ease-spring` (`cubic-bezier(0.2, 0, 0, 1)`), `--ease-sheet` (`cubic-bezier(0.32, 0.72, 0, 1)`), jamais `transition-all` ; réduit si `prefers-reduced-motion` |
+| Cibles tactiles | 44 px minimum (lignes de liste 52 px, menus 48 px, boutons 32 à 48 px) |
 
 ## 3. Inventaire
 
-### 3.1 Composants de base (`components/ui`)
+### 3.1 Composants de base (`src/components/ui`)
 
-Chaque composant enveloppe une primitive Base UI et lui applique les tokens.
+Chaque composant interactif enveloppe une primitive Base UI et applique les tokens.
 
-| Composant tiekmoi | Primitive Base UI |
-|---|---|
-| Button, IconButton | `Button` (élément natif stylé) |
-| Input, Textarea, NumberInput | `Input`, `NumberField` |
-| FormField, Fieldset, Form | `Field`, `Fieldset`, `Form` |
-| Select, Combobox, Autocomplete | `Select`, `Combobox`, `Autocomplete` |
-| Checkbox, RadioGroup, Switch, Toggle, ToggleGroup | `Checkbox`, `Radio`, `Switch`, `Toggle`, `ToggleGroup` |
-| Dialog, AlertDialog, BottomSheet | `Dialog`, `AlertDialog` |
-| Popover, Tooltip, HoverCard | `Popover`, `Tooltip`, `PreviewCard` |
-| DropdownMenu, ContextMenu | `Menu`, `ContextMenu` |
-| Tabs, NavigationMenu, Accordion | `Tabs`, `NavigationMenu`, `Accordion` |
-| Toaster | `Toast` |
-| Avatar, Separator, ScrollArea | `Avatar`, `Separator`, `ScrollArea` |
-| Progress, Meter (quota de stockage) | `Progress`, `Meter` |
-| Slider (taille du logo sur le QR) | `Slider` |
-| Card, Badge, Skeleton, Table, Breadcrumb, Pagination | HTML + Tailwind (pas de primitive nécessaire) |
-| Chart | Recharts, thème branché sur les tokens |
-| CommandPalette (console opérateur) | `Combobox` dans un `Dialog` |
+**En place** (prouvés par leurs tests Vitest et par `tests/kit-rules.test.ts`, qui couvre tout le JSX de `src/` et `app/`, rapport dans [`../ui-kit/rapport.md`](../ui-kit/rapport.md)) :
 
-### 3.2 Coquilles (`components/layout`)
-
-| Composant | Rendu | Utilisé par |
+| Fichier `src/components/ui/` | Composants | Base |
 |---|---|---|
-| `MarketingShell` | RSC | `(marketing)/layout.tsx` |
-| `AuthCard` | RSC | `(auth)/layout.tsx` |
-| `PublicShell` | RSC | `b/[slug]/layout.tsx` |
-| `MobileDock` | client | Page publique |
-| `AppShell` (`Sidebar`, `Topbar`) | RSC + îlots client | `(dashboard)/app/layout.tsx` |
-| `WorkspaceSwitcher`, `UserMenu` | client | `Topbar` |
-| `OpsShell` | RSC | `(ops)/admin/layout.tsx` |
-| `PhonePreview` | client | Éditeur (aperçu en direct du brouillon) |
-| `NavLink` | client | Lien + `useLinkStatus` (indicateur discret, délai de 150 ms) |
+| `button.tsx`, `button-variants.ts` | `Button`, `IconButton`, `HoldButton`, `buttonVariants` (RSC-safe) | Base UI `Button` + CVA |
+| `switch.tsx`, `checkbox.tsx`, `segmented.tsx` | `Switch`, `Checkbox`, `Segmented` | Base UI `Switch`, `Checkbox`, `Tabs` |
+| `field.tsx` | `TextField`, `TextArea`, `Select`, `Field` | Base UI `Field`, `Input`, `Select` |
+| `popover-menu.tsx`, `alert.tsx`, `sheet.tsx` | `Menu`, `ContextMenu`, `Alert`, `Sheet` | Base UI `Menu`, `ContextMenu`, `AlertDialog`, `Dialog` |
+| `accordion.tsx` | `Accordion` | Base UI `Accordion` |
+| `island.tsx` | `Island` (notifications flottantes) | Base UI / client |
+| `list.tsx`, `shell.tsx`, `display.tsx`, `spinner.tsx` | `ListGroup`, `ListRow`, `Shell`, `Cell`, `Badge`, `Avatar`, `Progress`, `Meter`, `Spinner` (`<output>`) | HTML + Tailwind / Base UI `Avatar`, `Progress`, `Meter` |
+| `chrome.tsx` | `NavBar`, `TabBar`, `PhoneFrame` (iPhone 16 Pro à l'échelle ; `viewport={393}` compose l'écran à la taille iOS puis le réduit, largeur par `--phone-w` ; `island`, `statusBarClassName`), `PhoneLens` | HTML + Tailwind + `material-*` |
+| `ndop.tsx` | `NdopTexture`, `NdopJunction`, `NdopArrow`, `NdopEncircle`, `NdopUnderline`, `NdopStamp`, `NdopMotifGlyph` | SVG pur (RSC-safe, mat) |
+| `provider.tsx`, `use-long-press.ts` | `UIProvider` (`useSyncExternalStore` + `tiekmoi:theme`/`tiekmoi:haptics`), `useLongPress` | React 19 + `src/lib/haptics.ts` |
 
-### 3.3 Composants métier (`features/*/components`)
+**Prévus pour les phases suivantes** : `NumberInput`, `Combobox`, `Autocomplete`, `RadioGroup`, `ToggleGroup`, `Tooltip`, `Popover`, `ScrollArea`, `Slider`, `Table`, `Breadcrumb`, `Pagination`, `Chart` (Recharts), `CommandPalette` (`Combobox` + `Dialog`).
+
+### 3.2 Coquilles (`src/components/layout`)
+
+| Composant | Rendu | Statut | Utilisé par |
+|---|---|---|---|
+| `MarketingShell` (`marketing-shell.tsx`) | RSC | **En place** | `(marketing)/layout.tsx` |
+| `AuthCard` | RSC | Proposé (aujourd'hui `ComingSoonPage`, `src/features/waitlist`) | `(auth)/layout.tsx` |
+| `PublicShell` | RSC | Proposé | `b/[slug]/layout.tsx` |
+| `TopBar`, `OrderDock` (`src/features/public-page`) | client | **En place** : nom replié, contact, QR, partage en haut ; commande en cours en bas | Page publique |
+| `AppShell` (`Sidebar`, `Topbar`) | RSC + îlots client | Proposé | `(dashboard)/app/layout.tsx` |
+| `WorkspaceSwitcher`, `UserMenu` | client | Proposé | `Topbar` |
+| `OpsShell` | RSC | Proposé | `(ops)/admin/layout.tsx` |
+| `PhonePreview` | client | Proposé | Éditeur (aperçu en direct du brouillon) |
+| `NavLink` | client | Proposé | Lien + `useLinkStatus` (indicateur discret, délai de 150 ms) |
+
+### 3.3 Composants métier (`src/features/*/components`)
 
 | Module | Composants |
 |---|---|
-| Pages (public) | `PublicHero`, `OpenNow` (client), `ActionBar`, `TrackedLink` (client), `HoursTable`, `Gallery`, `PhotoDialog` (client), `MapEmbed`, `SocialLinks`, `ViewBeacon` (client), `ReportForm` (client) |
+| Pages (public), **en place** (`src/features/public-page/components/`) | `PublicPageView` (une implémentation pour `/b/[slug]` et le téléphone de l'accueil, `embedded`), trois styles `DesignDevanture`, `DesignComptoir`, `DesignQuartier`, `PageTabs` (onglets balayables, ancre, clavier), `LightboxProvider` + `PhotoThumb` (visionneuse, transition partagée), `OrderProvider`, `OrderStepper`, `OrderButton`, `OrderDock` (commande composée), `LiveLine`, `LiveRing`, `WeekBand`, `HangingSign` (statut vivant), `LandmarkPlan` (repères), `PaymentLogos`, `TopBar` (nom replié, contact, QR, partage), `FlipCard`, `DialTile`, `QrMini`, `Awning` |
+| Pages (public), à venir | `TrackedLink` (client), `ViewBeacon` (client), `ReportForm` (client) |
 | Pages (éditeur) | `PageCard`, `EditorTabs`, `ContentForm`, `AppearanceForm` (accent, logo, bannière), `HoursEditor`, `GalleryManager` (dnd-kit), `PublishButton`, `SlugField` (disponibilité en direct) |
 | Médias | `ImageUploader` (contrôle de taille et de type côté client), `MediaLibrary`, `StorageMeter` |
 | Partage | `QrDesigner`, `QrDownload` (PNG/SVG), `ShortLinkTable`, `UtmBuilder` |
@@ -125,12 +136,26 @@ Chaque composant enveloppe une primitive Base UI et lui applique les tokens.
 | Compte | `SessionList` (révocation), `PasswordForm`, `TwoFactorSetup` |
 | Modération | `ReportQueue`, `ReportDetail`, `SuspendDialog`, `AuditTable`, `FlagToggle` |
 
+### 3.4 Déjà construits dans `src/features/` (à réutiliser)
+
+| Dossier | Ce qu'on y trouve |
+|---|---|
+| `src/features/public-page/` | `buildPageModel` (liens filtrés RG-12 et RG-24, thème), `PublicPageView` et trois styles (voir 3.3), `QrSheet`, vCard, JSON-LD, seuil d'indexation |
+| `src/features/errors/` | `ErrorScreen` (enseigne suspendue, mise en page du site ou devanture fermée), `Crash` (panne ou hors connexion, reprise automatique), textes et codes dans `content.ts`, catalogue `/design/erreurs` |
+| `src/features/marketing/` | Landing, illustrations animées, carte du Cameroun, `DeviceCarousel`, `LiveIsland`, `PricingTicket` |
+| `src/features/seo/` | `ArticlePage` (gabarit de contenu), `HubPage`, `Rich` (**gras** et liens) |
+| `src/features/tools/` | Outils gratuits, `QrOutput` (QR en PNG et SVG), `payloads.ts` (wa.me, Wi-Fi, vCard) |
+| `src/features/waitlist/` | `WaitlistForm`, `ComingSoon`, `ComingSoonPage` : tout ce qui n'est pas prêt passe par là |
+
+**Animation** : `InView` pose `data-inview`, les classes `.iv-*` et `.reveal` de `src/styles/globals.css` ne jouent qu'à
+l'écran et s'arrêtent avec `prefers-reduced-motion`.
+
 ## 4. Règles
 
 1. **Server Component par défaut.** `"use client"` seulement sur les feuilles qui ont besoin
    d'état, d'événements ou d'API navigateur. Un composant client reçoit des données
    sérialisables, jamais une fonction du DAL.
-2. **`components/ui` ne connaît pas le métier** : aucune requête, aucune permission, aucun
+2. **`src/components/ui` ne connaît pas le métier** : aucune requête, aucune permission, aucun
    texte produit codé en dur.
 3. **Masquer selon le rôle n'est pas autoriser** : l'interface lit les permissions du
    `WorkspaceProvider`, le serveur les vérifie de nouveau (04).
@@ -138,5 +163,8 @@ Chaque composant enveloppe une primitive Base UI et lui applique les tokens.
 5. **Accessibilité** : primitives Base UI, focus visible, contraste AA (y compris sur
    `--accent`), libellés sur tous les boutons-icônes.
 6. **Budget JS de la page publique** : 60 Ko gzip maximum hors React, contrôlé en CI (09).
-7. **Catalogue** : une page interne `/admin/kit` (opérateurs seulement) affiche chaque
-   composant dans ses états. Storybook est hors lancement.
+7. **Catalogue** : le catalogue vivant du kit est actuellement sur `/design` (interdit aux
+   robots dans `app/robots.ts`) et sera déplacé/protégé sous `/admin/kit` (opérateurs
+   seulement) dès l'arrivée de l'authentification. Storybook est hors lancement.
+8. **Vérification visuelle** : toute page ou modification d'interface est contrôlée en mobile
+   (`375 × 812`) et bureau (`1440 × 900`), en clair et en sombre, avant merge (D-030).

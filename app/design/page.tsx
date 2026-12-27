@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { DesignBoard } from "./board";
+import { DesignBoard } from "@/features/design/board";
 
 export const metadata: Metadata = {
   title: "UI Kit",
-  description: "Le catalogue des composants tiekmoi, direction Ndop.",
+  description: "Le catalogue des composants tiekMoi, direction Ndop.",
   robots: { index: false, follow: false },
 };
 

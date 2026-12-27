@@ -22,6 +22,9 @@ export default defineConfig((ctx) => {
       env: {
         ASSETS: bindings.assets(),
         IMAGES: bindings.images(),
+        // Base D1 : liste d'attente du lancement d'abord (migrations/0001), puis le schéma
+        // complet de 05-merise.md. Créée automatiquement au premier déploiement.
+        DB: bindings.d1({ name: isDev ? "tiekmoi-dev-db" : "tiekmoi-db" }),
       },
     }),
   };
