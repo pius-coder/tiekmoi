@@ -8,7 +8,7 @@ fiche et dans ce tableau.
 
 | Fiche | Sujet | Dépend de | Statut |
 |---|---|---|---|
-| [T-001](T-001.md) | Socle de données : D1, Drizzle, migrations | — | À faire |
+| [T-001](T-001.md) | Socle de données : D1, Drizzle, migrations | — | Fait (PR n° 16) |
 | [T-002](T-002.md) | Comptes : Better Auth, emails, anti-abus | T-001 | À faire |
 | [T-003](T-003.md) | DAL et permissions | T-002 | À faire |
 | [T-004](T-004.md) | Espace client : coquille et accueil | T-003 | À faire |
