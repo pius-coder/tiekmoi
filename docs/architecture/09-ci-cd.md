@@ -58,7 +58,7 @@ flowchart LR
 | Types (`bun run typecheck`) | 0 erreur (`cf workers types` + `tsc --noEmit`, `strict`, pas de `any` explicite) | **En place** |
 | Lint & format (`bun run lint`, `format:check`) | 0 erreur (`oxlint --deny-warnings`), 0 écart Prettier (`src/styles/tokens.css` exclu) | **En place** |
 | Tests d'architecture (`bun run check:arch`) | Voir §5 | **En place** (socle) |
-| Tests unitaires (`bun run test`) | 100 % verts (65 tests `happy-dom` UI/kit/landing) ; couverture ≥ 90 % sur `src/lib/dal` et `src/lib/security` dès leur création | **En place (UI)** / Prévu (DAL) |
+| Tests unitaires (`bun run test`) | 100 % verts ; couverture ≥ 90 % sur `src/lib/dal` et `src/lib/security` dès leur création | **En place (UI)** / Prévu (DAL) |
 | Contrastes WCAG (`bun run tokens --check`) | 100 % des couleurs dans sRGB et paires au-dessus du seuil WCAG | **En place** |
 | Migrations (`bun run db:check`) | Schéma et migrations identiques ; migration rétrocompatible (§4) | **En place** |
 | Build (`bun run build`) | Réussi ; budget JS page publique ≤ 60 Ko gzip hors React à contrôler sur `/b/*` | **En place** (build) |
@@ -114,6 +114,7 @@ hebdomadaire, voir 10 §7).
 
 - aucun lockfile autre que `bun.lock` (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock` interdits) ;
 - `AGENTS.md` racine strictement ≤ 80 lignes (D-002) ;
+- structure (D-044) : aucun dossier de code à la racine, pas de `src/app/`, et uniquement des fichiers de route dans `app/` ;
 - aucune dépendance Radix (`@radix-ui/*`, `vaul`, `cmdk`), aucun binaire natif (`sharp`, `resvg`, `@napi-rs/*`), aucune version `latest` ou `*` dans `package.json` ;
 - frontières d'imports : `src/components/ui/` n'importe ni `src/features/`, ni `src/lib/dal`, `src/lib/db`, `src/lib/auth` ; `app/` et `src/features/` n'importent jamais `src/lib/db` ; aucun fichier `"use client"` n'importe `src/lib/dal`, `src/lib/db` ou `src/lib/auth` ;
 - contrastes WCAG et génération des tokens à jour (`scripts/tokens.ts --check`) ;
@@ -174,4 +175,5 @@ Les environnements GitHub `preview`, `dev` (branche `dev` uniquement) et `produc
 
 Une tâche est terminée quand : ses critères d'acceptation passent, ses tests négatifs
 d'autorisation existent, `bun run check` est vert, la preview fonctionne, la documentation
-concernée est à jour, et la PR est fusionnée dans `dev` puis contrôlée sur dev.tiekmoi.com.
+concernée est à jour, et la PR est fusionnée dans `dev` puis contrôlée sur dev.tiekmoi.com. La check-list complète est dans
+[`../agents/README.md`](../agents/README.md) §6.

@@ -2,6 +2,8 @@
 
 Scoped rules for `app/` (Vinext App Router on Cloudflare Workers).
 
+- **Route files only** (D-044): `page`, `layout`, `loading`, `error`, `not-found`, `route`, `robots`, `sitemap`, icons. Components, helpers, styles, and tests live in `src/`; a route loads data, sets metadata, and renders a feature. `check:arch` fails otherwise.
+- No React hook in a Server Component (`useId`, `useMemo` crash the route here); give SVG IDs a fixed value.
 - Server Components are default; add `"use client"` only when using React hooks, event handlers, or browser APIs.
 - Keep pure styling helpers (e.g., `cva` variants in `src/components/ui/button-variants.ts`) in plain `.ts` files outside `"use client"` so RSC pages and shells stay zero-JS.
 - Route Handlers (`app/api/**/route.ts`) run on `workerd`: use Web APIs (`Request`, `Response`, `fetch`, `crypto.subtle`), not Node-only APIs or native addons.
