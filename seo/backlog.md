@@ -1,6 +1,6 @@
 # Backlog SEO / AEO
 
-Dernière mise à jour : **2026-12-21** (run `runs/2026-12-21.md`, phase 1 de 10-seo §9).
+Dernière mise à jour : **2026-12-27** (runs `runs/2026-12-21.md` et `runs/2026-12-27.md`).
 Marché : Cameroun, Google en français (`CM`, `fr`).
 
 Sources des chiffres (détail dans `keywords.csv` et `README.md`) :
@@ -19,8 +19,9 @@ Effort : travail de produit et de contenu. La colonne PR reste vide tant que rie
    « qr code generator » 720, « carte de visite » 720, « linktree » 880 (dfs).
 2. **La plus grosse demande est locale** : des clients qui cherchent un commerce.
    « pharmacie de garde yaoundé » 8 100, « restaurant douala » 2 900, « restaurant yaoundé »
-   1 900, « hotel douala » 880 (dfs). Elle se gagne avec les **pages clients `/b/`**. Elle sert
-   aussi à choisir les secteurs et à les argumenter.
+   1 900, « hotel douala » 880 (dfs). Ce n'est pas une cible des pages `/b/` : la pharmacie de garde
+   cherche une liste, pas un commerce (voir `runs/2026-12-27.md` §2). Ces requêtes servent à
+   argumenter les secteurs, pas à cibler.
 3. **Les SERP locales sont faibles** : pages Facebook, Instagram, TikTok et annuaires
    (goafricaonline, fresha, tripadvisor). Difficulté Serpstat 4 à 27 sur les requêtes
    restaurant et pharmacie. Un pack local s'affiche sur 3 des 5 SERP locales mesurées
