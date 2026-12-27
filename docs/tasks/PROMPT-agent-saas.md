@@ -11,14 +11,14 @@ d'attente existent : tu ne les refais pas, tu branches le vrai produit dessus.
 
 ## Avant d'écrire du code
 
-1. Lis `AGENTS.md`, `app/AGENTS.md`, `src/components/ui/AGENTS.md` et `.agents/memory/decisions.md`.
+1. Lis `docs/agents/README.md` (les erreurs à ne pas refaire), `AGENTS.md`, `src/AGENTS.md`, `app/AGENTS.md`, `src/components/ui/AGENTS.md` et `.agents/memory/decisions.md`.
 2. Lis `docs/architecture/` dans l'ordre 01 → 02 → 03 → 04 → 05 → 06, puis 07 et 09. C'est la cible :
    si tu dois t'en écarter, modifie le document dans la même PR et dis pourquoi.
 3. Lis `docs/tasks/README.md` : c'est ta todo, dans l'ordre. Une fiche = une branche courte depuis
    `dev` = une PR vers `dev`.
-4. Pose **une seule question groupée** au propriétaire pour faire approuver ce que 02 marque
-   « Proposé » : Drizzle, Zod, R2, KV, Analytics Engine, Rate Limiting, Turnstile, crons. Donne pour
-   chacun son rôle et son coût. N'ajoute aucune dépendance ni aucun binding avant sa réponse.
+4. Les ajouts nécessaires sont **approuvés** (D-046) : n'en redemande pas l'accord, ajoute chacun dans la fiche qui
+   s'en sert. Tout ce qui n'est pas dans cette liste demande un nouvel accord.
+5. N'attends pas le plan Workers Paid pour avancer : code et teste en local, et garde désactivé en ligne ce qui en dépend.
 
 ## Comment tu travailles
 
@@ -35,9 +35,9 @@ d'attente existent : tu ne les refais pas, tu branches le vrai produit dessus.
 - **Runtime** : tout tourne sur `workerd`. Pas de binaire natif, pas d'état de requête dans un module.
 - **Honnêteté** : aucun chiffre inventé, aucun bouton qui fait semblant. Ce qui n'est pas prêt garde
   « Disponible bientôt » et la liste d'attente (`src/features/waitlist/`).
-- Une autre session refait le visuel de la landing et de `/b/` (branche `landing-b-v3`). Garde le type
-  `PublicPage` comme contrat entre vous, et ne modifie pas `src/features/marketing/` ni les composants de
-  `src/features/public-page/` sans avoir fusionné `origin/dev`.
+- **Dossiers** : routes minces dans `app/`, tout le reste dans `src/` (D-044).
+- D'autres agents travaillent en même temps : garde le type `PublicPage` comme contrat avec l'interface, et fusionne
+  `origin/dev` avant de toucher à `src/features/marketing/` ou `src/features/public-page/`.
 
 ## Livrer
 

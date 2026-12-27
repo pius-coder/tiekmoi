@@ -1,5 +1,8 @@
 # Rapport de preuves : UI Kit tiekMoi (21 décembre 2026)
 
+> Document historique : il décrit le kit au 21 décembre 2026. Les chemins ont été mis à jour, pas les chiffres. L'état
+> actuel est dans [`08-ui-kit.md`](../architecture/08-ui-kit.md) et sur `/design`.
+
 Branche `feat/ui-kit-polish`, tirée de `feat/ui-kit` (`8cbf4e4`). Catalogue vivant : `/design`.
 
 Ce rapport montre, pour chaque demande, ce qui a été fait et la preuve qui va avec : capture, test ou mesure. Les captures sont dans [`captures/`](captures/).

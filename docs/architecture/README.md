@@ -1,10 +1,12 @@
 # Dossier d'architecture tiekMoi
 
-- Version : **v0.4**, 2026-12-22 (landing v2, trois styles de page publique, pages SEO, outils gratuits, liste d'attente D1)
+- Version : **v0.5**, 2026-12-22 (code dans `src/`, trois styles de page commerce, pages d'erreur, guide des agents)
 - Avancement réel :
-  - **En place** : CI/CD GitHub Actions et Cloudflare Workers ; UI Kit Ndop et catalogue `/design` ; landing ; `/b/{slug}` en trois styles **sur données de démonstration** ; 3 outils gratuits, 5 pages secteur, 3 guides, 2 comparatifs, tarifs et pages légales ; `robots.txt`, `sitemap.xml`, `llms.txt`, JSON-LD ; première table D1 (`waitlist_entry`) et `POST /api/waitlist`.
+  - **En place** : CI/CD GitHub Actions et Cloudflare Workers ; UI Kit Ndop et catalogue `/design` ; page d'accueil ; `/b/{slug}` en trois styles (devanture, comptoir, quartier) **sur données de démonstration** ; 3 outils gratuits, 5 pages secteur, 3 guides, 2 comparatifs, tarifs et pages légales ; toutes les pages d'erreur ; `robots.txt`, `sitemap.xml`, `llms.txt`, JSON-LD ; première table D1 (`waitlist_entry`) et `POST /api/waitlist`.
   - **Provisoire** : `/inscription` et `/connexion` affichent « Disponible bientôt » et la liste d'attente.
-  - **Reste à construire** : la logique métier (Drizzle, Better Auth, DAL, espace client, R2, liens courts, analytics) et la console admin. La todo est dans [`../tasks/README.md`](../tasks/README.md).
+  - **En cours** : la logique métier (Drizzle, Better Auth, DAL, espace client, R2, liens courts, analytics) puis la console admin, dans l'ordre de [`../tasks/README.md`](../tasks/README.md). Les ajouts nécessaires sont approuvés (D-046).
+- Structure : le routage dans `app/`, tout le reste du code dans `src/` (D-044) ; voir le [README](../../README.md#structure).
+- Agents : commencer par [`../agents/README.md`](../agents/README.md).
 - Base de départ : l'audit de Sociolink (`pius-coder/sociolink`), dont tiekMoi reprend le
   produit et corrige les défauts.
 - Référence de conventions : le playground App Router de vinext

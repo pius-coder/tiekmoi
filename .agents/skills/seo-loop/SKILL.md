@@ -17,8 +17,10 @@ D-018 dans `.agents/memory/decisions.md`. Lire `seo/README.md` avant de toucher 
 
 ## Règles fixes
 
-- **Sortie uniquement par PR** : branche `seo/AAAA-MM-JJ`, PR vers `main`, jamais de push ni
-  de merge sur `main` (09). Ne pas déployer.
+- **Sortie uniquement par PR** : branche `seo/AAAA-MM-JJ`, PR vers `dev`, jamais de push direct
+  sur `dev` ni `main` (AGENTS.md). Ne pas déployer.
+- **Solde** : tant que le propriétaire n'a pas rechargé treg, le total dépensé ne doit pas dépasser
+  0,90 $ sur le solde de 1 $ (D-018). Vérifier `treg balance` et le dernier `runs/` avant tout appel.
 - **Plafonds D-018** : 2 $ par run hebdomadaire, 10 $ par mois tout compris, 10 $ une fois pour
   la recherche initiale. Au plafond : arrêter, noter dans `runs/` ce qui n'a pas été fait.
   Aucun dépassement sans accord du propriétaire. Ne jamais lancer `treg topup`.
@@ -36,7 +38,7 @@ D-018 dans `.agents/memory/decisions.md`. Lire `seo/README.md` avant de toucher 
 
 ## Étapes
 
-1. `git switch -c seo/AAAA-MM-JJ` depuis `main` à jour ; lire `seo/backlog.md` et le dernier
+1. `git switch -c seo/AAAA-MM-JJ` depuis `origin/dev` à jour ; lire `seo/backlog.md` et le dernier
    `seo/runs/*.md`.
 2. **Collecte gratuite** : Search Console (3 derniers mois, gratuit) :
    ```bash
@@ -57,4 +59,4 @@ D-018 dans `.agents/memory/decisions.md`. Lire `seo/README.md` avant de toucher 
 7. **Journal** : `seo/runs/AAAA-MM-JJ.md` selon `./references/run-template.md` (appels, coûts,
    soldes, hypothèses, date de mesure J+28).
 8. **PR** : titre `chore(seo): run AAAA-MM-JJ`, description = résumé du run, coût total, lien
-   vers le journal. Ne pas merger.
+   vers le journal. Fusion en squash vers `dev` une fois la CI verte.

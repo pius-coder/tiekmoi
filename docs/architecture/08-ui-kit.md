@@ -13,7 +13,7 @@
 | Graphiques | Recharts | Proposé | Îlots client, données passées en props depuis un RSC |
 | Tiroir mobile / feuilles | `Sheet` (`src/components/ui/sheet.tsx` sur `Dialog` Base UI, feuille flottante à 8 px des bords) | **En place** | Remplace `vaul` (qui dépend de Radix) |
 | Glisser-déposer | dnd-kit | Proposé | Ordre de la galerie |
-| QR code | `qrcode` (JS pur) | Proposé | Déjà dans Sociolink, compatible Workers |
+| QR code | `qrcode` (JS pur) | **En place** | Déjà dans Sociolink, compatible Workers |
 | Formulaires | Server Actions + `useActionState` + Zod, rendus avec `Field` / `Form` Base UI | **En place** (`field.tsx`) / Proposé (Server Actions + Zod) | Erreurs serveur affichées par champ, un seul schéma serveur et client |
 | Polices | **Mona Sans** (`@fontsource-variable/mona-sans`, axe de graisse seul, auto-hébergée) | **Décidé, en place** | D-020 (remplace Inter + Inter Tight) ; aucune requête tierce |
 | Thème clair/sombre | `light-dark()` + `data-theme` sur `<html>` (`UIProvider` via `useSyncExternalStore` + script anti-flash dans `app/layout.tsx`) | **En place** | Zéro flash au chargement, respect de `prefers-color-scheme` sans état global par requête |
@@ -91,7 +91,7 @@ Les autres tokens vivent dans `src/styles/globals.css` (`@theme` Tailwind v4).
 
 Chaque composant interactif enveloppe une primitive Base UI et applique les tokens.
 
-**En place** (prouvés par 65 tests Vitest + `tests/kit-rules.test.ts`, rapport dans [`../ui-kit/rapport.md`](../ui-kit/rapport.md)) :
+**En place** (prouvés par leurs tests Vitest et par `tests/kit-rules.test.ts`, qui couvre tout le JSX de `src/` et `app/`, rapport dans [`../ui-kit/rapport.md`](../ui-kit/rapport.md)) :
 
 | Fichier `src/components/ui/` | Composants | Base |
 |---|---|---|

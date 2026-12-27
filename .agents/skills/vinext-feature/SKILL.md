@@ -15,9 +15,11 @@ description: >-
 3. Keep server/API code Cloudflare Workers (`workerd`) compatible: Web Fetch/Crypto APIs only, no native Node binaries, no per-request module globals.
 4. Import internal modules with `@/*`. Create new `@/*` modules on disk *before* saving importers while `bun run dev` is running (avoids `vinext` RSC extensionless-ID cache bug).
 
+5. Route files only in `app/`; everything else in `src/` (D-044). A visual redesign needs 2–3 rendered variants and the owner's choice first (D-032).
+
 ## Steps
-1. Read `.agents/memory/decisions.md` and the relevant doc in `docs/architecture/` before coding.
-2. Create a short branch off `dev` (never push directly to `dev` or `main`).
+1. Read `docs/agents/README.md`, `.agents/memory/decisions.md` and the relevant doc in `docs/architecture/` before coding.
+2. Create a short branch off an up-to-date `origin/dev` (never push directly to `dev` or `main`).
 3. Implement thin routes under `app/`, feature modules under `src/features/`, and product-agnostic primitives under `src/components/ui/` with Vitest tests.
 4. Run the full verification suite before opening a PR into `dev`:
    ```bash

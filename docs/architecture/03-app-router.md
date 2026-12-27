@@ -29,14 +29,17 @@ du playground a un usage précis dans tiekMoi. Aucune n'est utilisée « pour la
 `app/` ne contient que des fichiers de route minces. La logique vit dans `src/features/` et
 `src/lib/` (section 5).
 
+`app/` ne contient **que des fichiers de route** (D-044) : les composants, textes, styles et tests vivent dans
+`src/`, et `bun run check:arch` le vérifie. Ce qui n'est pas marqué « EN PLACE » ou « PROVISOIRE » est la cible.
+
 ```text
 app/
 ├── layout.tsx                     # <html lang="fr">, polices, ThemeProvider, Toaster
 ├── global-error.tsx · error.tsx          # EN PLACE : textes dans src/features/errors/content.ts
 ├── not-found.tsx · forbidden.tsx · unauthorized.tsx  # EN PLACE
-├── src/design/erreurs/                # EN PLACE : catalogue des pages d'erreur (noindex)
+├── design/{page,erreurs/page,erreurs/[etat]/page}.tsx  # EN PLACE : catalogues du kit et des erreurs (noindex)
 ├── robots.ts · sitemap.ts · manifest.ts   # SEO (10)
-├── llms.txt/route.ts              # résumé pour les moteurs de réponse (10)
+├── llms.txt/route.ts              # EN PLACE : résumé pour les moteurs de réponse (10)
 │
 ├── (marketing)/                   # site vitrine — 'use cache' (Cached Routes)
 │   ├── layout.tsx                 # en-tête + pied de page vitrine
